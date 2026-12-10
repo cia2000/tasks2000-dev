@@ -41,8 +41,11 @@ Antes de empezar, coordinad los cambios del grupo y actualizad vuestra copia con
 - `docs/vision/`: visión y contexto de Anna.
 - `docs/students/`: instrucciones de las actividades.
 - `docs/assets/`: imágenes y ejemplos de documentación. Los documentos del **Cliente IRC Web** son ejemplos de otro proyecto, no requisitos de Tasks2000.
-- `research/`: plantillas y trabajo de investigación y análisis.
-- `requirements/`: especificación inicial de requisitos y rúbrica.
+- [`proc/`](proc/README.md): artefactos comunes del proyecto y documentación específica de cada ciclo.
+  - `proc/research/`: plantillas y trabajo de investigación y análisis.
+  - `proc/requirements/`: especificación de requisitos y rúbrica.
+  - `proc/domain/`: modelo de dominio.
+  - `proc/ciclos/ciclo-N/`: artefactos específicos del ciclo N.
 
 La actividad 1 termina con la propuesta de requisitos de cada grupo. El docente combinará las respuestas para preparar una especificación común desde la que abordar el diseño.
 

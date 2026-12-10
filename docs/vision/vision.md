@@ -16,7 +16,7 @@ La premisa es la simpleza y la elegancia de la solución. El diseño ha de centr
 
 El proyecto `Tasks2000` se enmarca en el contenido de la asignatura y la dedicación en horas de trabajo es limitada.
 
-Es imprescindible entregar el **prototipo funcional del ciclo 1**, que incluye clasificación manual y matriz de Eisenhower. Este incremento no tiene por qué ser el MVP. Su alcance y condiciones de comprobación se recogen en el [plan de ciclos](../../requirements/plan-ciclos.md).
+Es imprescindible entregar el **prototipo funcional del ciclo 1**, que incluye clasificación manual y matriz de Eisenhower. Este incremento no tiene por qué ser el MVP. Su alcance y condiciones de comprobación se recogen en el [plan de ciclos](../../proc/requirements/plan-ciclos.md).
 
 El MVP incorpora matriz, lista de citas, relación con objetivos y asignación automática de importancia y urgencia. Su automatización puede basarse en un algoritmo o IA; los datos de entrada y el mecanismo están pendientes de definición. No se exige para la entrega obligatoria.
 

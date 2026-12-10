@@ -2,16 +2,16 @@
 
 ## 1. Propósito y punto de partida
 
-Esta guía propone un método para pasar de lo que necesitan Anna y Marco y los problemas que encuentran a una **especificación inicial de requisitos verificables y trazables**. Se utilizará cuando el docente indique la actividad correspondiente. La [plantilla de requisitos](requisitos.template.md) es el lugar donde registraréis vuestra propuesta; la [rúbrica](rubrica-requisitos.md) os ayudará a revisarla.
+Esta guía propone un método para pasar de lo que necesitan Anna y Marco y los problemas que encuentran a una **especificación inicial de requisitos verificables y trazables**. Se utilizará cuando el docente indique la actividad correspondiente. La [plantilla de requisitos](../../proc/requirements/requisitos.template.md) es el lugar donde registraréis vuestra propuesta; la [rúbrica](../../proc/requirements/rubrica-requisitos.md) os ayudará a revisarla.
 
 La guía contiene **un único ejemplo de una tarea**, no una especificación completa ni una solución que debáis copiar. Las decisiones y medidas del ejemplo se proponen para enseñar el método y no están aprobadas o validadas.
 
 ### Material de trabajo
 
-1. Leed la [visión de Tasks2000](../docs/vision/vision.md), especialmente los objetivos, la empatía y la persona Anna. Sus afirmaciones son **premisas facilitadas para el proyecto**, no entrevistas realizadas por vuestro equipo.
-2. Revisad los [hallazgos y necesidades de Anna](../research/users/Anna/hallazgos.md), sus fichas `tarea-*.md` y la [definición de sus problemas](../research/users/Anna/definicion-problema.md).
-3. Revisad la [persona, necesidades, tareas y problemas de Marco](../research/users/Marco/README.md). Marco es un **perfil ficticio compuesto**, construido a partir de hallazgos; sus escenarios no son relatos de una única persona real.
-4. Consultad la [comparativa de necesidades](../research/users/comparativa-Anna-Marco/comparativa-necesidades.md) y la [comparativa de tareas y problemas](../research/users/comparativa-Anna-Marco/comparativa-tareas-problemas.md). Si falta una fuente que Marco referencia fuera de `project/`, indicad que no habéis podido consultarla; no inventéis sus resultados.
+1. Leed la [visión de Tasks2000](../vision/vision.md), especialmente los objetivos, la empatía y la persona Anna. Sus afirmaciones son **premisas facilitadas para el proyecto**, no entrevistas realizadas por vuestro equipo.
+2. Revisad los [hallazgos y necesidades de Anna](../../proc/research/users/Anna/hallazgos.md), sus fichas `tarea-*.md` y la [definición de sus problemas](../../proc/research/users/Anna/definicion-problema.md).
+3. Revisad la [persona, necesidades, tareas y problemas de Marco](../../proc/research/users/Marco/README.md). Marco es un **perfil ficticio compuesto**, construido a partir de hallazgos; sus escenarios no son relatos de una única persona real.
+4. Consultad la [comparativa de necesidades](../../proc/research/users/comparativa-Anna-Marco/comparativa-necesidades.md) y la [comparativa de tareas y problemas](../../proc/research/users/comparativa-Anna-Marco/comparativa-tareas-problemas.md). Si falta una fuente que Marco referencia fuera de `project/`, indicad que no habéis podido consultarla; no inventéis sus resultados.
 5. Diferenciad **hechos o premisas de origen**, **interpretaciones**, **dudas**, **restricciones del proyecto** y **decisiones propuestas**. Los hallazgos de DCU-002 orientan la investigación, pero no prueban que una solución concreta funcione ni cambian por sí solos el alcance docente.
 
 ### Conceptos que no conviene mezclar
@@ -85,7 +85,7 @@ Los criterios deben comprobar el requisito completo sin añadir obligaciones ocu
 
 ### Paso 6. Completad la trazabilidad
 
-Usad las columnas de origen y de criterios de la [plantilla](requisitos.template.md) como punto de partida. Para cada requisito dejad un camino consultable:
+Usad las columnas de origen y de criterios de la [plantilla](../../proc/requirements/requisitos.template.md) como punto de partida. Para cada requisito dejad un camino consultable:
 
 `fuente o premisa → necesidad → tarea y problema → requisito → criterio de aceptación`
 
@@ -99,7 +99,7 @@ Para esta actividad bastan las relaciones de la plantilla y enlaces a las fuente
 
 ### Paso 7. Revisad la especificación en conjunto
 
-Usad la [rúbrica](rubrica-requisitos.md) y comprobad:
+Usad la [rúbrica](../../proc/requirements/rubrica-requisitos.md) y comprobad:
 
 - **Cobertura:** ¿se han considerado ambas personas, diferencias y necesidades sin correspondencia? ¿Hay requisitos sin origen o necesidades importantes sin tratar ni justificar?
 - **Calidad:** ¿cada requisito es claro, necesario, factible dentro del alcance y comprobable? ¿Se han evitado duplicados, contradicciones y decisiones técnicas prematuras?
@@ -116,9 +116,9 @@ El ejemplo se limita a la tarea de registro, no resuelve toda la actividad. Sus 
 
 | Fuente | Dato o inferencia que interesa |
 |---|---|
-| Anna: [N-002 y N-010](../research/users/Anna/hallazgos.md), [tarea 02](../research/users/Anna/tarea-02.md) y [PROB-002](../research/users/Anna/definicion-problema.md) | Quiere conservar compromisos; usa notas y calendario. Se infiere que el esfuerzo de organizarlos debe ser proporcionado. No se conocen los datos mínimos que exige cada registro. |
-| Marco: [NM-01 y NM-06](../research/users/Marco/hallazgos.md), [TM-01](../research/users/Marco/tarea-01.md) y [PM-01](../research/users/Marco/definicion-problema.md) | El perfil construido necesita conservar información recuperable y que organizarse le compense. No sabemos qué anotaría siempre ni dónde. |
-| [Comparativa: registrar y recuperar](../research/users/comparativa-Anna-Marco/comparativa-necesidades.md) | Hay un ámbito relacionado en ambas personas, sin prueba de que registren los mismos datos o usen los mismos soportes. |
+| Anna: [N-002 y N-010](../../proc/research/users/Anna/hallazgos.md), [tarea 02](../../proc/research/users/Anna/tarea-02.md) y [PROB-002](../../proc/research/users/Anna/definicion-problema.md) | Quiere conservar compromisos; usa notas y calendario. Se infiere que el esfuerzo de organizarlos debe ser proporcionado. No se conocen los datos mínimos que exige cada registro. |
+| Marco: [NM-01 y NM-06](../../proc/research/users/Marco/hallazgos.md), [TM-01](../../proc/research/users/Marco/tarea-01.md) y [PM-01](../../proc/research/users/Marco/definicion-problema.md) | El perfil construido necesita conservar información recuperable y que organizarse le compense. No sabemos qué anotaría siempre ni dónde. |
+| [Comparativa: registrar y recuperar](../../proc/research/users/comparativa-Anna-Marco/comparativa-necesidades.md) | Hay un ámbito relacionado en ambas personas, sin prueba de que registren los mismos datos o usen los mismos soportes. |
 
 **Resultado buscado:** que la persona pueda conservar un compromiso identificable para consultarlo después. **Problema:** necesita hacerlo sin un esfuerzo desproporcionado; guardar no garantiza consultar ni recordar más adelante.
 
