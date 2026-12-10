@@ -44,7 +44,7 @@ Sustituid la URL por la del repositorio del grupo. La persona que inicializó el
 - [Rúbrica del análisis de tareas](../../research/rubrica-analisis-tareas.md), con los criterios de evaluación de las cuatro fichas sobre 10 puntos.
 - [Plantilla de definición del problema](../../research/definicion-problema.md) y su [rúbrica](../../research/rubrica-definicion-problema.md).
 - [Rúbrica de revisión y priorización de necesidades](../../research/rubrica-priorizacion-necesidades.md).
-- [Plantilla de requisitos](../../requirements/requisitos.md) y su [rúbrica](../../requirements/rubrica-requisitos.md).
+- [Plantilla de requisitos](../../requirements/requisitos.template.md) y su [rúbrica](../../requirements/rubrica-requisitos.md).
 
 La descripción de Anna y las hipótesis que el documento da por validadas son **premisas facilitadas para el proyecto**. No las presentéis como entrevistas u observaciones realizadas por vuestro grupo. Las necesidades que deduzcáis son interpretaciones que pueden requerir contraste.
 
@@ -86,7 +86,7 @@ Este análisis servirá para definir los problemas y, más adelante, formular re
 ## Especificación inicial de requisitos
 
 1. Revisad las necesidades priorizadas y los problemas asociados. Seleccionad los que abordaréis inicialmente y tened presentes las dudas pendientes.
-2. Completad `requirements/requisitos.md` con requisitos funcionales (`RF-...`) y no funcionales (`RNF-...`). Expresad lo que debe proporcionar el sistema y sus condiciones de calidad, sin imponer detalles de implementación.
+2. Completad `requirements/requisitos.template.md` con requisitos funcionales (`RF-...`) y no funcionales (`RNF-...`). Expresad lo que debe proporcionar el sistema y sus condiciones de calidad, sin imponer detalles de implementación.
 3. Para cada requisito, indicad las necesidades y problemas que lo justifican, su prioridad y un motivo breve. Si una relación no está clara, explicadlo y dejadla pendiente de revisión.
 4. Añadid uno o más criterios de aceptación identificados (`AC-...`) para cada requisito. Describid condiciones y resultados observables o medibles, incluyendo errores o alternativas relevantes.
 5. Registrad los requisitos como borrador y anotad las dudas que deban contrastarse. Revisad la especificación con su rúbrica.
@@ -95,7 +95,7 @@ En este paso no es necesario seleccionar definitivamente el MVP, diseñar la imp
 
 ## Entrega
 
-Completad en el repositorio del grupo las dos tablas de `research/hallazgos.md`, las cuatro fichas `research/tarea-01.md` a `research/tarea-04.md`, las cuatro definiciones en `research/definicion-problema.md` y la especificación `requirements/requisitos.md`. Cada paso tiene su propia rúbrica sobre 10 puntos; su ponderación en la actividad se establecerá más adelante. No incluyáis datos personales de los integrantes ni secretos o credenciales.
+Completad en el repositorio del grupo las dos tablas de `research/hallazgos.md`, las cuatro fichas `research/tarea-01.md` a `research/tarea-04.md`, las cuatro definiciones en `research/definicion-problema.md` y la especificación `requirements/requisitos.template.md`. Cada paso tiene su propia rúbrica sobre 10 puntos; su ponderación en la actividad se establecerá más adelante. No incluyáis datos personales de los integrantes ni secretos o credenciales.
 
 La actividad 1 concluye con esta entrega. No se pide seleccionar el MVP ni iniciar el diseño en esta actividad. Confirmad que todos los archivos están publicados en la rama `main` del repositorio privado y que el docente ha sido invitado.
 

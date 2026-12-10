@@ -1,6 +1,10 @@
 # Revisión puntual: requisitos y modelo de dominio
 
-> Actualización posterior: las decisiones sobre título, descripción, clasificación automática, MVP y ciclos se recogen en `ESP-REQ-001` v0.3 y en el [plan de ciclos](plan-ciclos.md). Las entradas de esta revisión conservan su contexto histórico; en particular, REV-10 no impide la nueva capacidad `RF-033`, cuya operativa sigue pendiente.
+> Actualización posterior: las decisiones sobre título, descripción, clasificación automática, MVP y ciclos se recogen en `ESP-REQ-001` v0.4 y en el [plan de ciclos](plan-ciclos.md). Las entradas de esta revisión conservan su contexto histórico. Posteriormente a REV-10 se reformularon `RF-026`–`RF-028` y `RNF-009`: la clasificación automática requiere confirmación y la asistencia de planificación con IA se mantiene como capacidad futura independiente.
+
+> Decisión posterior sobre REV-11: `RF-032` y su criterio `AC-050` se aceptan como consulta de categorías y tareas vinculadas; se añade `AC-053` para la lista de categorías. La cardinalidad y las operaciones de gestión siguen pendientes.
+
+> Decisiones posteriores sobre REV-01–REV-12: consultar [decisiones-revision.md](decisiones-revision.md), que prevalece sobre las alternativas y estados históricos de este documento. En particular, se retira `RF-023` y se acuerdan las reglas de orden y de gestión de categorías. Los detalles que aún requieren especificación se indican allí.
 
 | Campo | Valor |
 |---|---|

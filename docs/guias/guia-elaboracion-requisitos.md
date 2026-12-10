@@ -2,7 +2,7 @@
 
 ## 1. Propósito y punto de partida
 
-Esta guía propone un método para pasar de lo que necesitan Anna y Marco y los problemas que encuentran a una **especificación inicial de requisitos verificables y trazables**. Se utilizará cuando el docente indique la actividad correspondiente. La [plantilla de requisitos](requisitos.md) es el lugar donde registraréis vuestra propuesta; la [rúbrica](rubrica-requisitos.md) os ayudará a revisarla.
+Esta guía propone un método para pasar de lo que necesitan Anna y Marco y los problemas que encuentran a una **especificación inicial de requisitos verificables y trazables**. Se utilizará cuando el docente indique la actividad correspondiente. La [plantilla de requisitos](requisitos.template.md) es el lugar donde registraréis vuestra propuesta; la [rúbrica](rubrica-requisitos.md) os ayudará a revisarla.
 
 La guía contiene **un único ejemplo de una tarea**, no una especificación completa ni una solución que debáis copiar. Las decisiones y medidas del ejemplo se proponen para enseñar el método y no están aprobadas o validadas.
 
@@ -85,7 +85,7 @@ Los criterios deben comprobar el requisito completo sin añadir obligaciones ocu
 
 ### Paso 6. Completad la trazabilidad
 
-Usad las columnas de origen y de criterios de la [plantilla](requisitos.md) como punto de partida. Para cada requisito dejad un camino consultable:
+Usad las columnas de origen y de criterios de la [plantilla](requisitos.template.md) como punto de partida. Para cada requisito dejad un camino consultable:
 
 `fuente o premisa → necesidad → tarea y problema → requisito → criterio de aceptación`
 
