@@ -3,6 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Estado | Modelo de análisis propuesto; no implementado ni verificado |
+| Versión | 0.1 |
 | Fuentes | [Especificación](../requirements/requisitos.propuesta.md), [backlog](../requirements/backlog-requisitos.md), [modelo de dominio](../domain/entities/dominio.md), [alcance del ciclo 1](../ciclos/ciclo-1/alcance.md) |
 | Límite del sistema | Tasks2000 |
 
