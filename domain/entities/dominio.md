@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Identificador | `DOM-001` |
-| Versión y estado | 0.2 · **Borrador para revisión** |
+| Versión y estado | 0.3 · Modelo conceptual sujeto a detalles pendientes |
 | Responsable | Equipo docente y equipo de análisis |
 | Ciclo | Sin asignar |
 | Próxima revisión | Al acordar las reglas y resolver las cuestiones abiertas del dominio. |
@@ -13,6 +13,8 @@
 ### Cambios visibles en la versión 0.2
 
 **Actualizado:** `PlanItem` se limita a objetivos de un nivel, con asociación directa opcional a `Task`; las tareas sin clasificar se conservan visibles; se sustituye la precedencia festiva candidata por la acordada desde medianoche. Se incorporan la conversión explícita de tipos temporales, la decisión ante recordatorios invalidados y el propósito de `TaskGroup` como categoría temática. La regla de orden, las multiplicidades de categorías y otros detalles siguen pendientes.
+
+En 0.3 se aclara que el título es obligatorio y la descripción opcional para tareas y citas. La clasificación puede ser manual o automática; los datos y mecanismo de esta última quedan pendientes, sin añadir entidades especulativas.
 
 Origen de los cambios: [revisión REV-01–REV-12](../../requirements/revision-requisitos-dominio.md). Los diagramas muestran la propuesta actual, no una implementación ni decisiones que se hayan dejado abiertas.
 
@@ -136,7 +138,7 @@ La autenticación, las credenciales, el consentimiento legal y la eliminación e
 | Atributo | Significado y restricción | Origen |
 |---|---|---|
 | `id: TaskId` | Identidad estable de tarea o cita. | Adición; RF-003, RF-004. |
-| `title: Text` | Texto breve no vacío que permite identificar el compromiso. Se interpreta como la **descripción mínima** de RF-001. | Visión `title`; RF-001, RF-002. |
+| `title: Text` | Texto breve no vacío que identifica la tarea o cita; no se admiten solo espacios. | Visión `title`; RF-001, RF-002. |
 | `description: Text?` | Detalle adicional opcional; no se confunde con el texto mínimo de identificación. | Visión; RF-003. |
 | `state: TaskState` | `PENDING` o `COMPLETED`; una reapertura vuelve a `PENDING`. Archivo y eliminación no son estados incluidos en esta propuesta. | RF-004–RF-006. |
 | `dateType: DateType` | `FIXED` para cita, `DEADLINE` para plazo o `ANYTIME` para tarea sin fecha. | Visión; RF-002, RF-010, RF-014. |

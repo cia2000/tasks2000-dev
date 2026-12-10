@@ -1,5 +1,7 @@
 # Revisión puntual: requisitos y modelo de dominio
 
+> Actualización posterior: las decisiones sobre título, descripción, clasificación automática, MVP y ciclos se recogen en `ESP-REQ-001` v0.3 y en el [plan de ciclos](plan-ciclos.md). Las entradas de esta revisión conservan su contexto histórico; en particular, REV-10 no impide la nueva capacidad `RF-033`, cuya operativa sigue pendiente.
+
 | Campo | Valor |
 |---|---|
 | Identificador | `REV-REQ-DOM-001` |

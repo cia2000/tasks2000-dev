@@ -16,11 +16,11 @@ La premisa es la simpleza y la elegancia de la solución. El diseño ha de centr
 
 El proyecto `Tasks2000` se enmarca en el contenido de la asignatura y la dedicación en horas de trabajo es limitada.
 
-Es requisito imprescindible presentar un prototipo (MVP) que cumpla los criterios de aceptación de los requisitos del MVP. Estos aún no estan definidos, hacerlo es parte del proyecto.
+Es imprescindible entregar el **prototipo funcional del ciclo 1**, que incluye clasificación manual y matriz de Eisenhower. Este incremento no tiene por qué ser el MVP. Su alcance y condiciones de comprobación se recogen en el [plan de ciclos](../../requirements/plan-ciclos.md).
 
-El alcance del proyecto es limitado. En esta caso se desarrollará un MVP con funcionalidad suficiente y, en sucesivos ciclos, se podrá mejorar la herramienta, si el tiempo lo permite. Esto supondrá una mejora de la nota.
+El MVP incorpora matriz, lista de citas, relación con objetivos y asignación automática de importancia y urgencia. Su automatización puede basarse en un algoritmo o IA; los datos de entrada y el mecanismo están pendientes de definición. No se exige para la entrega obligatoria.
 
-Aún queda negociar otros requisitos para completar la entrega o para conseguir mejores calificaciones. Tampoco se ha redactado ninguna rúbrica.
+Los ciclos posteriores son voluntarios y podrán mejorar la calificación si aportan incrementos completos y comprobados. La ponderación y la rúbrica concretas están pendientes de aprobación.
 
 
 
@@ -265,7 +265,7 @@ Es importante mantener esta matriz siempre actualizada para que sea eficaz en su
 
 ### Prototipo funcional entregable (y otros prototipos)
 
-A lo largo del proceso de desarrollo se diseñará el prototipo funcional entregable de forma iterativa e incremental hasta producir el MVP. 
+A lo largo del proceso se desarrollará el prototipo funcional de forma iterativa e incremental. La entrega obligatoria se alcanza al cerrar el ciclo 1; los ciclos voluntarios pueden evolucionarlo hasta producir el MVP.
 
 En cada ciclo se añadirán nuevas funcionalidades y caracteristicas al prototipo, las necesarias para cubrir los requisitos asignados al ciclo.
 

@@ -3,9 +3,9 @@
 | Campo | Valor |
 |---|---|
 | Identificador | `ESP-REQ-001` |
-| Estado | **Borrador para revisión**, no aprobado, implementado ni validado. |
-| Versión | 0.2 |
-| Ciclo | Sin asignar; fuera del alcance de esta especificación. |
+| Estado | Requisitos válidos como base del producto; detalles y criterios señalados pendientes de concreción. Ninguno se declara implementado o probado. |
+| Versión | 0.3 |
+| Ciclo | Selección y asignación en [plan de ciclos](plan-ciclos.md) y [backlog](backlog-requisitos.md). |
 | Responsable | Equipo docente; validación y decisiones pendientes con el cliente. |
 | Próxima revisión | Al revisar las reglas, los criterios y las dudas de la especificación. |
 | Plantilla | [Especificación inicial](requisitos.md). |
@@ -14,9 +14,13 @@
 
 **Actualizados:** `RF-001`, `RF-007`, `RF-009`, `RF-012`, `RF-013`, `RF-016`, `RF-019`, `RF-021`, `RF-022` y `RF-029`, junto con sus criterios. **Añadidos:** `RF-030`–`RF-032` y sus criterios. **Pendientes de reformulación:** `RF-026`–`RF-028`, `RNF-009` y sus criterios históricos. Se mantienen los identificadores para trazabilidad; la [revisión de decisiones](revision-requisitos-dominio.md) identifica lo acordado y lo que sigue abierto.
 
+### Cambios en la versión 0.3
+
+Se distingue título obligatorio y descripción opcional; se separan clasificación manual (`RF-011`) y automática (`RF-033`); se añade persistencia del prototipo (`RNF-010`) y se planifican MVP y ciclos. La automatización forma parte del MVP, pero sus entradas, mecanismo y criterios concretos siguen pendientes.
+
 ## 1. Propósito, fuentes y alcance
 
-Tasks2000 pretende ayudar a registrar, consultar y priorizar tareas y compromisos en relación con objetivos. Esta propuesta cubre las necesidades documentadas de Anna y Marco, junto con las premisas de la visión. Se limita a la **especificación de requisitos**: la planificación del alcance, la selección del MVP y la asignación a ciclos se abordarán en el futuro. Las prioridades expresan únicamente una valoración inicial para revisar los requisitos.
+Tasks2000 pretende ayudar a registrar, consultar y priorizar tareas y compromisos en relación con objetivos. Esta especificación cubre las necesidades documentadas de Anna y Marco, junto con las premisas de la visión. El [plan de ciclos](plan-ciclos.md) selecciona el MVP y distingue la entrega obligatoria de los incrementos voluntarios. La prioridad de producto no implica inclusión en la entrega obligatoria.
 
 ### Fuentes
 
@@ -30,7 +34,7 @@ Los identificadores de origen no se fusionan: `N` y `PROB` corresponden a Anna; 
 
 ### Términos y decisiones provisionales
 
-1. Una **tarea** tiene descripción, estado pendiente o completada y, opcionalmente, objetivo, duración estimada y datos temporales. Una **cita** es un compromiso con fecha y hora de inicio fija; aquí se gestiona como un tipo de tarea para simplificar el lenguaje, sin imponer el modelo interno.
+1. Una **tarea** tiene título no vacío, descripción opcional, estado pendiente o completada y, opcionalmente, objetivo, duración estimada y datos temporales. Una **cita** tiene título no vacío, descripción opcional y fecha y hora de inicio fija; aquí se gestiona como un tipo de tarea para simplificar el lenguaje, sin imponer el modelo interno.
 2. Una tarea ordinaria puede tener **plazo** o no tener fecha; un plazo expresa el último momento deseado para completarla, no una cita. Para citas, el inicio fijo es obligatorio. Una tarea sin fecha no se considera vencida.
 3. Para preservar el registro de asuntos todavía no clasificados, la asociación a un objetivo es **opcional en esta propuesta**. Esto matiza la formulación inicial de la visión y debe aprobarse. Un objetivo tiene nombre y prioridad; se propone que una tarea tenga como máximo un objetivo directo.
 4. Una tarea puede guardarse **sin clasificar** y debe permanecer visible entre los pendientes hasta que se indiquen importancia y urgencia. Se ha acordado definir reglas completas de orden que consideren plazo, duración y prioridad del objetivo; la fórmula, escala, datos ausentes y empates siguen pendientes. La regla anterior de prioridad primero no se considera aprobada.
@@ -38,46 +42,47 @@ Los identificadores de origen no se fusionan: `N` y `PROB` corresponden a Anna; 
 6. La eliminación de un objetivo se propone con **desvinculación sin borrar las tareas**, tras confirmación. Los avisos se proponen configurables y desactivables; no se garantiza su entrega si el canal o los permisos no están disponibles.
 7. Se trabaja con **un único nivel de objetivos**, sin actividades intermedias; la asociación de tareas es directa y opcional. `TaskGroup` representa categorías temáticas independientes de objetivos y matriz; su cardinalidad y operaciones aún no están acordadas.
 8. Un horario es una pauta semanal recurrente durante una vigencia, con excepciones que permiten usar un horario alternativo. El horario festivo prevalece desde las 00:00 de su fecha; el tratamiento de huecos y otras fronteras permanece pendiente. Solo se evalúan solapamientos de intervalos completos conocidos.
-9. La exploración de IA permanece abierta; los requisitos específicos anteriores se mantienen identificados **pendientes de reformulación**, sin asumir una operativa de planificación temporal.
+9. La asignación automática de importancia y urgencia forma parte del MVP (`RF-033`); quedan pendientes sus datos de entrada y mecanismo, que podrá utilizar reglas o IA. Los requisitos históricos de asistencia con IA siguen pendientes de reformulación y no presuponen planificación temporal.
 
 ## 2. Requisitos funcionales
 
-Todos los requisitos de esta sección tienen estado **Borrador**. La prioridad expresa importancia inicial: **Alta** para capacidades y salvaguardas centrales; **Media** para apoyo significativo sujeto a negociación; **Baja** para exploraciones con alcance incierto.
+Los requisitos se consideran válidos como base del producto; las etiquetas históricas «Borrador» indican que su redacción detallada o criterios pueden necesitar concreción, no que deban volverse a justificar desde cero. Las excepciones expresamente suspendidas o candidatas mantienen ese carácter. La prioridad expresa importancia de producto, no el ciclo de entrega.
 
 | ID | Requisito propuesto | Necesidades y problemas de origen | Prioridad y justificación | Estado |
 |---|---|---|---|---|
-| RF-001 | El sistema debe permitir registrar una tarea ordinaria con descripción no vacía, sin exigir fecha, objetivo, importancia ni urgencia. | N-002, N-010; PROB-002; NM-01, NM-06; PM-01; REV-04 | Alta: capturar con datos mínimos. | Borrador |
-| RF-002 | El sistema debe permitir registrar una cita con descripción, fecha y hora de inicio. | N-002, N-008; PROB-002, PROB-008; NM-01; PM-01; visión §75 | Alta: conservar compromisos de hora fija. | Borrador |
-| RF-003 | El sistema debe permitir modificar los datos de una tarea o cita y eliminarla tras confirmación. | N-007; PROB-007; NM-04; PM-04 | Alta: mantener compromisos al día. | Borrador |
-| RF-004 | El sistema debe permitir marcar una tarea o cita como completada y devolverla al estado pendiente. | N-007; PROB-007; NM-02; PM-05 | Alta: reflejar y corregir el estado. | Borrador |
-| RF-005 | El sistema debe permitir consultar las tareas y citas pendientes con su descripción, tipo, fecha y estado disponibles. | N-001, N-006; PROB-001; NM-01, NM-02; PM-02 | Alta: recuperar lo pendiente. | Borrador |
-| RF-006 | El sistema debe permitir consultar por separado las tareas y citas completadas. | N-006; PROB-006 | Media: recuperar resultados anteriores. | Borrador |
-| RF-007 | El sistema debe permitir crear, consultar y modificar objetivos de un único nivel con nombre y prioridad. | N-003, N-012; PROB-003; REV-06 | Alta: mantener los objetivos de Anna. | Borrador |
-| RF-008 | El sistema debe permitir eliminar un objetivo tras informar sobre las tareas asociadas y solicitar confirmación. | N-012; PROB-003 | Media: gestionar cambios sin pérdida inadvertida. | Borrador |
-| RF-009 | El sistema debe permitir asociar directamente una tarea o cita a un objetivo existente y desvincularla sin eliminar ninguno; la asociación es opcional. | N-003, N-012; PROB-003, PROB-004; REV-06, REV-07 | Alta: relacionar compromisos y objetivos. | Borrador |
-| RF-010 | El sistema debe permitir establecer o eliminar el plazo y la duración estimada de una tarea ordinaria. | N-004, N-008; PROB-004, PROB-008; NM-03, NM-07; PM-03, PM-07; visión §§3, 92 | Alta: disponer de datos de planificación. | Borrador |
-| RF-011 | El sistema debe permitir indicar y cambiar la importancia y la urgencia de una tarea ordinaria. | N-004; PROB-004; NM-03; PM-03; visión §75 | Alta: aplicar la premisa de la matriz. | Borrador |
-| RF-012 | El sistema debe presentar las tareas ordinarias pendientes clasificadas en los cuatro cuadrantes según la importancia y la urgencia indicadas, y permitir consultar por separado las pendientes sin clasificar. | N-004; PROB-004; NM-01; PM-02; visión §75; REV-04 | Alta: clasificar sin ocultar pendientes. | Borrador |
-| RF-013 | El sistema debe ordenar las tareas pendientes dentro de cada cuadrante mediante reglas que consideren plazo, duración y prioridad del objetivo. La fórmula, datos ausentes, escala y desempates requieren definición. | N-003, N-004; PROB-004; NM-03; PM-03; visión §§36, 92; REV-05 | Alta: apoyar la decisión sobre qué hacer primero. | Borrador; regla pendiente |
-| RF-014 | El sistema debe presentar las citas pendientes por separado de la matriz, ordenadas por fecha y hora de inicio. | N-008; PROB-008; NM-03; PM-03; visión §75 | Alta: distinguir compromisos fijos. | Borrador |
-| RF-015 | El sistema debe permitir consultar los compromisos con fecha en una vista cronológica para un periodo elegido. | N-005, N-008; PROB-005, PROB-008; NM-04; PM-04 | Media: comprender la distribución temporal. | Borrador |
-| RF-016 | El sistema debe permitir cambiar o quitar la fecha o el plazo de un compromiso y convertir explícitamente entre tarea sin fecha, tarea con plazo y cita, solicitando los datos necesarios y avisando antes de descartar información incompatible. | N-005, N-007; PROB-005, PROB-007; NM-04; PM-04; REV-08 | Alta: reorganizar pendientes. | Borrador |
-| RF-017 | El sistema debe permitir consultar las tareas pendientes sin fecha para facilitar su revisión y retomada. | N-001; PROB-001; NM-02, NM-04, NM-05; PM-05, PM-06 | Media: evitar que lo desplazado quede fuera de revisión. | Borrador |
-| RF-018 | El sistema debe permitir registrar y modificar una nota de seguimiento de una tarea pendiente. | NM-02, NM-04; PM-05 | Media: conservar contexto para retomarla. | Borrador |
-| RF-019 | El sistema debe permitir configurar, modificar y desactivar recordatorios para compromisos con fecha u hora; si un cambio de fecha invalida un aviso, debe mostrarlo y pedir que se cambie o desactive antes de confirmar. | N-001, N-008; PROB-001, PROB-008; NM-02; PM-02; REV-09 | Alta: apoyar el recuerdo oportuno. | Borrador |
-| RF-020 | El sistema debe informar cuando no sea posible activar un recordatorio por falta de autorización o disponibilidad del canal. | N-001, N-008; PROB-008; NM-02; PM-02 | Alta: evitar una falsa expectativa de aviso. | Borrador |
-| RF-021 | El sistema debe permitir definir y consultar horarios semanales recurrentes de franjas, con fechas de vigencia y excepciones para aplicar horarios alternativos. | N-005, N-010; PROB-005; NM-04, NM-07; PM-04, PM-07; visión §94; REV-01, REV-02 | Media: representar restricciones y margen personal. | Borrador |
-| RF-022 | El sistema debe advertir antes de confirmar de los solapamientos evaluables entre franjas aplicables y compromisos con intervalo completo conocido, permitiendo confirmar igualmente; si faltan datos para evaluar el intervalo, debe indicarlo. | N-005; PROB-005; NM-04, NM-07; PM-04, PM-07; REV-03 | Media: hacer visible un conflicto sin decidir por la persona. | Borrador; eventos y categorías pendientes |
-| RF-023 | El sistema debe permitir identificar un siguiente paso de un objetivo y consultarlo entre los pendientes. | N-003; PROB-003; NM-05; PM-06 | Media: ayudar a avanzar en objetivos sin plazo inmediato. | Borrador |
-| RF-024 | El sistema debe permitir registrar una dependencia externa o acuerdo pendiente como nota de una tarea y señalar si está pendiente o aclarado. | NM-08; PM-08; NM-04; PM-04 | Baja: explorar coordinación sin exigir agenda compartida. | Borrador |
-| RF-025 | El sistema debe permitir a la persona acceder a sus propios datos mediante identificación y cerrar la sesión. | N-009, N-013; PROB-009, PROB-001 | Alta: limitar acceso y recuperar datos. | Borrador |
-| RF-026 | Anteriormente: explicar los datos que se enviarían a un servicio externo antes de solicitar asistencia de planificación basada en IA. **Redacción suspendida**, dependiente de la operativa que se defina. | N-009, N-011; PROB-009, PROB-010; visión §11; REV-10 | Media: transparencia antes de compartir datos. | Pendiente de reformulación |
-| RF-027 | Anteriormente: solicitar asistencia de planificación con IA y revisar una propuesta. **Redacción suspendida**; no se asume una planificación temporal. | N-011; PROB-010; visión §11; REV-10 | Baja: exploración de IA. | Pendiente de reformulación |
-| RF-028 | Anteriormente: confirmar los cambios propuestos por IA antes de aplicarlos. **Redacción suspendida** hasta conocer qué operativa y cambios existirían. | N-011, N-009; PROB-010, PROB-009; visión §11; REV-10 | Baja: control humano. | Pendiente de reformulación |
-| RF-029 | El sistema debe permitir consultar los datos personales de la cuenta. La operación de eliminación y sus condiciones quedan pendientes de política. | N-009; PROB-009; REV-12 | Media: control sobre información personal. | Borrador; eliminación pendiente |
-| RF-030 | El sistema debe permitir consultar las franjas recurrentes aplicables en una fecha dentro de una vigencia, usando el horario alternativo cuando exista una excepción. | N-005, N-010; PROB-005; NM-04; PM-04; REV-01 | Media: comprender el horario aplicable. | Borrador |
-| RF-031 | El horario festivo debe prevalecer desde las 00:00 de la fecha festiva sobre cualquier franja iniciada el día anterior. | N-005; PROB-005; NM-04; PM-04; REV-02 | Media: aplicar la excepción festiva. | Borrador; huecos y representación pendientes |
-| RF-032 | **Candidato para revisión:** el sistema permitiría consultar las categorías temáticas disponibles y las tareas vinculadas a cada categoría. La operación es una propuesta, no una decisión de REV-11. | visión, figura 1; `TaskGroup`; REV-11 | Media: explorar acceso a agrupaciones. | Borrador; operaciones y cardinalidad pendientes |
+| <a id="rf-001"></a>RF-001 | El sistema debe permitir registrar una tarea ordinaria con título no vacío y descripción opcional, sin exigir fecha, objetivo, importancia ni urgencia. | N-002, N-010; PROB-002; NM-01, NM-06; PM-01; REV-04 | Alta: capturar con datos mínimos. | Válido |
+| <a id="rf-002"></a>RF-002 | El sistema debe permitir registrar una cita con título no vacío, descripción opcional y fecha y hora de inicio. | N-002, N-008; PROB-002, PROB-008; NM-01; PM-01; visión §75 | Alta: conservar compromisos de hora fija. | Válido |
+| <a id="rf-003"></a>RF-003 | El sistema debe permitir modificar los datos de una tarea o cita y eliminarla tras confirmación. | N-007; PROB-007; NM-04; PM-04 | Alta: mantener compromisos al día. | Borrador |
+| <a id="rf-004"></a>RF-004 | El sistema debe permitir marcar una tarea o cita como completada y devolverla al estado pendiente. | N-007; PROB-007; NM-02; PM-05 | Alta: reflejar y corregir el estado. | Borrador |
+| <a id="rf-005"></a>RF-005 | El sistema debe permitir consultar las tareas y citas pendientes con su título, descripción cuando exista, tipo, fecha y estado disponibles. | N-001, N-006; PROB-001; NM-01, NM-02; PM-02 | Alta: recuperar lo pendiente. | Válido |
+| <a id="rf-006"></a>RF-006 | El sistema debe permitir consultar por separado las tareas y citas completadas. | N-006; PROB-006 | Media: recuperar resultados anteriores. | Borrador |
+| <a id="rf-007"></a>RF-007 | El sistema debe permitir crear, consultar y modificar objetivos de un único nivel con nombre y prioridad. | N-003, N-012; PROB-003; REV-06 | Alta: mantener los objetivos de Anna. | Borrador |
+| <a id="rf-008"></a>RF-008 | El sistema debe permitir eliminar un objetivo tras informar sobre las tareas asociadas y solicitar confirmación. | N-012; PROB-003 | Media: gestionar cambios sin pérdida inadvertida. | Borrador |
+| <a id="rf-009"></a>RF-009 | El sistema debe permitir asociar directamente una tarea o cita a un objetivo existente y desvincularla sin eliminar ninguno; la asociación es opcional. | N-003, N-012; PROB-003, PROB-004; REV-06, REV-07 | Alta: relacionar compromisos y objetivos. | Borrador |
+| <a id="rf-010"></a>RF-010 | El sistema debe permitir establecer o eliminar el plazo y la duración estimada de una tarea ordinaria. | N-004, N-008; PROB-004, PROB-008; NM-03, NM-07; PM-03, PM-07; visión §§3, 92 | Alta: disponer de datos de planificación. | Borrador |
+| <a id="rf-011"></a>RF-011 | El sistema debe permitir a la persona indicar y cambiar manualmente la importancia y la urgencia de una tarea ordinaria. | N-004; PROB-004; NM-03; PM-03; visión §75 | Alta: aplicar la premisa de la matriz sin automatización. | Válido |
+| <a id="rf-012"></a>RF-012 | El sistema debe presentar las tareas ordinarias pendientes clasificadas en los cuatro cuadrantes según la importancia y la urgencia indicadas, y permitir consultar por separado las pendientes sin clasificar. | N-004; PROB-004; NM-01; PM-02; visión §75; REV-04 | Alta: clasificar sin ocultar pendientes. | Borrador |
+| <a id="rf-013"></a>RF-013 | El sistema debe ordenar las tareas pendientes dentro de cada cuadrante mediante reglas que consideren plazo, duración y prioridad del objetivo. La fórmula, datos ausentes, escala y desempates requieren definición. | N-003, N-004; PROB-004; NM-03; PM-03; visión §§36, 92; REV-05 | Alta: apoyar la decisión sobre qué hacer primero. | Borrador; regla pendiente |
+| <a id="rf-014"></a>RF-014 | El sistema debe presentar las citas pendientes por separado de la matriz, ordenadas por fecha y hora de inicio. | N-008; PROB-008; NM-03; PM-03; visión §75 | Alta: distinguir compromisos fijos. | Borrador |
+| <a id="rf-015"></a>RF-015 | El sistema debe permitir consultar los compromisos con fecha en una vista cronológica para un periodo elegido. | N-005, N-008; PROB-005, PROB-008; NM-04; PM-04 | Media: comprender la distribución temporal. | Borrador |
+| <a id="rf-016"></a>RF-016 | El sistema debe permitir cambiar o quitar la fecha o el plazo de un compromiso y convertir explícitamente entre tarea sin fecha, tarea con plazo y cita, solicitando los datos necesarios y avisando antes de descartar información incompatible. | N-005, N-007; PROB-005, PROB-007; NM-04; PM-04; REV-08 | Alta: reorganizar pendientes. | Borrador |
+| <a id="rf-017"></a>RF-017 | El sistema debe permitir consultar las tareas pendientes sin fecha para facilitar su revisión y retomada. | N-001; PROB-001; NM-02, NM-04, NM-05; PM-05, PM-06 | Media: evitar que lo desplazado quede fuera de revisión. | Borrador |
+| <a id="rf-018"></a>RF-018 | El sistema debe permitir registrar y modificar una nota de seguimiento de una tarea pendiente. | NM-02, NM-04; PM-05 | Media: conservar contexto para retomarla. | Borrador |
+| <a id="rf-019"></a>RF-019 | El sistema debe permitir configurar, modificar y desactivar recordatorios para compromisos con fecha u hora; si un cambio de fecha invalida un aviso, debe mostrarlo y pedir que se cambie o desactive antes de confirmar. | N-001, N-008; PROB-001, PROB-008; NM-02; PM-02; REV-09 | Alta: apoyar el recuerdo oportuno. | Borrador |
+| <a id="rf-020"></a>RF-020 | El sistema debe informar cuando no sea posible activar un recordatorio por falta de autorización o disponibilidad del canal. | N-001, N-008; PROB-008; NM-02; PM-02 | Alta: evitar una falsa expectativa de aviso. | Borrador |
+| <a id="rf-021"></a>RF-021 | El sistema debe permitir definir y consultar horarios semanales recurrentes de franjas, con fechas de vigencia y excepciones para aplicar horarios alternativos. | N-005, N-010; PROB-005; NM-04, NM-07; PM-04, PM-07; visión §94; REV-01, REV-02 | Media: representar restricciones y margen personal. | Borrador |
+| <a id="rf-022"></a>RF-022 | El sistema debe advertir antes de confirmar de los solapamientos evaluables entre franjas aplicables y compromisos con intervalo completo conocido, permitiendo confirmar igualmente; si faltan datos para evaluar el intervalo, debe indicarlo. | N-005; PROB-005; NM-04, NM-07; PM-04, PM-07; REV-03 | Media: hacer visible un conflicto sin decidir por la persona. | Borrador; eventos y categorías pendientes |
+| <a id="rf-023"></a>RF-023 | El sistema debe permitir identificar un siguiente paso de un objetivo y consultarlo entre los pendientes. | N-003; PROB-003; NM-05; PM-06 | Media: ayudar a avanzar en objetivos sin plazo inmediato. | Borrador |
+| <a id="rf-024"></a>RF-024 | El sistema debe permitir registrar una dependencia externa o acuerdo pendiente como nota de una tarea y señalar si está pendiente o aclarado. | NM-08; PM-08; NM-04; PM-04 | Baja: explorar coordinación sin exigir agenda compartida. | Borrador |
+| <a id="rf-025"></a>RF-025 | El sistema debe permitir a la persona acceder a sus propios datos mediante identificación y cerrar la sesión. | N-009, N-013; PROB-009, PROB-001 | Alta: limitar acceso y recuperar datos. | Borrador |
+| <a id="rf-026"></a>RF-026 | Anteriormente: explicar los datos que se enviarían a un servicio externo antes de solicitar asistencia de planificación basada en IA. **Redacción suspendida**, dependiente de la operativa que se defina. | N-009, N-011; PROB-009, PROB-010; visión §11; REV-10 | Media: transparencia antes de compartir datos. | Pendiente de reformulación |
+| <a id="rf-027"></a>RF-027 | Anteriormente: solicitar asistencia de planificación con IA y revisar una propuesta. **Redacción suspendida**; no se asume una planificación temporal. | N-011; PROB-010; visión §11; REV-10 | Baja: exploración de IA. | Pendiente de reformulación |
+| <a id="rf-028"></a>RF-028 | Anteriormente: confirmar los cambios propuestos por IA antes de aplicarlos. **Redacción suspendida** hasta conocer qué operativa y cambios existirían. | N-011, N-009; PROB-010, PROB-009; visión §11; REV-10 | Baja: control humano. | Pendiente de reformulación |
+| <a id="rf-029"></a>RF-029 | El sistema debe permitir consultar los datos personales de la cuenta. La operación de eliminación y sus condiciones quedan pendientes de política. | N-009; PROB-009; REV-12 | Media: control sobre información personal. | Borrador; eliminación pendiente |
+| <a id="rf-030"></a>RF-030 | El sistema debe permitir consultar las franjas recurrentes aplicables en una fecha dentro de una vigencia, usando el horario alternativo cuando exista una excepción. | N-005, N-010; PROB-005; NM-04; PM-04; REV-01 | Media: comprender el horario aplicable. | Borrador |
+| <a id="rf-031"></a>RF-031 | El horario festivo debe prevalecer desde las 00:00 de la fecha festiva sobre cualquier franja iniciada el día anterior. | N-005; PROB-005; NM-04; PM-04; REV-02 | Media: aplicar la excepción festiva. | Borrador; huecos y representación pendientes |
+| <a id="rf-032"></a>RF-032 | **Candidato para revisión:** el sistema permitiría consultar las categorías temáticas disponibles y las tareas vinculadas a cada categoría. La operación es una propuesta, no una decisión de REV-11. | visión, figura 1; `TaskGroup`; REV-11 | Media: explorar acceso a agrupaciones. | Borrador; operaciones y cardinalidad pendientes |
+| <a id="rf-033"></a>RF-033 | El sistema debe asignar automáticamente importancia y urgencia a las tareas ordinarias. Los datos de entrada y el mecanismo de asignación quedan pendientes de definición. | N-004, N-011; PROB-004, PROB-010; NM-03; PM-03; visión §§11, 75; decisión docente | Alta para el MVP; no exigido en el ciclo 1. | Válido; operativa y criterios pendientes |
 
 ## 3. Requisitos no funcionales
 
@@ -85,15 +90,16 @@ Los valores de prueba son **umbrales propuestos**, no medidas obtenidas de Anna 
 
 | ID | Requisito propuesto | Necesidades y problemas de origen | Prioridad y justificación | Estado |
 |---|---|---|---|---|
-| RNF-001 | Las tareas de registro, consulta y actualización deben poder completarse a 360 × 800 píxeles sin desplazamiento horizontal de página ni controles inaccesibles. | N-002, N-006; PROB-002, PROB-006; NM-01; PM-01; visión mobile-first | Alta: uso móvil de referencia. | Borrador |
-| RNF-002 | Los flujos de registro y consulta deben ser operables mediante teclado y mostrar el foco en cada control interactivo. | N-002, N-006; PROB-002, PROB-006; notas de accesibilidad | Alta: acceso sin ratón. | Borrador |
-| RNF-003 | Los datos privados de una cuenta solo deben ser accesibles o modificables por su titular autorizado. | N-009; PROB-009 | Alta: confidencialidad y control. | Borrador |
-| RNF-004 | La comunicación de datos privados entre cliente y servicio, y entre servicios que procesen esos datos, debe usar transporte cifrado y autenticado. | N-009; PROB-009; riesgo de privacidad | Alta: protección en tránsito. | Borrador |
-| RNF-005 | Las tareas, citas, objetivos y cambios confirmados deben conservarse tras cerrar sesión y volver a acceder con la misma cuenta. | N-013, N-006; PROB-001, PROB-006; NM-01; PM-02 | Alta: recuperación fiable. | Borrador |
-| RNF-006 | Ante un fallo al guardar, el sistema debe informar de que el cambio no se confirmó y conservar en la sesión los datos introducidos para permitir reintentar. | N-013, N-010; PROB-002; NM-06; PM-01 | Alta: evitar pérdida silenciosa y repetición innecesaria. | Borrador |
-| RNF-007 | En el entorno de referencia acordado para pruebas, el percentil 95 del tiempo entre solicitar la consulta y mostrar hasta 100 pendientes debe ser de 2 segundos o menos, excluida la latencia de red simulada. | N-006, N-010; PROB-001; NM-06; PM-02 | Media: consulta con esfuerzo temporal acotado. | Borrador |
-| RNF-008 | En una prueba moderada con al menos 5 participantes del público objetivo, al menos 4 deben registrar y recuperar una tarea de ejemplo sin ayuda del evaluador; el protocolo y la muestra deben documentarse. | N-002, N-010; PROB-002; NM-01, NM-06; PM-01 | Media: comprobar una señal de facilidad de uso. | Borrador |
-| RNF-009 | Anteriormente: limitar el envío de datos de agenda a IA a los datos mostrados antes de confirmar. La salvaguarda se conserva como intención, pendiente de reformulación con la operativa. | N-009, N-011; PROB-009, PROB-010; REV-10 | Alta si se incluye IA: minimización de datos. | Pendiente de reformulación |
+| <a id="rnf-001"></a>RNF-001 | Las tareas de registro, consulta y actualización deben poder completarse a 360 × 800 píxeles sin desplazamiento horizontal de página ni controles inaccesibles. | N-002, N-006; PROB-002, PROB-006; NM-01; PM-01; visión mobile-first | Alta: uso móvil de referencia. | Borrador |
+| <a id="rnf-002"></a>RNF-002 | Los flujos de registro y consulta deben ser operables mediante teclado y mostrar el foco en cada control interactivo. | N-002, N-006; PROB-002, PROB-006; notas de accesibilidad | Alta: acceso sin ratón. | Borrador |
+| <a id="rnf-003"></a>RNF-003 | Los datos privados de una cuenta solo deben ser accesibles o modificables por su titular autorizado. | N-009; PROB-009 | Alta: confidencialidad y control. | Borrador |
+| <a id="rnf-004"></a>RNF-004 | La comunicación de datos privados entre cliente y servicio, y entre servicios que procesen esos datos, debe usar transporte cifrado y autenticado. | N-009; PROB-009; riesgo de privacidad | Alta: protección en tránsito. | Borrador |
+| <a id="rnf-005"></a>RNF-005 | Las tareas, citas, objetivos y cambios confirmados deben conservarse tras cerrar sesión y volver a acceder con la misma cuenta. | N-013, N-006; PROB-001, PROB-006; NM-01; PM-02 | Alta: recuperación fiable. | Borrador |
+| <a id="rnf-006"></a>RNF-006 | Ante un fallo al guardar, el sistema debe informar de que el cambio no se confirmó y conservar en la sesión los datos introducidos para permitir reintentar. | N-013, N-010; PROB-002; NM-06; PM-01 | Alta: evitar pérdida silenciosa y repetición innecesaria. | Borrador |
+| <a id="rnf-007"></a>RNF-007 | En el entorno de referencia acordado para pruebas, el percentil 95 del tiempo entre solicitar la consulta y mostrar hasta 100 pendientes debe ser de 2 segundos o menos, excluida la latencia de red simulada. | N-006, N-010; PROB-001; NM-06; PM-02 | Media: consulta con esfuerzo temporal acotado. | Borrador |
+| <a id="rnf-008"></a>RNF-008 | En una prueba moderada con al menos 5 participantes del público objetivo, al menos 4 deben registrar y recuperar una tarea de ejemplo sin ayuda del evaluador; el protocolo y la muestra deben documentarse. | N-002, N-010; PROB-002; NM-01, NM-06; PM-01 | Media: comprobar una señal de facilidad de uso. | Borrador |
+| <a id="rnf-009"></a>RNF-009 | Anteriormente: limitar el envío de datos de agenda a IA a los datos mostrados antes de confirmar. La salvaguarda se conserva como intención, pendiente de reformulación con la operativa. | N-009, N-011; PROB-009, PROB-010; REV-10 | Alta si se incluye IA: minimización de datos. | Pendiente de reformulación |
+| <a id="rnf-010"></a>RNF-010 | Las tareas ordinarias y su estado y clasificación confirmados deben conservarse al cerrar y volver a abrir el prototipo en el mismo dispositivo. | N-013, N-006; PROB-001, PROB-006; NM-01; PM-02 | Alta para el ciclo 1; no sustituye la recuperación por cuenta de RNF-005. | Válido |
 
 ## 4. Criterios de aceptación
 
@@ -103,10 +109,10 @@ Cada criterio se vincula a un requisito. Las fechas y prioridades de los ejemplo
 
 | ID | Requisito | Criterio verificable propuesto |
 |---|---|---|
-| AC-001 | RF-001 | Dada una descripción no vacía y sin fecha, objetivo, importancia ni urgencia, al confirmar se crea una tarea pendiente recuperable y sin clasificar. |
-| AC-002 | RF-001 | Con descripción vacía o solo espacios, al intentar guardar no se crea la tarea y se explica el dato que falta. |
-| AC-003 | RF-002 | Con descripción, fecha y hora válidas, al confirmar se crea una cita que conserva esos datos. Si falta fecha u hora, no se crea y se informa de la causa. |
-| AC-004 | RF-003 | Al modificar y confirmar una descripción se muestra el cambio; si se cancela, se mantienen los datos anteriores. |
+| AC-001 | RF-001 | Dado un título no vacío, sin descripción, fecha, objetivo, importancia ni urgencia, al confirmar se crea una tarea pendiente recuperable y sin clasificar. Si se proporciona descripción, también se conserva. |
+| AC-002 | RF-001 | Con título vacío o solo espacios, al intentar guardar no se crea la tarea y se explica el dato que falta, exista o no descripción. |
+| AC-003 | RF-002 | Con título no vacío, fecha y hora válidas, se crea una cita que conserva esos datos, con o sin descripción; si se proporciona descripción, se conserva. Si falta el título, la fecha o la hora, no se crea y se informa de la causa; un título de solo espacios se rechaza. |
+| AC-004 | RF-003 | Al modificar y confirmar un título o una descripción se muestra el cambio; si se cancela, se mantienen los datos anteriores. El título vacío o de solo espacios se rechaza y la descripción puede quedar vacía. |
 | AC-005 | RF-003 | Al solicitar eliminar, se pide confirmación; si se cancela, el elemento permanece; si se confirma, deja de aparecer en las consultas habituales. |
 | AC-006 | RF-004 | Al completar un elemento pendiente aparece como completado; al devolverlo a pendiente vuelve a mostrarse entre los pendientes sin duplicarse. |
 | AC-007 | RF-005 | Con una tarea sin fecha y una cita futura pendientes, la consulta muestra ambas con su tipo y los datos temporales disponibles; sin pendientes se muestra un estado vacío. |
@@ -144,6 +150,7 @@ Cada criterio se vincula a un requisito. Las fechas y prioridades de los ejemplo
 | AC-048 | RF-030 | Una franja de lunes se muestra en los lunes comprendidos en la vigencia; en un lunes con excepción se consultan las franjas aplicables del horario alternativo. |
 | AC-049 | RF-031 | Si una franja ordinaria comenzó el lunes a las 22:00 y el martes es festivo, la pauta festiva prevalece a partir del martes a las 00:00; la representación de las horas sin cobertura permanece pendiente. |
 | AC-050 | RF-032 | **Criterio candidato:** dada una categoría existente con dos tareas vinculadas, al consultarla se muestran ambas; una categoría sin tareas muestra un estado vacío. Su aplicabilidad depende de aprobar la operación. |
+| AC-051 | RF-033 | **Pendiente de concreción:** definir ejemplos de entradas, resultados esperados y tratamiento de datos insuficientes una vez acordada la operativa. La automatización no se considera verificada hasta disponer de criterios ejecutables. |
 
 ### 4.2 No funcionales
 
@@ -158,6 +165,7 @@ Cada criterio se vincula a un requisito. Las fechas y prioridades de los ejemplo
 | AC-042 | RNF-007 | Con 100 solicitudes de consulta de una cuenta con 100 pendientes, en el entorno de referencia acordado y excluyendo la latencia simulada, al menos 95 respuestas se muestran en 2 segundos o menos; se registra el método. |
 | AC-043 | RNF-008 | Según un protocolo documentado, al menos 4 de 5 participantes completan sin ayuda el registro y la recuperación de una tarea; se documentan también fallos, contexto y limitaciones de la muestra. |
 | AC-044 | RNF-009 | **Pendiente de reformulación:** la prueba de minimización se concretará cuando se definan la operativa y los datos que, en su caso, se envíen. |
+| AC-052 | RNF-010 | Tras crear una tarea, clasificarla y cerrar y volver a abrir el prototipo en el mismo dispositivo, se recuperan su título, descripción si existe, estado y clasificación confirmados; una tarea sin clasificar permanece recuperable sin clasificación. |
 
 ## 5. Trazabilidad y cobertura
 
@@ -177,11 +185,11 @@ Los enlaces de las fuentes permiten continuar desde cada ID hacia tareas y evide
 | NM-07 | RF-010, RF-021, RF-022 | Permiten registrar duración y descanso; no miden energía ni determinan capacidad real. |
 | NM-08 | RF-024 | Solo registro personal de una dependencia; no se deduce ni compromete una agenda multiusuario. |
 
-Quedan pendientes los enlaces a decisiones de diseño, implementación y pruebas ejecutadas cuando esos artefactos existan. El estado de todos los elementos sigue siendo **Borrador**.
+Quedan pendientes los enlaces a decisiones de diseño, implementación y pruebas ejecutadas cuando esos artefactos existan. La validez de los requisitos no implica implementación ni pruebas superadas.
 
 ## 6. Dudas y supuestos pendientes
 
-1. **Compatibilidad:** concretar los dispositivos, navegadores y condiciones que deben cubrir los requisitos de uso. La planificación de alcance, MVP y ciclos queda fuera de este documento.
+1. **Compatibilidad:** concretar los dispositivos, navegadores y condiciones que deben cubrir los requisitos de uso. La planificación de alcance, MVP y ciclos se mantiene en el plan y el backlog enlazados.
 2. **Regla de prioridad:** definir reglas completas con plazo, duración y prioridad del objetivo, incluidos datos ausentes y empates. Se acordó permitir tareas sin clasificar; no se ha decidido una fórmula.
 3. **Datos y tipos:** límite y formato de descripciones, cardinalidad de objetivos, conversión entre tarea y cita, duración de citas, estados adicionales, archivo y recuperación de elementos eliminados.
 4. **Fechas y planificación:** zona horaria, horario de verano, periodos que cruzan medianoche, límites de consulta, detección de conflictos con duración desconocida y si se desea replanificación asistida o solo cambios manuales.
