@@ -1,0 +1,20 @@
+# Definición de problemas de Anna
+
+**Estado:** borrador docente. La fuente es la visión y, donde se señala, las notas preliminares; no se han observado ni validado estos problemas con Anna. Los resultados y consecuencias no expresados en la fuente se formulan como inferencias.
+
+| ID | Tarea y necesidades | Contexto, dificultad principal y consecuencia | Dudas |
+|---|---|---|---|
+| PROB-001 | [Revisar pendientes](tarea-01.md); N-001, N-013 | Anna guarda asuntos en notas y calendario, pero rara vez consulta las notas y puede pasar días sin revisar el calendario. Así se arriesga a descubrir compromisos importantes cuando ya no queda tiempo. | ¿Cuándo consulta y qué situaciones interrumpen ese hábito? |
+| PROB-002 | [Anotar tareas y citas](tarea-02.md); N-002, N-010 | Al anotar compromisos en notas o calendario necesita conservar información útil sin añadir demasiado esfuerzo. Que determinados datos sean necesarios es una inferencia; anotarlos no garantiza que vuelva a consultarlos. | ¿Qué datos conoce al capturar y qué esfuerzo acepta? |
+| PROB-003 | [Gestionar objetivos y asociaciones](tarea-03.md); N-003, N-012 | Anna quiere relacionar tareas con objetivos y mantener estos actualizados. La visión no explica cómo hacerlo ni qué ocurre con tareas asociadas cuando cambia un objetivo; esa falta de definición dificulta diseñar el proceso. | ¿Debe existir siempre una asociación? ¿Qué pasa al eliminar un objetivo? |
+| PROB-004 | [Priorizar pendientes](tarea-04.md); N-003, N-004 | Al decidir el orden, Anna quiere considerar plazos y prioridades de objetivos, pero le resulta difícil planificar usando solo la fecha. Necesita distinguir qué atender antes cuando compiten tareas. | ¿Cómo combina plazo, esfuerzo e importancia? |
+| PROB-005 | [Reorganizar el plan](tarea-05.md); N-005, N-010 | Cuando una nueva tarea se solapa con las previstas, mantener y redistribuir horarios le resulta difícil y tedioso. Esto puede exigirle tiempo adicional y desplazar otros compromisos. | ¿Qué restricciones son fijas y qué nivel de ayuda desea? |
+| PROB-006 | [Consultar tareas completadas](tarea-06.md); N-006, N-013 | Anna quiere consultar tareas completadas en cualquier momento, pero la visión no describe el registro actual ni cómo recupera el historial. Es necesario precisar qué información debe poder encontrar. | ¿Qué historial y plazo de conservación necesita? |
+| PROB-007 | [Actualizar tareas](tarea-07.md); N-007 | Anna quiere modificar o eliminar tareas; las anotaciones proponen también marcarlas como completadas o archivarlas. Sin una definición de estados y efectos, puede resultar difícil mantener información coherente; es una consecuencia hipotética. | ¿Cómo se distingue completar, archivar y eliminar? |
+| PROB-008 | [Revisar citas y plazos](tarea-08.md); N-001, N-008 | Al depender del calendario para compromisos temporales y no consultarlo durante días, Anna puede enterarse tarde de una cita o de un plazo. Este problema comparte la falta de consulta con PROB-001, pero se centra en la oportunidad temporal. | ¿Qué antelación y canal son apropiados para cada caso? |
+| PROB-009 | [Proteger privacidad](tarea-09.md); N-009 | Anna teme que terceros conozcan información privada, incluida su agenda. Antes de confiar sus compromisos a un servicio necesitaría garantías comprensibles; esta última parte es una inferencia. | ¿Qué accesos, amenazas y garantías le preocupan? |
+| PROB-010 | [Pedir ayuda para planificar](tarea-10.md); N-011, N-009 | Anna ha utilizado LLM para planificar, pero le cuesta expresar instrucciones y no obtiene los resultados deseados. No se conoce qué errores se producen ni qué datos aceptaría compartir. | ¿Qué tipo de ayuda sería útil y bajo qué condiciones de privacidad? |
+
+## Síntesis
+
+Los problemas conectan la captura y consulta de compromisos con la priorización y la adaptación del plan. Mantener datos fiables y privados es una condición transversal. La asistencia mediante IA es una línea exploratoria, no una solución validada ni una decisión de alcance.

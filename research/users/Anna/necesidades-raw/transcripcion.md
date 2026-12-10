@@ -1,0 +1,30 @@
+# Anotaciones sobre las necesidades de Anna
+
+- Organizar el tiempo al menor coste.
+- Consultar las tareas de forma fácil, en cualquier momento y lugar.
+- Obtener recordatorios de tareas.
+- Obtener una lista de tareas priorizadas.
+- Mantener la privacidad de sus actividades y datos.
+- Privacidad → fiabilidad → disponibilidad.
+- Recordar citas con fecha fija.
+- Recordar plazos de entrega.
+- Priorizar tareas en torno a objetivos.
+- Priorizar en función del plazo y el esfuerzo [formulación incompleta; aparece una interrogación].
+- CRUD de tareas y objetivos.
+- Comprobar coherencia al anotar [formulación incompleta].
+- Persistencia.
+- Delegar tareas.
+- Marcar tareas como completadas o archivarlas.
+- Agenda multiusuario / grupo.
+- Consultar burndown de tareas.
+- Vista de calendario dinámica, localizada y temporal.
+- Distribución de tareas en calendario basada en horarios y «localizad…» [formulación incompleta].
+- Ley [texto ilegible] IA.
+- Obtener informes.
+- Anotar tareas y citas.
+- Garantías de accesibilidad:
+  - Doc.
+  - IEEE.
+  - MDN.
+  - OWASP.
+- Mobile First.

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="370" viewBox="0 0 1160 370" role="img" aria-labelledby="title description">
+  <title id="title">Ciclo iterativo del Diseño Centrado en el Usuario</title>
+  <desc id="description">Investigar conduce a definir, después a diseñar y prototipar y después a evaluar. Una flecha de retorno, etiquetada Mejorar y repetir, conecta la evaluación con la investigación para iniciar una nueva iteración.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 1 1 L 9 5 L 1 9 Z" fill="#226574"/>
+    </marker>
+  </defs>
+  <rect width="1160" height="370" rx="18" fill="#f5f8fa"/>
+  <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+    <text x="580" y="44" font-size="20" font-weight="700" fill="#42566b" letter-spacing="2">PROCESO ITERATIVO DE DCU</text>
+    <g fill="none" stroke="#226574" stroke-width="3" marker-end="url(#arrow)">
+      <path d="M 250 155 H 322"/>
+      <path d="M 540 155 H 612"/>
+      <path d="M 830 155 H 902"/>
+      <path d="M 1015 235 V 294 Q 1015 315 994 315 H 166 Q 145 315 145 294 V 243"/>
+    </g>
+    <g stroke="#a7c3cc" stroke-width="1.5" fill="#ffffff">
+      <rect x="40" y="80" width="210" height="155" rx="14"/>
+      <rect x="330" y="80" width="210" height="155" rx="14"/>
+      <rect x="620" y="80" width="210" height="155" rx="14"/>
+      <rect x="910" y="80" width="210" height="155" rx="14"/>
+    </g>
+    <g fill="#226574" font-size="18" font-weight="700">
+      <text x="145" y="113">01</text>
+      <text x="435" y="113">02</text>
+      <text x="725" y="113">03</text>
+      <text x="1015" y="113">04</text>
+    </g>
+    <g fill="#142b42" font-size="26" font-weight="700">
+      <text x="145" y="157">Investigar</text>
+      <text x="435" y="157">Definir</text>
+      <text x="725" y="148">Diseñar y</text>
+      <text x="725" y="179">prototipar</text>
+      <text x="1015" y="157">Evaluar</text>
+    </g>
+    <g fill="#42566b" font-size="17">
+      <text x="145" y="194">Comprender personas,</text>
+      <text x="145" y="215">tareas y contexto</text>
+      <text x="435" y="194">Delimitar el problema</text>
+      <text x="435" y="215">y el resultado esperado</text>
+      <text x="725" y="215">Explorar alternativas</text>
+      <text x="1015" y="194">Comprobar el uso</text>
+      <text x="1015" y="215">con personas</text>
+    </g>
+    <rect x="410" y="286" width="340" height="58" rx="29" fill="#e1eeec" stroke="#a7c3cc"/>
+    <text x="580" y="322" fill="#174f5b" font-size="25" font-weight="700">Mejorar y repetir</text>
+  </g>
+</svg>
