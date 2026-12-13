@@ -1,10 +1,20 @@
 # Tasks2000: proyecto de la asignatura
 
-Este directorio es la raíz del proyecto de vuestro grupo. Tasks2000 es una propuesta de aplicación de productividad centrada en Anna. Empezad por la [visión](docs/vision/vision.md) y completad la [actividad 1](docs/students/enunciado.md).
+Tasks2000 es una propuesta de aplicación de productividad centrada en Anna.
+Este repositorio público reúne material docente y una implementación de
+referencia para consulta. Cada grupo desarrollará y entregará su propia versión
+en un repositorio privado, siguiendo las indicaciones del docente.
+
+Para empezar, consultad la [visión](docs/vision/vision.md), el
+[enunciado de las actividades](docs/students/enunciado.md) y las guías
+enumeradas en [Contenido](#contenido).
 
 ## Preparar el repositorio del grupo
 
-Uno de los integrantes realiza la configuración inicial; después, el resto puede colaborar en el repositorio privado.
+Si el docente facilita un ZIP como punto de partida, uno de los integrantes
+realiza la configuración siguiente; después, el resto puede colaborar en el
+repositorio privado. Estas instrucciones son para el repositorio **del grupo**,
+no para publicar cambios en este repositorio de referencia.
 
 1. Descargad el ZIP facilitado por el docente y descomprimidlo. Abrid una terminal dentro de la carpeta extraída `project`, donde se encuentra este `README.md`. Necesitáis Git instalado y una cuenta de GitHub.
 2. En GitHub, cread un repositorio nuevo con visibilidad **Private**. Dejadlo vacío: no añadáis README, `.gitignore` ni licencia desde GitHub. Copiad su dirección HTTPS desde el botón **Code**.
@@ -38,22 +48,44 @@ Antes de empezar, coordinad los cambios del grupo y actualizad vuestra copia con
 
 ## Contenido
 
-- **Para ejecutar o modificar el prototipo:** comienza por la
-  [guía de desarrollo](docs/guides/development.md) y después consulta la
-  [guía de pruebas](docs/guides/testing.md). La evaluación de uso del ciclo 1
-  sigue pendiente.
-- `docs/vision/`: visión y contexto de Anna.
-- [`dev/`](dev/): implementación común del servicio, cliente y despliegue.
-- [Guía de desarrollo](docs/guides/development.md) y [arquitectura inicial](docs/architecture/overview.md).
-- `docs/students/`: instrucciones de las actividades.
-- `docs/assets/`: imágenes y ejemplos de documentación. Los documentos del **Cliente IRC Web** son ejemplos de otro proyecto, no requisitos de Tasks2000.
-- [`proc/`](proc/README.md): artefactos comunes del proyecto y documentación específica de cada ciclo.
-  - `proc/research/`: plantillas y trabajo de investigación y análisis.
-  - `proc/requirements/`: especificación de requisitos y rúbrica.
-  - `proc/domain/`: modelo de dominio.
-  - `proc/ciclos/ciclo-N/`: artefactos específicos del ciclo N.
+### Actividades y guías
 
-La actividad 1 termina con la propuesta de requisitos de cada grupo. El docente combinará las respuestas para preparar una especificación común desde la que abordar el diseño.
+- [Visión del proyecto](docs/vision/vision.md) y
+  [enunciado de las actividades](docs/students/enunciado.md).
+- [Guía para elaborar requisitos](docs/guias/guia-elaboracion-requisitos.md),
+  también disponible en [PDF](docs/guias/guia-elaboracion-requisitos.pdf).
+- [Guía de desarrollo con Flutter](docs/guias/flutter/README.md): recorrido
+  desde Dart y la preparación del entorno hasta interfaces, servicios, pruebas
+  y distribución web y Android, con anexos de consulta.
+- [Guía de desarrollo del prototipo](docs/guides/development.md): puesta en
+  marcha y configuración de la API, MongoDB y el cliente Flutter.
+- [Guía de pruebas del prototipo](docs/guides/testing.md): pruebas de la API
+  y del cliente y actualización del contrato OpenAPI.
+
+### Implementación y documentación técnica
+
+- [`dev/backend/data-service/`](dev/backend/data-service/): servicio de datos
+  en Python y FastAPI.
+- [`dev/clients/flutter/`](dev/clients/flutter/): cliente Flutter para web y
+  Android.
+- [`dev/deploy/compose/`](dev/deploy/compose/): configuración de Docker Compose
+  para la API y MongoDB.
+- [Arquitectura inicial](docs/architecture/overview.md) y
+  [contrato OpenAPI](docs/api/openapi.json).
+
+La implementación es una referencia del ciclo 1, no el MVP completo. La
+evaluación de uso de este prototipo sigue pendiente. Los grupos deben comprobar
+y documentar los resultados de su propia versión.
+
+### Proceso y recursos
+
+- [`proc/`](proc/README.md): investigación, requisitos, dominio, modelo
+  funcional, plantillas y artefactos de cada ciclo.
+- [`proc/ciclos/ciclo-1/`](proc/ciclos/ciclo-1/): alcance, diseño,
+  verificaciones y preparación de la evaluación del primer ciclo.
+- [`docs/assets/`](docs/assets/): imágenes y ejemplos de documentación. Los
+  documentos del **Cliente IRC Web** son ejemplos de otro proyecto, no
+  requisitos de Tasks2000.
 
 ## Privacidad y seguridad
 
