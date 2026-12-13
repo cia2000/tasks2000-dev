@@ -38,7 +38,13 @@ Antes de empezar, coordinad los cambios del grupo y actualizad vuestra copia con
 
 ## Contenido
 
+- **Para ejecutar o modificar el prototipo:** comienza por la
+  [guía de desarrollo](docs/guides/development.md) y después consulta la
+  [guía de pruebas](docs/guides/testing.md). La evaluación de uso del ciclo 1
+  sigue pendiente.
 - `docs/vision/`: visión y contexto de Anna.
+- [`dev/`](dev/): implementación común del servicio, cliente y despliegue.
+- [Guía de desarrollo](docs/guides/development.md) y [arquitectura inicial](docs/architecture/overview.md).
 - `docs/students/`: instrucciones de las actividades.
 - `docs/assets/`: imágenes y ejemplos de documentación. Los documentos del **Cliente IRC Web** son ejemplos de otro proyecto, no requisitos de Tasks2000.
 - [`proc/`](proc/README.md): artefactos comunes del proyecto y documentación específica de cada ciclo.

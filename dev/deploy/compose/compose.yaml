@@ -1,0 +1,22 @@
+services:
+  mongodb:
+    image: mongo:8.0
+    ports:
+      - "127.0.0.1:${MONGODB_PORT:-27017}:27017"
+    volumes:
+      - mongodb_data:/data/db
+
+  data-service:
+    build:
+      context: ../../backend/data-service
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    environment:
+      MONGODB_URI: mongodb://mongodb:27017
+      MONGODB_DATABASE: ${MONGODB_DATABASE:-tasks2000}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
+    depends_on:
+      - mongodb
+
+volumes:
+  mongodb_data:
