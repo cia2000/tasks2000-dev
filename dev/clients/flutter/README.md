@@ -3,16 +3,19 @@
 Cliente para **web y Android** que se comunica por HTTP con el servicio de
 datos Tasks2000. La versión actual implementa los recorridos de tareas del
 ciclo 1: crear y consultar tareas pendientes, clasificarlas en la matriz de
-importancia y urgencia, y marcarlas como completadas. La ampliación C2 en
-desarrollo permite consultar, crear y editar objetivos, consultar y crear
+importancia y urgencia, y marcarlas como completadas. El incremento C2
+permite consultar, crear y editar objetivos, consultar y crear
 citas pendientes y asociar objetivos a tareas y citas.
 
 La [guía de arquitectura del cliente](modelo-arquitectonico-software.md)
 describe sus componentes y el flujo de datos en el código fuente.
 
-La verificación integral del cliente C2 sigue pendiente. La ampliación del
-cliente para el ciclo 2 es opcional; la disponibilidad de una operación en la
-interfaz no acredita por sí sola el cierre del incremento.
+El promotor ha cerrado el ciclo 2 para esta actividad, aceptando expresamente
+las limitaciones recogidas en el
+[acta de cierre](../../../proc/ciclos/ciclo-2/acta-cierre.md). Entre ellas,
+algunos casos de prueba siguen parciales y la representatividad de la evaluación
+de uso no está acreditada. El ciclo 2 es opcional para el alumnado; cada grupo
+debe comprobar y documentar su propia implementación.
 
 
 ## Requisitos
@@ -125,9 +128,12 @@ flutter analyze
 flutter test
 ```
 
-Las pruebas del cliente usan HTTP simulado: no sustituyen una comprobación
-completa con Flutter, API y MongoDB. Consulta la
-[guía de pruebas](../../../docs/guides/testing.md) para los detalles.
+La batería habitual utiliza HTTP simulado; las pruebas adicionales con API y
+MongoDB reales requieren configuración aislada explícita y se omiten en la
+ejecución habitual. Las pruebas simuladas no sustituyen una comprobación con el
+servicio real. Consulta la [guía de pruebas](../../../docs/guides/testing.md)
+y la [matriz del ciclo 2](../../../proc/ciclos/ciclo-2/verificacion/matriz-cobertura.md)
+para los detalles y límites.
 
 ## Si no conecta
 

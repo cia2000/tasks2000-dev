@@ -71,18 +71,22 @@ Antes de empezar, coordinad los cambios del grupo y actualizad vuestra copia con
 - [`dev/deploy/compose/`](dev/deploy/compose/): configuración de Docker Compose
   para la API y MongoDB.
 - [Modelo arquitectónico consolidado](proc/architecture/modelo-arquitectonico.md)
-  y [vista del ciclo 1](proc/ciclos/ciclo-1/architecture/arquitectura.md).
+  y vistas de [ciclo 1](proc/ciclos/ciclo-1/architecture/arquitectura.md) y
+  [ciclo 2](proc/ciclos/ciclo-2/architecture/arquitectura.md).
   El [contrato OpenAPI](docs/api/openapi.json) y la documentación de `docs/`
   son materiales auxiliares; el modelo de `proc/architecture/` es la referencia
   arquitectónica del proyecto.
 
-La implementación es una referencia del ciclo 1, no el MVP completo. La
-evaluación de uso se ha cerrado como satisfactoria según el promotor y su equipo,
-con las [limitaciones documentadas](proc/ciclos/ciclo-1/evaluacion/resultados.md).
-El ciclo se ha [cerrado por decisión del promotor](proc/ciclos/ciclo-1/acta-cierre.md),
-aceptando la falta de acreditación de la representatividad del equipo evaluador.
-La decisión anterior de cierre excepcional fue [revocada](proc/ciclos/ciclo-1/cierre.md).
-Los grupos deben comprobar y documentar los resultados de su propia versión.
+El servicio y el cliente de referencia implementan los recorridos seleccionados
+de los ciclos 1 y 2: tareas ordinarias, citas pendientes, objetivos y
+asociaciones. **No implementan el MVP completo** ni la clasificación
+automática del ciclo 3.
+
+El promotor ha cerrado los ciclos [1](proc/ciclos/ciclo-1/acta-cierre.md) y
+[2](proc/ciclos/ciclo-2/acta-cierre.md) con los límites que constan en sus
+actas. Entre ellos, la representatividad de quienes evaluaron el uso no está
+acreditada; en el ciclo 2 algunos casos de prueba siguen parciales. Los grupos
+deben comprobar y documentar los resultados de su propia versión.
 
 ### Proceso y recursos
 
@@ -90,6 +94,8 @@ Los grupos deben comprobar y documentar los resultados de su propia versión.
   funcional, plantillas y artefactos de cada ciclo.
 - [`proc/ciclos/ciclo-1/`](proc/ciclos/ciclo-1/): alcance, diseño,
   verificaciones y preparación de la evaluación del primer ciclo.
+- [`proc/ciclos/ciclo-2/`](proc/ciclos/ciclo-2/): alcance, diseño,
+  verificaciones y acta de cierre del segundo ciclo.
 - [`docs/assets/`](docs/assets/): imágenes y ejemplos de documentación. Los
   documentos del **Cliente IRC Web** son ejemplos de otro proyecto, no
   requisitos de Tasks2000.

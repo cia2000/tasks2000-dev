@@ -2,9 +2,14 @@
 
 Este directorio reúne la implementación de referencia y su configuración de
 desarrollo. El servicio de datos proporciona una API HTTP para tareas, citas y
-objetivos; el cliente Flutter actual implementa los recorridos de tareas del
-ciclo 1. **Las citas, los objetivos y sus asociaciones están disponibles en la
-API, pero todavía no en la interfaz Flutter de referencia.**
+objetivos. El cliente Flutter de referencia implementa los recorridos de tareas
+del ciclo 1 y los seleccionados del ciclo 2: citas pendientes, objetivos de un
+nivel y asociaciones opcionales entre objetivos y tareas o citas.
+
+Los ciclos se han cerrado por decisión del promotor con los límites recogidos
+en sus actas; los detalles del ciclo 2 están en
+[`proc/ciclos/ciclo-2/acta-cierre.md`](../proc/ciclos/ciclo-2/acta-cierre.md).
+La implementación no incluye la clasificación automática ni el MVP completo.
 
 ## Contenido
 
@@ -118,8 +123,10 @@ flutter analyze
 flutter test
 ```
 
-Las pruebas del cliente usan HTTP simulado. Las pruebas del servicio y las
-instrucciones para usar un MongoDB de pruebas aislado están en la
+La batería habitual del cliente utiliza HTTP simulado; las pruebas adicionales
+con servicio real requieren configuración aislada explícita y se omiten en la
+ejecución habitual. Las pruebas del servicio y las instrucciones para usar un
+MongoDB de pruebas aislado están en la
 [guía de pruebas](../docs/guides/testing.md); las pruebas de integración
 omitidas por falta de `TEST_MONGODB_URI` no deben contarse como superadas.
 
