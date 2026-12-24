@@ -1,8 +1,9 @@
 # Puesta en marcha y desarrollo local
 
 Esta guía permite ejecutar el prototipo del ciclo 1 y modificar sus fuentes. La
-evaluación de uso sigue pendiente: que el prototipo arranque o supere pruebas
-no significa que el ciclo esté cerrado.
+evaluación de uso no se realizó por falta de tiempo y recursos. La actividad
+tiene un [cierre documental excepcional](../../proc/ciclos/ciclo-1/cierre.md),
+que no implica cumplir todas las condiciones normales de cierre.
 
 **Los comandos son para Linux o macOS y deben ejecutarse desde el directorio
 indicado en cada sección.** En Windows utiliza un entorno compatible con esos

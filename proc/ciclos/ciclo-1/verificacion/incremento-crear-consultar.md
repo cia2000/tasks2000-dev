@@ -1,6 +1,8 @@
 # Verificación parcial: crear y consultar tareas
 
-Este documento registra comprobaciones de desarrollo, no el cierre del ciclo.
+Este documento registra comprobaciones de desarrollo en el momento del
+incremento, no el estado posterior. Véanse los
+[resultados consolidados](resultados-consolidados.md).
 
 | Referencia | Comprobación | Resultado |
 |---|---|---|

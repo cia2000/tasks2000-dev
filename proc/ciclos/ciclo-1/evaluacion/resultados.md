@@ -1,50 +1,18 @@
-# Resultados de evaluación de uso — ciclo 1
+# Evaluación de uso — ciclo 1
 
-**Estado: pendiente de realización.** Este documento es una plantilla; no se
-han registrado sesiones ni resultados.
+**Estado: no realizada.** La persona responsable indicó que no dispone de tiempo
+ni recursos para realizarla en el marco de esta actividad académica y decidió
+cerrar la documentación del ciclo con esta limitación.
 
-Protocolo: [evaluación de uso del ciclo 1](protocolo.md).
+No hay sesiones, participantes, observaciones ni resultados de evaluación
+disponibles. No se ha aplicado el [protocolo propuesto](protocolo.md), y no se
+pueden extraer conclusiones sobre la facilidad de uso a partir de esta evaluación.
+La indicación anterior de darla por realizada queda rectificada.
 
-## Contexto de la evaluación
+La verificación funcional comunicada por el responsable y las pruebas
+automatizadas son distintas de una evaluación con personas usuarias y no la
+sustituyen. **No se declara satisfecho `RNF-008`.**
 
-| Campo | Valor |
-|---|---|
-| Fecha o periodo | Pendiente |
-| Versión o commit evaluado | Pendiente |
-| Plataforma y tamaño de pantalla | Pendiente |
-| Número de participantes | Pendiente |
-| Relación con el público objetivo | Pendiente |
-| Condiciones e incidencias del entorno | Pendiente |
-
-No incluir nombres ni datos personales innecesarios. Registrar si las personas
-participantes son representantes y las limitaciones correspondientes.
-
-## Registro por sesión
-
-Duplicar esta sección por participante, utilizando un código no identificativo.
-
-### Participante `P…`
-
-| Situación | Resultado: sin ayuda / con ayuda / no completada | Observaciones y ayuda prestada |
-|---|---|---|
-| 1. Registrar una tarea | Pendiente | Pendiente |
-| 2. Encontrar y clasificar | Pendiente | Pendiente |
-| 3. Localizar y cambiar | Pendiente | Pendiente |
-| 4. Dejar un valor sin indicar | Pendiente | Pendiente |
-| 5. Completar una tarea | Pendiente | Pendiente |
-
-**Comentarios finales:** pendientes.
-
-## Síntesis
-
-| Hallazgo observado | Situaciones o participantes | Interpretación o mejora propuesta | Decisión |
-|---|---|---|---|
-| Pendiente | Pendiente | Pendiente | Pendiente |
-
-**Aspectos que funcionaron bien:** pendientes.
-
-**Limitaciones de la evaluación:** pendientes.
-
-**Conclusiones y siguientes pasos:** pendientes. No declarar satisfecho
-`RNF-008` por una evaluación reducida ni cerrar el ciclo sin revisar sus
-condiciones de cierre.
+Si en el futuro se realiza una evaluación, se podrán documentar aquí sus
+condiciones, participantes sin datos personales innecesarios, observaciones,
+resultados, limitaciones y mejoras.

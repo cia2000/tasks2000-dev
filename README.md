@@ -74,8 +74,9 @@ Antes de empezar, coordinad los cambios del grupo y actualizad vuestra copia con
   [contrato OpenAPI](docs/api/openapi.json).
 
 La implementación es una referencia del ciclo 1, no el MVP completo. La
-evaluación de uso de este prototipo sigue pendiente. Los grupos deben comprobar
-y documentar los resultados de su propia versión.
+evaluación de uso no se realizó por falta de tiempo y recursos; la actividad
+tiene un [cierre documental excepcional](proc/ciclos/ciclo-1/cierre.md).
+Los grupos deben comprobar y documentar los resultados de su propia versión.
 
 ### Proceso y recursos
 

@@ -1,5 +1,8 @@
 # Verificación parcial: clasificación y matriz
 
+Este registro describe el momento del incremento. Para el estado posterior,
+véanse los [resultados consolidados](resultados-consolidados.md).
+
 - La API acepta ambos valores (`true`, `false` o `null`) y rechaza valores no
   booleanos o campos ausentes. Las pruebas de integración cubren las cuatro
   combinaciones, clasificaciones incompletas, cambios y recuperación desde MongoDB.

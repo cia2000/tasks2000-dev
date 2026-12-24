@@ -4,7 +4,7 @@
 |---|---|
 | Proyecto | Tasks2000 |
 | Ciclo | 1 |
-| Estado | Alcance inicial propuesto; implementación y comprobaciones pendientes |
+| Estado | Cierre documental excepcional; verificación funcional comunicada como satisfactoria; evaluación de uso no realizada |
 | Fuentes | [Especificación de requisitos v0.6](../../requirements/requisitos.propuesta.md), [backlog](../../requirements/backlog-requisitos.md), [plan de ciclos](../../requirements/plan-ciclos.md) |
 | Proceso | Iterativo e incremental, centrado en el usuario |
 
@@ -12,7 +12,10 @@
 
 Diseñar, implementar y evaluar un primer prototipo móvil que permita capturar tareas, clasificarlas manualmente por importancia y urgencia, consultarlas mediante la matriz de Eisenhower y marcarlas como completadas. Las tareas y los cambios confirmados deben conservarse al cerrar y volver a abrir el prototipo en el mismo dispositivo.
 
-El incremento es anterior al MVP completo. No se presupone que los requisitos incluidos estén ya implementados o aceptados.
+El incremento es anterior al MVP completo. El prototipo implementa las
+operaciones principales seleccionadas; la verificación funcional ha sido
+comunicada como satisfactoria por el responsable. Su documentación y la
+evaluación no acreditan automáticamente los requisitos completos.
 
 ## Alcance funcional
 
@@ -36,7 +39,11 @@ La conservación en el mismo dispositivo no exige cuentas, servidor ni sincroniz
 
 ## Criterios de aceptación del incremento
 
-Los identificadores `C1-AC-...` identifican comprobaciones de este ciclo; no sustituyen los criterios de la especificación. Todos están pendientes de ejecución.
+Los identificadores `C1-AC-...` identifican comprobaciones de este ciclo; no
+sustituyen los criterios de la especificación. El responsable ha comunicado
+que completó con éxito la verificación funcional. Las referencias y limitaciones
+de la evidencia disponible se recogen en los
+[resultados consolidados](verificacion/resultados-consolidados.md).
 
 | ID | Referencia | Comprobación |
 |---|---|---|
@@ -57,15 +64,22 @@ La prueba del ciclo sobre `RF-012` no requiere crear citas: la exclusión de cit
 - Citas, objetivos y asociaciones entre ambos y las tareas.
 - Orden avanzado dentro de los cuadrantes (`RF-013`).
 - Clasificación automática, asistencia de planificación con IA, horarios y recordatorios.
-- Cuentas, recuperación mediante cuenta, servidor y sincronización.
+- Cuentas, recuperación mediante cuenta y sincronización. No se exige servidor
+  para el alcance funcional; la implementación de referencia utiliza uno.
 
 Estos elementos permanecen en la especificación y el backlog según su estado, salvo los requisitos expresamente retirados.
 
 ## Cierre del ciclo
 
-El ciclo podrá considerarse cerrado cuando exista un prototipo ejecutable que cumpla las comprobaciones seleccionadas, se hayan registrado las evidencias de verificación y se haya evaluado su uso con personas usuarias o representantes adecuados. Se documentarán los resultados, limitaciones y mejoras detectadas.
+Las condiciones normales de cierre exigen un prototipo ejecutable, evidencias
+de verificación y evaluación de uso con personas usuarias o representantes.
+La evaluación no se ha realizado y no hay datos disponibles. Por decisión del
+responsable, se registra un [cierre documental excepcional](cierre.md) para la
+actividad académica; no se afirma que se cumplan todas las condiciones normales.
 
-El diseño de interfaz, la elección técnica, el protocolo de evaluación y la evidencia concreta se desarrollarán durante el ciclo; este alcance no los da por decididos. La prueba específica de `RNF-008` no se considera satisfecha por defecto.
+El diseño de interfaz, la elección técnica y el protocolo de evaluación se han
+desarrollado durante el ciclo. La prueba específica de `RNF-008` no se considera
+satisfecha por defecto.
 
 Los artefactos específicos del ciclo se mantienen en este directorio. La especificación, el backlog y los demás artefactos comunes se actualizan en sus ubicaciones de `proc/` cuando sea necesario.
 

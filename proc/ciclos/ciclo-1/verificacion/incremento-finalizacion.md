@@ -1,5 +1,8 @@
 # Verificación parcial: completar tareas
 
+Este registro describe el momento del incremento. Para el estado posterior,
+véanse los [resultados consolidados](resultados-consolidados.md).
+
 - Las pruebas de integración comprueban tareas clasificadas y sin clasificar:
   cambio a `completed`, exclusión de la consulta de pendientes, conservación
   de clasificación, respuesta al repetir la operación y `404` para tareas
