@@ -40,10 +40,7 @@ entregables y condiciones de cada actividad se comunicarán en su enunciado.
 
 El código y los artefactos de referencia sirven como punto de partida; no
 obligan a reproducir la interfaz existente. Cada grupo debe desarrollar,
-comprobar y documentar su propia solución. Para la **actividad 1** está
-disponible el [enunciado de requisitos](docs/students/enunciado.md), que incluye
-indicaciones para preparar el repositorio privado del grupo. No es el
-enunciado del proyecto final.
+comprobar y documentar su propia solución.
 
 ## Contenido del repositorio
 
