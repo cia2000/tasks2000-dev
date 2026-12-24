@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Identificador | `ESP-REQ-001` |
-| Estado | Requisitos válidos como base del producto; detalles y criterios señalados pendientes de concreción. Ninguno se declara implementado o probado. |
+| Estado | Requisitos válidos como base del producto; alcance del ciclo 1 implementado y verificación funcional aceptada según declaración del promotor; detalles señalados pendientes |
 | Versión | 0.6 |
 | Ciclo | Selección y asignación en [plan de ciclos](plan-ciclos.md) y [backlog](backlog-requisitos.md). |
 | Responsable | Equipo docente; validación y decisiones pendientes con el cliente. |
@@ -31,6 +31,17 @@ Se retira el mecanismo de siguiente paso (`RF-023`, `AC-029`) y se registra el o
 ### Cambios en la versión 0.6
 
 Se concretan las decisiones de REV-01–REV-11 en requisitos y criterios, sin cambiar el alcance de los ciclos. Se añaden `RF-034`–`RF-037` y `AC-054`–`AC-069`. Permanecen abiertos los aspectos expresamente señalados, entre ellos el empate final del orden y las entradas de automatización.
+
+### Actualización de estado del ciclo 1
+
+El prototipo implementa el alcance funcional seleccionado del ciclo 1. Para
+esta actividad, el promotor acepta su declaración de verificación funcional
+satisfactoria como validación suficiente; no se registraron individualmente las
+condiciones ni los resultados de todas las comprobaciones. El
+[backlog](backlog-requisitos.md) distingue requisitos completos de coberturas
+parciales y la [verificación consolidada](../ciclos/ciclo-1/verificacion/resultados-consolidados.md)
+recoge las evidencias disponibles y sus limitaciones. Esta actualización de
+estado no modifica los enunciados ni acredita las partes diferidas.
 
 ## 1. Propósito, fuentes y alcance
 
@@ -121,7 +132,7 @@ Los valores de prueba son **umbrales propuestos**, no medidas obtenidas de Anna 
 
 ## 4. Criterios de aceptación
 
-Cada criterio se vincula a un requisito. Las fechas y prioridades de los ejemplos se interpretan en la zona horaria configurada; las reglas de zona horaria, compatibilidad y despliegue aún deben aprobarse. Todas las pruebas están **pendientes**.
+Cada criterio se vincula a un requisito. Las fechas y prioridades de los ejemplos se interpretan en la zona horaria configurada; las reglas de zona horaria, compatibilidad y despliegue aún deben aprobarse. La verificación comunicada y las evidencias disponibles para el ciclo 1 se recogen en la [verificación consolidada](../ciclos/ciclo-1/verificacion/resultados-consolidados.md); los criterios fuera de ese alcance no se dan por superados.
 
 ### 4.1 Funcionales
 

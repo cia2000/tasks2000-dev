@@ -3,15 +3,20 @@
 ## Estado y alcance
 
 La persona responsable del proyecto comunicó que había **completado con éxito
-la verificación funcional**. Esta afirmación se recoge como declaración global;
-no se dispone aquí de un registro individual de ejecución para cada criterio,
-ni de fecha, versión probada, entorno completo o capturas de esa comprobación.
+la verificación funcional** y decidió que su declaración es suficiente para
+validar las comprobaciones en esta actividad. Esta afirmación se recoge como
+declaración global; no se dispone aquí de un registro individual de ejecución
+para cada criterio, ni de fecha, versión probada, entorno completo o capturas
+de esa comprobación.
 
 Los documentos de cada incremento conservan resultados y limitaciones de las
 pruebas realizadas durante el desarrollo. Sus afirmaciones sobre trabajo
 pendiente describen el momento de cada incremento, no necesariamente el estado
 actual. Este documento reúne las referencias sin convertir pruebas parciales
 en evidencia individual que no se haya registrado.
+
+La [matriz de trazabilidad](../trazabilidad.md) relaciona cada comprobación
+con sus fuentes, requisitos, dominio, casos de uso e implementación.
 
 ## Criterios y evidencias disponibles
 
@@ -39,8 +44,10 @@ la [guía de pruebas](../../../../docs/guides/testing.md).
   condiciones y resultados individuales de la verificación comunicada.
 - La selección del ciclo no acredita por sí sola las partes de los requisitos
   expresamente diferidas en el [alcance](../alcance.md).
-- La evaluación de uso no se realizó por falta de tiempo y recursos. No existen
-  participantes, procedimiento ejecutado ni hallazgos que registrar. Véanse
-  el [registro de evaluación](../evaluacion/resultados.md) y el
-  [cierre documental excepcional](../cierre.md); no se declara satisfecho
-  `RNF-008`.
+- El promotor ha comunicado una evaluación satisfactoria realizada por él y su
+  equipo. Los detalles y la representatividad no constan; véase el
+  [registro de evaluación](../evaluacion/resultados.md). No se declara
+  satisfecho `RNF-008`. El cierre documental excepcional fue
+  [revocado](../cierre.md); posteriormente el promotor decidió
+  [cerrar el ciclo](../acta-cierre.md) aceptando expresamente que la
+  representatividad del equipo evaluador no está acreditada.

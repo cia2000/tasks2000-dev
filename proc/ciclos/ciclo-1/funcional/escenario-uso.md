@@ -14,7 +14,7 @@ Su objetivo inmediato es **conservar la tarea con poco esfuerzo** y, cuando pued
 
 ## Situación inicial
 
-Anna dispone del prototipo en su dispositivo y recuerda un asunto pendiente. Puede haber tareas registradas o no. No necesita conocer una fecha ni asociar el asunto a un objetivo para anotarlo.
+Anna dispone del prototipo en su dispositivo y recuerda un asunto pendiente. Puede haber tareas registradas o no. No necesita conocer una fecha ni asociar el asunto a un objetivo para anotarlo. En la implementación de referencia, el cliente necesita conexión con la API para consultar y guardar datos.
 
 ## Recorrido principal
 
@@ -37,7 +37,7 @@ Anna dispone del prototipo en su dispositivo y recuerda un asunto pendiente. Pue
 
 ## Resultado y límites
 
-Las tareas confirmadas se conservan en el mismo dispositivo, con su estado y clasificación o ausencia de ella. El ciclo no incluye reapertura de tareas, citas, objetivos ni clasificación automática. La persistencia local no implica sincronización ni acceso desde otros dispositivos.
+Al reabrir el cliente en el mismo dispositivo y conectar con el servicio, se recuperan las tareas confirmadas con su estado y clasificación o ausencia de ella. La implementación de referencia persiste los datos mediante la API y MongoDB; no ofrece funcionamiento sin conexión. El ciclo no incluye reapertura de tareas, citas, objetivos ni clasificación automática. Esta persistencia no acredita recuperación mediante cuenta ni sincronización.
 
 ## Cuestiones para contrastar en el diseño
 

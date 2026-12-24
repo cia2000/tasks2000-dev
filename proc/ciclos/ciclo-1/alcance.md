@@ -4,7 +4,7 @@
 |---|---|
 | Proyecto | Tasks2000 |
 | Ciclo | 1 |
-| Estado | Cierre documental excepcional; verificación funcional comunicada como satisfactoria; evaluación de uso no realizada |
+| Estado | Cerrado por decisión del promotor, aceptando que la representatividad del equipo evaluador no está acreditada |
 | Fuentes | [Especificación de requisitos v0.6](../../requirements/requisitos.propuesta.md), [backlog](../../requirements/backlog-requisitos.md), [plan de ciclos](../../requirements/plan-ciclos.md) |
 | Proceso | Iterativo e incremental, centrado en el usuario |
 
@@ -73,9 +73,12 @@ Estos elementos permanecen en la especificación y el backlog según su estado, 
 
 Las condiciones normales de cierre exigen un prototipo ejecutable, evidencias
 de verificación y evaluación de uso con personas usuarias o representantes.
-La evaluación no se ha realizado y no hay datos disponibles. Por decisión del
-responsable, se registra un [cierre documental excepcional](cierre.md) para la
-actividad académica; no se afirma que se cumplan todas las condiciones normales.
+La evaluación de uso se ha cerrado como satisfactoria según la valoración
+comunicada por el promotor y su equipo, con los límites indicados en el
+[registro de evaluación](evaluacion/resultados.md). No consta si representan
+al público objetivo. El promotor ha decidido [cerrar el ciclo](acta-cierre.md)
+aceptando expresamente que esa condición no está acreditada. El cierre
+documental excepcional anterior permanece [revocado](cierre.md).
 
 El diseño de interfaz, la elección técnica y el protocolo de evaluación se han
 desarrollado durante el ciclo. La prueba específica de `RNF-008` no se considera
@@ -88,3 +91,4 @@ Los artefactos específicos del ciclo se mantienen en este directorio. La especi
 - [Escenario de uso](funcional/escenario-uso.md).
 - [Modelo funcional común](../../funcional/modelo-funcional.md): casos `CU-001` a `CU-005` en el alcance indicado en su catálogo.
 - [Flujos de interacción](funcional/flujos-interaccion.md).
+- [Arquitectura específica del ciclo 1](architecture/arquitectura.md), basada en el [modelo arquitectónico consolidado](../../architecture/modelo-arquitectonico.md).

@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Estado | Protocolo preparado; evaluación no realizada por falta de tiempo y recursos |
+| Estado | Protocolo preparado; evaluación cerrada según valoración del promotor y su equipo; aplicación de este protocolo no confirmada |
 | Producto | Prototipo Tasks2000 del ciclo 1 |
 | Alcance | Registro, clasificación, consulta y finalización de tareas |
 | Referencias | [Alcance del ciclo](../alcance.md), [flujos de interacción](../funcional/flujos-interaccion.md) |

@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Estado | Modelo de análisis propuesto; no implementado ni verificado |
+| Estado | Modelo incremental del ciclo 1 implementado; verificación funcional aceptada según declaración del promotor |
 | Versión | 0.1 |
 | Fuentes | [Especificación](../requirements/requisitos.propuesta.md), [backlog](../requirements/backlog-requisitos.md), [modelo de dominio](../domain/entities/dominio.md), [alcance del ciclo 1](../ciclos/ciclo-1/alcance.md) |
 | Límite del sistema | Tasks2000 |
@@ -21,7 +21,15 @@
 | CU-004 | Completar tarea | Reflejar que una tarea pendiente se ha realizado. | Parte de `RF-004` | Incluido para tareas; `C1-AC-06` |
 | CU-005 | Recuperar tareas al reabrir | Continuar en el mismo dispositivo con los datos confirmados. | `RNF-010` | Incluido; `C1-AC-07` |
 
-Este catálogo es la primera versión incremental del modelo común, **no una cobertura completa de los requisitos de producto**. Citas, objetivos, reapertura de tareas, edición o eliminación general, lista de completadas, orden avanzado y automatización siguen siendo capacidades de producto pendientes de modelar, no descartadas. La consulta del ciclo no acredita todo `RF-005`, y completar no acredita la reapertura de `RF-004`. Ningún caso se declara implementado o aceptado.
+Este catálogo es la primera versión incremental del modelo común, **no una cobertura completa de los requisitos de producto**. Citas, objetivos, reapertura de tareas, edición o eliminación general, lista de completadas, orden avanzado y automatización siguen siendo capacidades de producto pendientes de modelar, no descartadas. La consulta del ciclo no acredita todo `RF-005`, y completar no acredita la reapertura de `RF-004`.
+
+Los casos `CU-001` a `CU-005` están implementados en el alcance del ciclo 1. El
+promotor comunicó que las comprobaciones funcionales se completaron
+satisfactoriamente y aceptó su declaración como validación suficiente para esta
+actividad. Las pruebas disponibles y la ausencia de registros individuales de
+condiciones y resultados se detallan en la
+[verificación consolidada](../ciclos/ciclo-1/verificacion/resultados-consolidados.md).
+Esto no acredita las partes de requisitos que quedaron fuera del ciclo.
 
 ### Equivalencia de identificadores
 
@@ -129,12 +137,15 @@ La clasificación anterior o su ausencia se conserva. No se exige consultar una 
 4. Las tareas sin clasificar permanecen sin clasificar y las completadas conservan su estado.
 
 Este caso no exige cuentas, servidor ni sincronización y no acredita `RNF-005`.
+La implementación de referencia utiliza una API y MongoDB: recuperar o
+modificar datos requiere que el cliente pueda conectarse al servicio. No se
+ofrece funcionamiento sin conexión.
 
 ## Condiciones transversales y dominio
 
 Los flujos seleccionados deben poder realizarse a 360 × 800 píxeles conforme a `C1-AC-08`. La persistencia entre aperturas se aplica a los cambios confirmados de los casos anteriores. Las descripciones anteriores son de análisis y no imponen pantallas, controles ni arquitectura.
 
-El [modelo de dominio común](../domain/entities/dominio.md) contempla título, descripción opcional, estado y clasificación opcional; la combinación de importancia y urgencia determina el cuadrante. Estos conceptos permiten expresar los casos modelados sin que ello apruebe una implementación.
+El [modelo de dominio común](../domain/entities/dominio.md) contempla título, descripción opcional, estado y clasificación opcional; la combinación de importancia y urgencia determina el cuadrante. La implementación de referencia cubre estos conceptos en el alcance seleccionado para el ciclo 1.
 
 ## Anexo: diagrama de casos de uso
 

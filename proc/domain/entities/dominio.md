@@ -3,27 +3,35 @@
 | Campo | Valor |
 |---|---|
 | Identificador | `DOM-001` |
-| Versión y estado | 0.4 · Modelo conceptual sujeto a detalles pendientes |
+| Versión y estado | 0.5 · Modelo conceptual consolidado frente a decisiones aceptadas; detalles futuros pendientes |
 | Responsable | Equipo docente y equipo de análisis |
 | Ciclo | Sin asignar |
 | Próxima revisión | Al acordar las reglas y resolver las cuestiones abiertas del dominio. |
 | Origen | [Modelo de la visión](../../../docs/vision/vision.md#modelo-de-entidades-conceptual-de-dominio-de-negocio-de-la-herramienta), [propuesta de requisitos](../../requirements/requisitos.propuesta.md) y [comparativa de Anna y Marco](../../research/users/comparativa-Anna-Marco/README.md). |
-| Artefactos derivados | Pendientes: decisiones de diseño, implementación y pruebas. |
+| Artefactos derivados | [Arquitectura](../../architecture/modelo-arquitectonico.md), implementación y [verificación del ciclo 1](../../ciclos/ciclo-1/verificacion/resultados-consolidados.md); capacidades posteriores pendientes. |
 
-> Actualización: las [decisiones de revisión](../../requirements/decisiones-revision.md) prevalecen sobre reglas y multiplicidades históricas de este modelo cuando difieran. La adaptación completa de los diagramas y reglas de horarios, recordatorios y categorías está pendiente; no se consideran implementados por esta nota.
+> Las [decisiones de revisión](../../requirements/decisiones-revision.md)
+> prevalecen sobre alternativas históricas. El modelo incorpora las decisiones
+> principales acordadas y conserva explícitamente los detalles pendientes.
+> Una regla conceptual de producto no se considera implementada por figurar aquí.
 
 ### Cambios visibles en la versión 0.2
 
-**Actualizado:** `PlanItem` se limita a objetivos de un nivel, con asociación directa opcional a `Task`; las tareas sin clasificar se conservan visibles; se sustituye la precedencia festiva candidata por la acordada desde medianoche. Se incorporan la conversión explícita de tipos temporales, la decisión ante recordatorios invalidados y el propósito de `TaskGroup` como categoría temática. La regla de orden, las multiplicidades de categorías y otros detalles siguen pendientes.
+**Actualizado en aquella versión:** `PlanItem` se limita a objetivos de un nivel, con asociación directa opcional a `Task`; las tareas sin clasificar se conservan visibles; se sustituye la precedencia festiva candidata por la acordada desde medianoche. Se incorporan la conversión explícita de tipos temporales, la decisión ante recordatorios invalidados y el propósito de `TaskGroup` como categoría temática. Las cuestiones que entonces quedaron abiertas se resolvieron parcialmente en decisiones posteriores.
 
 En 0.3 se aclara que el título es obligatorio y la descripción opcional para tareas y citas. La clasificación puede ser manual o automática; los datos y mecanismo de esta última quedan pendientes, sin añadir entidades especulativas.
+
+En 0.5 se alinean los textos con `REV-05`, `REV-07` y `REV-11`, se hace
+explícita la clasificación parcial y se documenta la correspondencia con el
+prototipo del ciclo 1. No se amplía el alcance de ese ciclo ni se dan por
+implementadas las capacidades futuras.
 
 Origen de los cambios: [revisión REV-01–REV-12](../../requirements/revision-requisitos-dominio.md). Los diagramas muestran la propuesta actual, no una implementación ni decisiones que se hayan dejado abiertas.
 
 
 ## 1. Propósito y alcance
 
-Este documento propone **conceptos del dominio, sus atributos relevantes, relaciones y reglas** para Tasks2000. Parte de los diagramas de la visión y los contrasta con las necesidades y con `ESP-REQ-001`, que también es una propuesta en borrador. No selecciona un MVP ni planifica ciclos.
+Este documento describe **conceptos del dominio, sus atributos relevantes, relaciones y reglas** para Tasks2000. Parte de los diagramas de la visión y los contrasta con las necesidades, `ESP-REQ-001` y las decisiones aceptadas. No selecciona un MVP ni planifica ciclos: esas selecciones están en el [plan de ciclos](../../requirements/plan-ciclos.md).
 
 Un diagrama conceptual no es una base de datos ni un conjunto de clases de implementación. Los tipos expresan el significado de los datos; no determinan tecnologías, tablas, claves externas, interfaces, APIs o algoritmos. Los atributos con `?` son opcionales. Los identificadores indican **identidad conceptual estable**, no un formato o mecanismo de generación.
 
@@ -44,10 +52,10 @@ La visión considera incompleto el modelo conceptual. En sus dos diagramas apare
 
 ### Desviaciones deliberadas respecto al diagrama original
 
-1. El diagrama original dibuja **composición** de `PlanItem` hacia `Task`. La propuesta la cambia por una **asociación opcional**: la tarea existe en el ámbito de un usuario aunque no se haya asociado a un objetivo. Esto responde a `RF-001`, `RF-008` y `RF-009` de la propuesta de requisitos y **matiza** la visión; requiere aprobación, especialmente la política de eliminación.
+1. El diagrama original dibuja **composición** de `PlanItem` hacia `Task`. El modelo la cambia por una **asociación opcional**: la tarea existe aunque no se haya asociado a un objetivo. Esto matiza la visión y responde a `RF-001`, `RF-008` y `RF-009`. Conforme a `REV-07`, al eliminar un objetivo tras informar y confirmar se conservan las tareas desvinculadas; otras políticas de eliminación siguen abiertas.
 2. **REV-06 y REV-07:** se simplifica el plan a un solo nivel de objetivos, sin actividades intermedias, y se asocia cada tarea directamente a cero o un objetivo.
 3. **REV-11:** `TaskGroup` se interpreta como categoría temática; la pertenencia se modifica a `0..*`, opcional y múltiple.
-4. El diagrama original no especifica suficientemente la identidad temporal o el estado. Las adiciones siguientes son propuestas para que los requisitos puedan expresarse y verificarse, **no atributos ya validados**.
+4. El diagrama original no especifica suficientemente la identidad temporal o el estado. El modelo añade conceptos para expresar los requisitos; su presencia no implica que todos estén implementados o verificados.
 
 ## 3. Núcleo: usuario, plan y tareas
 
@@ -129,7 +137,7 @@ La autenticación, las credenciales, el consentimiento legal y la eliminación e
 |---|---|---|---|
 | `Plan` | `id: PlanId` | Identidad del plan de un usuario. Se propone exactamente un plan personal por usuario. | Visión, figura 1; RF-007. |
 | `PlanItem` | `id: PlanItemId` | Identidad estable de un nodo del plan. | Adición. |
-| `PlanItem` | `label: Text` | Nombre no vacío del objetivo o actividad. | Visión; RF-007. |
+| `PlanItem` | `label: Text` | Nombre no vacío del objetivo. | Visión; RF-007. |
 | `PlanItem` | `weight: Priority` | Prioridad del objetivo: `HIGH`, `MEDIUM` o `LOW`. Su contribución al orden sigue la regla acordada en REV-05. | Visión `weight`; RF-007, RF-013; REV-05. |
 | `PlanItem` | `deadline: DateTime?` | Fecha y hora límite opcional del nodo; la visión solo indica `date`, por lo que la precisión es propuesta. No sustituye el plazo propio de una tarea. | Visión; N-003, NM-05. |
 
@@ -147,7 +155,7 @@ La autenticación, las credenciales, el consentimiento legal y la eliminación e
 | `fixedStart: DateTime?` | Inicio de una cita; obligatorio únicamente para `FIXED`. | Adición; RF-002, RF-014. |
 | `deadline: DateTime?` | Último instante deseado de una tarea con plazo; obligatorio únicamente para `DEADLINE`. | Visión `deadline`; RF-010. |
 | `duration: Duration?` | Estimación positiva de duración; puede faltar. En `FIXED`, si se conoce, permite inferir el fin del intervalo, sin confundirlo con el plazo. La interpretación para tareas ordinarias es estimación de esfuerzo, no un horario reservado. | Visión `duration`; RF-010, RF-022. |
-| `createdAt: DateTime` | Momento de creación; su posible uso en desempates es una hipótesis, no una regla acordada. | Visión temporal de la tarea; REV-05; adición candidata. |
+| `createdAt: DateTime` | Momento de creación. `REV-05` lo utiliza como último criterio acordado de orden; falta decidir el desempate si coincide. No se exige en el prototipo del ciclo 1. | RF-013; REV-05. |
 | `progressNote: Text?` | Nota de seguimiento que se puede modificar; no implica un historial de versiones. | RF-018; NM-02, PM-05. |
 
 **Invariantes temporales propuestos:**
@@ -176,8 +184,8 @@ classDiagram
     }
     class MatrixTask {
         id: MatrixTaskId
-        important: Boolean
-        urgent: Boolean
+        important: Boolean?
+        urgent: Boolean?
     }
     class Task {
         id: TaskId
@@ -192,13 +200,13 @@ classDiagram
 | Entidad | Atributos y significado | Origen |
 |---|---|---|
 | `Matrix` | `id: MatrixId`; matriz personal. Los cuatro cuadrantes son una **vista derivada**, no cuatro entidades persistentes. | Visión, figura 2; RF-012. |
-| `MatrixTask` | `id: MatrixTaskId`, `important: Boolean`, `urgent: Boolean`; evaluación indicada para una tarea ordinaria. La combinación determina el cuadrante. | Visión; RF-011, RF-012. |
+| `MatrixTask` | `id: MatrixTaskId`, `important: Boolean?`, `urgent: Boolean?`; valores de clasificación, cada uno indicado o sin indicar. Solo la combinación de ambos determina un cuadrante. | Visión; RF-011, RF-012; alcance del ciclo 1. |
 
 Cada entrada pertenece a una matriz y refiere exactamente una tarea del mismo usuario. Una tarea tiene **como máximo una entrada** en su matriz personal, no una por cuadrante. Las citas `FIXED` no tienen entrada de matriz en esta propuesta y se consultan por inicio; las tareas ordinarias completadas pueden conservar su evaluación, pero no aparecen en la matriz de pendientes.
 
-**Clasificación inicial — REV-04:** se puede guardar una tarea sin importancia ni urgencia; queda **pendiente sin clasificar** y debe poder consultarse sin asignarla a un cuadrante. Por ello `MatrixTask` es `0..1`. Cuando se indiquen ambos valores, la tarea puede situarse en su cuadrante. Al completar se conserva la clasificación o ausencia de ella; al reabrir se recupera.
+**Clasificación inicial — REV-04:** se puede guardar una tarea sin importancia ni urgencia o con uno de los valores sin indicar; queda **pendiente sin clasificar** y debe poder consultarse sin asignarla a un cuadrante. Conceptualmente puede no existir entrada o existir una entrada con valores incompletos; `MatrixTask` es `0..1`. Cuando se indiquen ambos valores, la tarea puede situarse en su cuadrante. Al completar se conserva la clasificación o ausencia de ella; al reabrir se recupera.
 
-Cuando existe una evaluación, los cuadrantes corresponden a las cuatro combinaciones de `important` y `urgent`. **REV-05:** el orden acordado es plazo, prioridad de objetivo, duración y creación, con tratamiento de ausencias especificado en [decisiones de revisión](../../requirements/decisiones-revision.md#rev-05--orden-en-cuadrantes); el empate final queda pendiente. No se almacena `quadrant` como fuente independiente.
+Cuando ambos valores están indicados, los cuadrantes corresponden a las cuatro combinaciones de `important` y `urgent`. **REV-05:** el orden acordado es plazo, prioridad de objetivo, duración y creación, con tratamiento de ausencias especificado en [decisiones de revisión](../../requirements/decisiones-revision.md#rev-05--orden-en-cuadrantes); el empate final queda pendiente. `quadrant` es un valor derivado, no una fuente independiente de clasificación.
 
 ## 5. Tiempo, recordatorios y seguimiento
 
@@ -335,7 +343,7 @@ Si se usa IA externa, `RF-026` exige información previa y `RNF-009` minimizaci�
 
 ## 8. Ejemplo de instancias, no de interfaz
 
-Una persona tiene un plan con el objetivo **«Completar un curso»** (`PlanItem`, con prioridad por determinar según la escala que se acuerde). La tarea ordinaria **«Leer el primer tema»** se asocia directamente a ese objetivo y tiene tipo `ANYTIME`. No hay una actividad intermedia (REV-06).
+Una persona tiene un plan con el objetivo **«Completar un curso»** (`PlanItem`, con una prioridad de la escala alta, media o baja). La tarea ordinaria **«Leer el primer tema»** se asocia directamente a ese objetivo y tiene tipo `ANYTIME`. No hay una actividad intermedia (REV-06).
 
 En la misma cuenta existe la cita **«Tutoría»**, `FIXED`, con fecha y hora de inicio y sin duración conocida. La cita aparece en la lista de citas; no se puede determinar su fin para comparar solapamientos completos. Otra tarea, **«Comprar material»**, no se asocia a ningún nodo y sigue siendo propiedad del usuario. Son datos ficticios para explicar el modelo, no relatos de Anna o Marco.
 
@@ -347,7 +355,7 @@ En la misma cuenta existe la cita **«Tutoría»**, `FIXED`, con fecha y hora de
 | `Plan`, `PlanItem` | RF-007–RF-009 | N-003, N-012; PROB-003; NM-05, PM-06; visión §§125–145. RF-023 retirado. |
 | `Task`, `DateType`, `TaskState` | RF-001–RF-006, RF-010, RF-014–RF-018 | N-001, N-002, N-006–N-008; PROB-001, PROB-002, PROB-007; NM-01, NM-02, NM-04; PM-01, PM-05. |
 | `Matrix`, `MatrixTask` | RF-011–RF-013 | N-004, PROB-004; NM-03, PM-03; visión §§170–187. |
-| `Period`, `Schedule`, `ScheduleSlot`, `ScheduleException` | RF-021, RF-022 | N-005, N-010, PROB-005; NM-04, NM-07; PM-04, PM-07; visión, figura 1 y §94; pauta recurrente y festivos indicados por el docente. La especificación aún no detalla recurrencias ni excepciones. |
+| `Period`, `Schedule`, `ScheduleSlot`, `ScheduleException` | RF-021, RF-022 | N-005, N-010, PROB-005; NM-04, NM-07; PM-04, PM-07; visión, figura 1 y §94; recurrencias y excepciones recogidas en los requisitos y decisiones, con detalles aún abiertos. |
 | `Reminder` | RF-019, RF-020 | N-001, N-008, PROB-008; NM-02, PM-02. |
 | `DependencyNote` | RF-024 | NM-08, PM-08; hipótesis condicional. |
 | Operativa con IA, sin entidades definidas | RF-026–RF-028; RNF-009 | N-009, N-011; PROB-009, PROB-010; visión §11. Relación conceptual pendiente de revisión. |
@@ -357,14 +365,33 @@ Las condiciones de rendimiento, accesibilidad, protección de transporte, recupe
 
 ## 10. Decisiones y preguntas pendientes
 
-1. **Matriz:** concretar el número de matrices y el mecanismo de clasificación automática; se acordaron clasificación manual y conservación al completar y reabrir.
+1. **Matriz:** el diagrama propone una matriz personal por usuario; confirmar esa multiplicidad si evoluciona el producto y concretar el mecanismo de clasificación automática. Se acordaron clasificación manual y conservación al completar y reabrir.
 2. **Plan:** se acordaron un solo nivel, asociación opcional, prioridad alta/media/baja y conservación de tareas al eliminar el objetivo.
 3. **Datos y tipos:** precisar límites de texto, correo opcional u obligatorio, precisión de instantes, zona horaria, transiciones entre tipos temporales y fechas históricas. Definir desempates con igual `createdAt`.
 4. **Horarios:** concretar el conjunto completo de categorías, efectos de eliminar horarios referenciados y cambios de hora; decidir si hacen falta bloques de ejecución de tareas ordinarias.
 5. **Recordatorios:** definir canal, permisos y si se admiten múltiples avisos; `enabled` no es prueba de recepción.
 6. **IA y seguridad:** definir primero qué operativa se asistirá y si requiere entidades propias; después concretar autorización, destinatario, finalidad, datos, conservación, intervención humana y posibles conflictos.
 7. **`TaskGroup`:** pertenencia opcional y múltiple y operaciones de gestión acordadas; concretar detalles adicionales no especificados antes de implementar.
-8. **Modelo frente a requisitos:** RF-022 compara solo intervalos completos conocidos; los momentos y categorías de aviso se acordaron en REV-03 y deben reflejarse en las reglas y criterios. RF-023 fue retirado.
+8. **Modelo frente a requisitos:** RF-022 compara solo intervalos completos conocidos; los momentos y categorías de aviso se acordaron en REV-03 y están recogidos en los requisitos. Mantener la coherencia al concretar las categorías restantes. RF-023 fue retirado.
 9. **Privacidad y ciclo de vida:** establecer qué ocurre al eliminar cuenta, plan o tarea con sus referencias, avisos y datos derivados; no inferir políticas de eliminación efectiva de una composición UML.
 
-Estas cuestiones no impiden usar el documento para revisar el dominio, pero **bloquean la aprobación** de las reglas afectadas. La implementación y la selección de alcance se resolverán en pasos posteriores.
+Estas cuestiones no impiden usar el documento para revisar el dominio, pero
+requieren resolución antes de aprobar o implementar las reglas futuras
+afectadas. El alcance del ciclo 1 ya está seleccionado e implementado; sus
+evidencias y limitaciones se recogen en el directorio del ciclo.
+
+## 11. Correspondencia con el prototipo del ciclo 1
+
+| Concepto del modelo de producto | Tratamiento en la implementación de referencia |
+|---|---|
+| `Task`: identidad, título, descripción y estado | La API conserva un identificador, `title`, `description` y `status`; permite crear tareas ordinarias pendientes y completarlas. La reapertura queda fuera del ciclo. |
+| `MatrixTask`: importancia y urgencia | La API almacena `important` y `urgent` como booleanos o valores sin indicar dentro de la tarea. No implementa una entidad `MatrixTask` separada. |
+| `Matrix`: cuadrantes y pendientes sin clasificar | El cliente deriva las secciones de los valores recuperados; no hay una entidad `Matrix` persistida. |
+| Usuario, cuenta y plan | El modelo de producto contempla titularidad y plan; el prototipo local no implementa cuentas, autenticación ni objetivos. |
+| Tiempo, recordatorios y orden `REV-05` | `dateType`, `createdAt`, citas, plazos, recordatorios y el orden avanzado no se implementan en este ciclo. |
+
+Esta correspondencia describe el **alcance y la representación** del
+prototipo, no una equivalencia completa con el modelo de producto. La
+persistencia se realiza mediante la API y MongoDB y requiere conexión. La
+validación funcional aceptada por el promotor y sus límites se documentan en la
+[verificación del ciclo](../../ciclos/ciclo-1/verificacion/resultados-consolidados.md).

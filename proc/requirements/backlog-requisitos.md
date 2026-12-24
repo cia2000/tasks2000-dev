@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Versión | 0.2 |
-| Estado | Plan inicial; ninguna implementación o prueba se da por realizada |
+| Estado | Plan de producto actualizado con el alcance implementado y la validación comunicada del ciclo 1 |
 | Responsable | Equipo docente y equipo de desarrollo |
 | Fuentes | [Especificación ESP-REQ-001 v0.6](requisitos.propuesta.md), [plan de ciclos](plan-ciclos.md), [visión](../../docs/vision/vision.md) |
 | Actualización | Al concretar un ciclo, cambiar su alcance o registrar resultados de pruebas |
@@ -18,7 +18,7 @@ El orden considera valor para la persona usuaria, dependencias, riesgo e incerti
 
 **MVP:** `Sí` indica inclusión completa; `Parcial`, inclusión de solo una parte; `Condicional`, exigencia si se cumple la condición indicada; `No seleccionado`, exclusión de la selección actual. La columna **Ciclo** indica el ciclo previsto para el alcance seleccionado; `Futuro` significa que no está asignado.
 
-**Estado de implementación:** `Pendiente` comprende también lo implementado parcialmente o todavía sin todos sus criterios de aceptación superados. `Implementado y aceptado` se utiliza únicamente cuando el requisito completo está implementado y todos sus criterios aplicables se han superado, con evidencias registradas. Una parte terminada no cambia el estado del requisito completo; su avance puede anotarse en observaciones y evidencias del ciclo. Todos los requisitos figuran actualmente como pendientes. Los criterios o requisitos todavía sin definir, candidatos o suspendidos se señalan en las observaciones, no mediante el estado de implementación.
+**Estado de implementación:** `Pendiente` comprende también lo implementado parcialmente o todavía sin todos sus criterios de aceptación superados. `Implementado y aceptado` se utiliza cuando el requisito completo está implementado y sus criterios aplicables se aceptan como superados. Para el ciclo 1, el promotor acepta su declaración de verificación funcional satisfactoria como validación suficiente para esta actividad; no se registraron individualmente las condiciones y resultados de todas las comprobaciones. Los [resultados consolidados](../ciclos/ciclo-1/verificacion/resultados-consolidados.md) identifican las evidencias disponibles y sus límites. Una parte terminada no cambia el estado del requisito completo; su avance se anota en observaciones. Los criterios o requisitos todavía sin definir, candidatos o suspendidos se señalan en las observaciones.
 
 Los requisitos retirados se conservan en una sección histórica separada: no tienen estado de implementación ni se consideran pendientes de desarrollar.
 
@@ -26,18 +26,18 @@ Los requisitos retirados se conservan en una sección histórica separada: no ti
 
 | ID | Capacidad | Prioridad | MVP | Estado | Dependencias, riesgo o concreción | Ciclo |
 |---|---|---|---|---|---|---|
-| RF-001 | [Registrar tarea con título y descripción opcional](requisitos.propuesta.md#rf-001) | Alta | Sí | Pendiente | Captura mínima; `AC-001`–`AC-002`. | C1 |
+| RF-001 | [Registrar tarea con título y descripción opcional](requisitos.propuesta.md#rf-001) | Alta | Sí | Implementado y aceptado | `AC-001`–`AC-002`; validación funcional comunicada por el promotor. | C1 |
 | RF-002 | [Registrar cita](requisitos.propuesta.md#rf-002) | Alta | Sí | Pendiente | Fecha y hora de inicio; `AC-003`. | C2 |
 | RF-003 | [Modificar y eliminar tareas y citas](requisitos.propuesta.md#rf-003) | Alta | No seleccionado | Pendiente | Confirmación de eliminación; no se presupone edición general en C1. | Futuro |
-| RF-004 | [Completar y reabrir](requisitos.propuesta.md#rf-004) | Alta | Parcial | Pendiente | C1 exige completar y retirar de pendientes; reapertura y `AC-006` completo quedan fuera de C1. | C1; resto futuro |
-| RF-005 | [Consultar tareas y citas pendientes](requisitos.propuesta.md#rf-005) | Alta | Sí | Pendiente | C1 cubre consulta de tareas mediante `RF-012`; C2 incorpora citas y `AC-007`. | C2; tareas en C1 vía matriz |
+| RF-004 | [Completar y reabrir](requisitos.propuesta.md#rf-004) | Alta | Parcial | Pendiente | Completar y retirar de pendientes implementado y validado para C1; reapertura y `AC-006` completo quedan fuera de C1. | C1; resto futuro |
+| RF-005 | [Consultar tareas y citas pendientes](requisitos.propuesta.md#rf-005) | Alta | Sí | Pendiente | Consulta de tareas implementada para C1 mediante `RF-012`; C2 incorpora citas y `AC-007`. | C2; tareas en C1 vía matriz |
 | RF-006 | [Consultar completadas](requisitos.propuesta.md#rf-006) | Media | No seleccionado | Pendiente | Requiere elementos completados. | Futuro |
 | RF-007 | [Crear, consultar y modificar objetivos](requisitos.propuesta.md#rf-007) | Alta | Sí | Pendiente | Un solo nivel; `AC-009`, `AC-045`. | C2 |
 | RF-008 | [Eliminar objetivos con confirmación](requisitos.propuesta.md#rf-008) | Media | No seleccionado | Pendiente | Depende de objetivos; preservar tareas conforme a `AC-010`. | Futuro |
 | RF-009 | [Asociar y desvincular objetivos](requisitos.propuesta.md#rf-009) | Alta | Sí | Pendiente | `RF-001`, `RF-002`, `RF-007`; `AC-011`, `AC-046`. | C2 |
 | RF-010 | [Plazo y duración estimada de tarea](requisitos.propuesta.md#rf-010) | Alta | No seleccionado | Pendiente | Puede ser relevante para orden avanzado; no se presupone como entrada de automatización. | Futuro |
-| RF-011 | [Clasificar manualmente importancia y urgencia](requisitos.propuesta.md#rf-011) | Alta | Sí | Pendiente | `RF-001`; `AC-013`; independiente de `RF-033`. | C1 |
-| RF-012 | [Matriz y pendientes sin clasificar](requisitos.propuesta.md#rf-012) | Alta | Sí | Pendiente | `RF-001`, `RF-011`; `AC-014`, `AC-015`; citas se incorporan en C2. | C1 |
+| RF-011 | [Clasificar manualmente importancia y urgencia](requisitos.propuesta.md#rf-011) | Alta | Sí | Implementado y aceptado | `AC-013`; validación funcional comunicada por el promotor; independiente de `RF-033`. | C1 |
+| RF-012 | [Matriz y pendientes sin clasificar](requisitos.propuesta.md#rf-012) | Alta | Sí | Pendiente | Comportamiento de tareas implementado y validado para C1; la exclusión de citas de `AC-015` queda por comprobar al incorporarlas. | C1 |
 | RF-013 | [Orden dentro de cada cuadrante](requisitos.propuesta.md#rf-013) | Alta | No seleccionado | Pendiente | `AC-016`, `AC-017`; empate final pendiente; distinto de `RF-033`. | Futuro |
 | RF-014 | [Lista de citas por inicio](requisitos.propuesta.md#rf-014) | Alta | Sí | Pendiente | `RF-002`; `AC-018`. | C2 |
 | RF-015 | [Vista cronológica por periodo](requisitos.propuesta.md#rf-015) | Media | No seleccionado | Pendiente | Depende de compromisos con fecha; reglas temporales por precisar. | Futuro |
@@ -67,7 +67,7 @@ Los requisitos retirados se conservan en una sección histórica separada: no ti
 
 | ID | Capacidad o condición de calidad | Prioridad | MVP | Estado | Dependencias, riesgo o concreción | Ciclo |
 |---|---|---|---|---|---|---|
-| RNF-001 | [Uso móvil a 360 × 800](requisitos.propuesta.md#rnf-001) | Alta | Parcial | Pendiente | `AC-036` aplicado al registro, consulta y cambios de clasificación/estado del ciclo; actualización general fuera de C1. | C1; resto futuro |
+| RNF-001 | [Uso móvil a 360 × 800](requisitos.propuesta.md#rnf-001) | Alta | Parcial | Pendiente | Alcance de registro, consulta y cambios de clasificación/estado validado para C1 según el promotor; actualización general fuera de C1. | C1; resto futuro |
 | RNF-002 | [Operación con teclado y foco visible](requisitos.propuesta.md#rnf-002) | Alta | No seleccionado | Pendiente | Aplicación e interfaz; accesibilidad más amplia por concretar. | Futuro |
 | RNF-003 | [Acceso exclusivo del titular autorizado](requisitos.propuesta.md#rnf-003) | Alta | No seleccionado | Pendiente | Aplicable al introducir cuentas y datos privados; `RF-025`. | Futuro |
 | RNF-004 | [Transporte cifrado y autenticado](requisitos.propuesta.md#rnf-004) | Alta | No seleccionado | Pendiente | Aplicable si se transmiten datos privados; arquitectura aún no definida. | Futuro |
@@ -76,7 +76,7 @@ Los requisitos retirados se conservan en una sección histórica separada: no ti
 | RNF-007 | [Rendimiento de consulta](requisitos.propuesta.md#rnf-007) | Media | No seleccionado | Pendiente | Entorno de referencia y método por acordar. | Futuro |
 | RNF-008 | [Prueba de facilidad de uso con cinco participantes](requisitos.propuesta.md#rnf-008) | Media | No seleccionado | Pendiente | Protocolo y muestra; la evaluación DCU de C1 no implica su cumplimiento. | Futuro |
 | RNF-009 | [Minimización de datos enviados a IA](requisitos.propuesta.md#rnf-009) | Alta si se usa IA externa | Condicional | Pendiente | `AC-044`; definir datos necesarios por operación; aplicable a C3 si usa IA externa, o a una operación futura que la utilice. | C3 si aplica; si no, futuro |
-| RNF-010 | [Conservar tareas al reabrir en el dispositivo](requisitos.propuesta.md#rnf-010) | Alta | Sí | Pendiente | `AC-052`; no presupone cuentas, servidor ni sincronización. | C1 |
+| RNF-010 | [Conservar tareas al reabrir en el dispositivo](requisitos.propuesta.md#rnf-010) | Alta | Sí | Implementado y aceptado | `AC-052`; validación funcional comunicada por el promotor. La referencia usa API y MongoDB; requiere conexión y no acredita `RNF-005`. | C1 |
 
 ## Requisitos retirados
 

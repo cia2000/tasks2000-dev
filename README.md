@@ -70,12 +70,18 @@ Antes de empezar, coordinad los cambios del grupo y actualizad vuestra copia con
   Android.
 - [`dev/deploy/compose/`](dev/deploy/compose/): configuración de Docker Compose
   para la API y MongoDB.
-- [Arquitectura inicial](docs/architecture/overview.md) y
-  [contrato OpenAPI](docs/api/openapi.json).
+- [Modelo arquitectónico consolidado](proc/architecture/modelo-arquitectonico.md)
+  y [vista del ciclo 1](proc/ciclos/ciclo-1/architecture/arquitectura.md).
+  El [contrato OpenAPI](docs/api/openapi.json) y la documentación de `docs/`
+  son materiales auxiliares; el modelo de `proc/architecture/` es la referencia
+  arquitectónica del proyecto.
 
 La implementación es una referencia del ciclo 1, no el MVP completo. La
-evaluación de uso no se realizó por falta de tiempo y recursos; la actividad
-tiene un [cierre documental excepcional](proc/ciclos/ciclo-1/cierre.md).
+evaluación de uso se ha cerrado como satisfactoria según el promotor y su equipo,
+con las [limitaciones documentadas](proc/ciclos/ciclo-1/evaluacion/resultados.md).
+El ciclo se ha [cerrado por decisión del promotor](proc/ciclos/ciclo-1/acta-cierre.md),
+aceptando la falta de acreditación de la representatividad del equipo evaluador.
+La decisión anterior de cierre excepcional fue [revocada](proc/ciclos/ciclo-1/cierre.md).
 Los grupos deben comprobar y documentar los resultados de su propia versión.
 
 ### Proceso y recursos

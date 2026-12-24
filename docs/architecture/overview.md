@@ -1,5 +1,10 @@
 # Arquitectura inicial de Tasks2000
 
+> **Material auxiliar, no normativo.** El artefacto arquitectónico de referencia
+> del proyecto es el [modelo consolidado](../../proc/architecture/modelo-arquitectonico.md);
+> la [vista del ciclo 1](../../proc/ciclos/ciclo-1/architecture/arquitectura.md)
+> recoge el alcance de ese incremento. Este resumen puede quedar desactualizado.
+
 La solución está en preparación. El cliente Flutter para web y Android se comunicará
 con una API FastAPI; esta será el único componente de aplicación que accederá a
 MongoDB mediante PyMongo. Docker Compose ejecuta la API y MongoDB; durante el

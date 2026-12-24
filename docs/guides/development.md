@@ -1,9 +1,11 @@
 # Puesta en marcha y desarrollo local
 
 Esta guía permite ejecutar el prototipo del ciclo 1 y modificar sus fuentes. La
-evaluación de uso no se realizó por falta de tiempo y recursos. La actividad
-tiene un [cierre documental excepcional](../../proc/ciclos/ciclo-1/cierre.md),
-que no implica cumplir todas las condiciones normales de cierre.
+evaluación de uso se ha cerrado como satisfactoria según el promotor y su equipo,
+con las [limitaciones registradas](../../proc/ciclos/ciclo-1/evaluacion/resultados.md).
+El ciclo 1 se ha [cerrado por decisión del promotor](../../proc/ciclos/ciclo-1/acta-cierre.md),
+aceptando que la representatividad del equipo evaluador no está acreditada. La
+decisión anterior de cierre excepcional fue [revocada](../../proc/ciclos/ciclo-1/cierre.md).
 
 **Los comandos son para Linux o macOS y deben ejecutarse desde el directorio
 indicado en cada sección.** En Windows utiliza un entorno compatible con esos
@@ -260,7 +262,8 @@ segura para producción. No subas `.env`, credenciales ni datos personales.
 - Cliente: `dev/clients/flutter/lib/`; interfaz, modelos, servicios HTTP y
   configuración están separados.
 - Compose: `dev/deploy/compose/compose.yaml`.
-- Contrato y documentación: `docs/api/` y `docs/architecture/`.
+- Modelo arquitectónico de referencia: `proc/architecture/`. El contrato de API
+  y los resúmenes bajo `docs/api/` y `docs/architecture/` son auxiliares.
 - Alcance y evidencias: `proc/ciclos/ciclo-1/`.
 
 Tras modificar código, ejecuta las comprobaciones de la

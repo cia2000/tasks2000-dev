@@ -1,5 +1,9 @@
 # Decisión 0001: arquitectura inicial y entorno de desarrollo
 
+> **Material auxiliar, no normativo.** Las decisiones arquitectónicas vigentes
+> se describen en el [modelo consolidado del proyecto](../../../proc/architecture/modelo-arquitectonico.md).
+> Este documento conserva un resumen inicial y puede quedar desactualizado.
+
 **Estado:** acordada para el desarrollo inicial.
 
 - API en Python, FastAPI y PyMongo, con pruebas pytest.

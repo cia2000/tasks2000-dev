@@ -1,18 +1,21 @@
 # Evaluación de uso — ciclo 1
 
-**Estado: no realizada.** La persona responsable indicó que no dispone de tiempo
-ni recursos para realizarla en el marco de esta actividad académica y decidió
-cerrar la documentación del ciclo con esta limitación.
+**Estado: cerrada como satisfactoria según la comunicación del promotor.**
+El promotor indica que él y su equipo realizaron pruebas y que su resultado
+fue satisfactorio. Esta conclusión se registra como valoración comunicada;
+no se dispone de las observaciones o resultados individuales de las pruebas.
 
-No hay sesiones, participantes, observaciones ni resultados de evaluación
-disponibles. No se ha aplicado el [protocolo propuesto](protocolo.md), y no se
-pueden extraer conclusiones sobre la facilidad de uso a partir de esta evaluación.
-La indicación anterior de darla por realizada queda rectificada.
+La evaluación se cierra con la información disponible. No se han facilitado
+fecha, número de participantes, tareas realizadas, entorno, versión probada,
+incidencias ni observaciones detalladas. Tampoco consta si se siguió el
+[protocolo propuesto](protocolo.md) o si los integrantes representan al público
+objetivo. Por tanto, no se presenta la valoración como evidencia de una prueba
+con usuarios finales.
 
-La verificación funcional comunicada por el responsable y las pruebas
-automatizadas son distintas de una evaluación con personas usuarias y no la
-sustituyen. **No se declara satisfecho `RNF-008`.**
+La verificación funcional y las pruebas automatizadas son distintas de la
+evaluación de uso. La información disponible no acredita la prueba específica
+de `RNF-008`; **no se declara satisfecho**.
 
-Si en el futuro se realiza una evaluación, se podrán documentar aquí sus
-condiciones, participantes sin datos personales innecesarios, observaciones,
-resultados, limitaciones y mejoras.
+Si se dispone de detalles adicionales, podrán incorporarse sin incluir datos
+personales innecesarios. Una evaluación posterior con personas del público
+objetivo podría complementar esta valoración.
