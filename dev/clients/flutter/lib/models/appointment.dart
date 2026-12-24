@@ -1,5 +1,7 @@
 import 'objective.dart';
 
+/// The Appointment class represents an appointment with its details, including
+/// its title, description, start time, time zone, and associated objective.
 class Appointment {
   const Appointment({
     required this.id,
@@ -10,6 +12,8 @@ class Appointment {
     required this.objective,
   });
 
+  /// Creates an Appointment instance from a JSON map. It parses the necessary 
+  /// fields and handles the optional objective field. 
   factory Appointment.fromJson(Map<String, dynamic> json) {
     final objective = json['objective'];
     return Appointment(
@@ -24,15 +28,15 @@ class Appointment {
     );
   }
 
+  // values of the appointment, including its unique identifier, 
+  // title and description, start time in UTC, time zone, 
+  // and associated objective.
   final String id;
   final String title;
   final String? description;
-
-  /// Instante inequívoco en UTC; no es la fecha local de la cita.
+  // Instante inequívoco en UTC; no es la fecha local de la cita.
   final DateTime startInstant;
-
-  /// Identificador IANA de la zona usada al crear la cita.
+  // Identificador IANA de la zona usada al crear la cita.
   final String startTimeZone;
-
   final Objective? objective;
 }

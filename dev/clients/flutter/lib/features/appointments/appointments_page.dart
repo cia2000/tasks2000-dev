@@ -8,8 +8,11 @@ import '../../services/cycle2_api.dart';
 import '../objectives/association_page.dart';
 import '../objectives/objective_selection_page.dart';
 
+/// Enum representing the result of creating an appointment.
 enum _Result { saved, uncertain }
 
+/// Displays the start time of an appointment in the local time zone,
+/// formatted as "YYYY-MM-DD HH:MM (TimeZone)".
 String _displayStart(Appointment appointment) {
   try {
     tzdata.initializeTimeZones();
@@ -26,15 +29,24 @@ String _displayStart(Appointment appointment) {
   }
 }
 
+/// The AppointmentsPage widget displays a list of pending appointments
+/// and allows the user to create new appointments or manage their objectives.
 class AppointmentsPage extends StatefulWidget {
   const AppointmentsPage({super.key, required this.api});
   final Cycle2Api api;
 
+  // Creates the state for the AppointmentsPage widget.
   @override
   State<AppointmentsPage> createState() => _AppointmentsPageState();
 }
 
+/// The state class for the AppointmentsPage widget, managing the list of 
+/// appointments, loading state, and error handling.
 class _AppointmentsPageState extends State<AppointmentsPage> {
+
+  // -----------------------------------------
+  // STATE VARIABLES
+  // -----------------------------------------
   List<Appointment> _appointments = [];
   bool _loading = true;
   bool _uncertain = false;
@@ -46,6 +58,12 @@ class _AppointmentsPageState extends State<AppointmentsPage> {
     _load();
   }
 
+  // -----------------------------------------
+  // METHODS
+  // -----------------------------------------
+  
+  /// Loads the list of pending appointments from the 
+  /// API and updates the state accordingly.
   Future<void> _load() async {
     setState(() {
       _loading = true;
@@ -66,6 +84,7 @@ class _AppointmentsPageState extends State<AppointmentsPage> {
     }
   }
 
+  /// Navigates to the appointment creation form and handles the result.
   Future<void> _create() async {
     final result = await Navigator.of(context).push<_Result>(
       MaterialPageRoute(builder: (_) => _AppointmentForm(api: widget.api)),
@@ -79,6 +98,8 @@ class _AppointmentsPageState extends State<AppointmentsPage> {
     }
   }
 
+  /// Navigates to the association page for managing the o
+  /// bjective of an appointment.
   Future<void> _association(Appointment appointment) async {
     final changed = await Navigator.of(context).push<bool>(
       MaterialPageRoute(
@@ -93,6 +114,9 @@ class _AppointmentsPageState extends State<AppointmentsPage> {
     if (mounted && changed == true) await _load();
   }
 
+  /// -----------------------------------------
+  /// WIDGET BUILDING
+  /// -----------------------------------------
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(title: const Text('Citas pendientes')),
@@ -104,6 +128,8 @@ class _AppointmentsPageState extends State<AppointmentsPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              // ElevatedButton for creating a new appointment.
+              // It is disabled if the loading state is true.
               ElevatedButton(
                 onPressed: _create,
                 child: const Text('Crear cita'),
@@ -120,20 +146,27 @@ class _AppointmentsPageState extends State<AppointmentsPage> {
                   _error!,
                   style: TextStyle(color: Theme.of(context).colorScheme.error),
                 ),
+                // TextButton for retrying the loading of appointments if
+                // there was an error.
                 TextButton(
                   onPressed: _loading ? null : _load,
                   child: const Text('Volver a cargar'),
                 ),
               ],
               if (_loading)
+                // Displays a CircularProgressIndicator while 
+                // appointments are loading.
                 const Center(child: CircularProgressIndicator())
               else if (_error == null && _appointments.isEmpty)
+                // Displays a message when there are no pending appointments.
                 const Padding(
                   padding: EdgeInsets.symmetric(vertical: 16),
                   child: Text('No hay citas pendientes.'),
                 )
               else if (_error == null)
+                // Displays the list of pending appointments in cards.
                 ..._appointments.map(
+                  // Each appointment is displayed in a Card widget with its details.
                   (appointment) => Card(
                     child: Padding(
                       padding: const EdgeInsets.all(12),
@@ -151,6 +184,8 @@ class _AppointmentsPageState extends State<AppointmentsPage> {
                             Text('Objetivo: ${appointment.objective!.name}'),
                           if (appointment.objective == null)
                             const Text('Objetivo: ninguno'),
+                          // TextButton for managing the objective of 
+                          // the appointment.
                           TextButton(
                             onPressed: () => _association(appointment),
                             child: const Text('Gestionar objetivo'),
@@ -168,15 +203,23 @@ class _AppointmentsPageState extends State<AppointmentsPage> {
   );
 }
 
+/// The _AppointmentForm widget provides a form for creating a new appointment.
 class _AppointmentForm extends StatefulWidget {
   const _AppointmentForm({required this.api});
   final Cycle2Api api;
 
+  // Creates the state for the _AppointmentForm widget.
   @override
   State<_AppointmentForm> createState() => _AppointmentFormState();
 }
 
+/// The state class for the _AppointmentForm widget, managing the form fields,
+/// loading state, and error handling.
 class _AppointmentFormState extends State<_AppointmentForm> {
+
+  // -----------------------------------------
+  // STATE VARIABLES
+  // -----------------------------------------
   final _form = GlobalKey<FormState>();
   final _title = TextEditingController();
   final _description = TextEditingController();
@@ -195,6 +238,9 @@ class _AppointmentFormState extends State<_AppointmentForm> {
     _loadZone();
   }
 
+  // -----------------------------------------
+  // LIFECYCLE METHODS
+  // -----------------------------------------  
   @override
   void dispose() {
     _title.dispose();
@@ -204,6 +250,11 @@ class _AppointmentFormState extends State<_AppointmentForm> {
     super.dispose();
   }
 
+  // -----------------------------------------
+  // METHODS
+  // -----------------------------------------
+
+  /// Loads the time zone configuration from the API and updates the state.
   Future<void> _loadZone({bool changed = false}) async {
     setState(() {
       _loadingZone = true;
@@ -226,6 +277,8 @@ class _AppointmentFormState extends State<_AppointmentForm> {
     }
   }
 
+  // Validates the date input in "YYYY-MM-DD" format and 
+  // checks for valid calendar dates.
   String? _validateDate(String? value) {
     final text = value?.trim() ?? '';
     if (!RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(text)) {
@@ -242,6 +295,8 @@ class _AppointmentFormState extends State<_AppointmentForm> {
     return null;
   }
 
+  // Validates the time input in "HH:MM" format and checks 
+  // for valid hour and minute values.
   String? _validateTime(String? value) {
     final text = value?.trim() ?? '';
     if (!RegExp(r'^\d{2}:\d{2}$').hasMatch(text)) return 'Usa HH:MM.';
@@ -250,6 +305,8 @@ class _AppointmentFormState extends State<_AppointmentForm> {
     return null;
   }
 
+  /// Suggests the current date and time in the configured time zone,
+  /// falling back to the system's local time if the time zone is unavailable.
   DateTime _suggestedNow() {
     try {
       tzdata.initializeTimeZones();
@@ -259,6 +316,7 @@ class _AppointmentFormState extends State<_AppointmentForm> {
     }
   }
 
+  /// Allows the user to pick a date from a date picker.
   Future<void> _pickDate() async {
     FocusScope.of(context).unfocus();
     final now = _suggestedNow();
@@ -280,6 +338,7 @@ class _AppointmentFormState extends State<_AppointmentForm> {
         '${selected.year.toString().padLeft(4, '0')}-${two(selected.month)}-${two(selected.day)}';
   }
 
+  /// Allows the user to pick a time from a time picker.
   Future<void> _pickTime() async {
     FocusScope.of(context).unfocus();
     final now = _suggestedNow();
@@ -303,6 +362,7 @@ class _AppointmentFormState extends State<_AppointmentForm> {
         '${selected.hour.toString().padLeft(2, '0')}:${selected.minute.toString().padLeft(2, '0')}';
   }
 
+  /// Saves the appointment to the API.
   Future<void> _save() async {
     if (_saving ||
         _uncertain ||
@@ -340,6 +400,7 @@ class _AppointmentFormState extends State<_AppointmentForm> {
     }
   }
 
+  /// Allows the user to select an objective from a list.
   Future<void> _selectObjective() async {
     final result = await Navigator.of(context).push<ObjectiveSelection>(
       MaterialPageRoute(
@@ -354,26 +415,42 @@ class _AppointmentFormState extends State<_AppointmentForm> {
     }
   }
 
+  /// -----------------------------------------
+  /// WIDGET BUILDING
+  /// -----------------------------------------
   @override
   Widget build(BuildContext context) => PopScope<_Result>(
+    // Prevents popping the page if a save operation is in 
+    // progress or if the outcome is uncertain.
     canPop: !_saving && !_uncertain,
+    // Handles the pop action and returns the appropriate result based 
+    // on the state.
     onPopInvokedWithResult: (didPop, result) {
       if (!didPop && _uncertain && !_saving) {
+        // If the user tries to pop the page while the outcome is uncertain,
+        // return the uncertain result to indicate that the creation 
+        // may have succeeded.
         Navigator.of(context).pop(_Result.uncertain);
       }
     },
+    // Builds the main scaffold for the appointment creation form.
     child: Scaffold(
+      // AppBar with the title "Crear cita".
       appBar: AppBar(title: const Text('Crear cita')),
+      // The body of the scaffold contains a form for creating an appointment.
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 600),
+            // The form contains fields for title, description, 
+            // date, time, and objective selection.
             child: Form(
               key: _form,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  //
                   TextFormField(
                     controller: _title,
                     enabled: !_saving && !_uncertain,
@@ -382,6 +459,9 @@ class _AppointmentFormState extends State<_AppointmentForm> {
                         ? 'Introduce un título.'
                         : null,
                   ),
+                  // TextFormField for the optional description of the appointment.
+                  // It is disabled if a save operation is in progress or 
+                  // if the outcome is uncertain.
                   TextFormField(
                     controller: _description,
                     enabled: !_saving && !_uncertain,
@@ -389,6 +469,10 @@ class _AppointmentFormState extends State<_AppointmentForm> {
                       labelText: 'Descripción (opcional)',
                     ),
                   ),
+                  // TextFormField for the date of the appointment in
+                  // "YYYY-MM-DD" format. It is disabled if a save operation 
+                  // is in progress or if the outcome is uncertain.
+                  // It includes a suffix icon button to open a date picker.
                   TextFormField(
                     controller: _date,
                     enabled: !_saving && !_uncertain,
@@ -397,12 +481,18 @@ class _AppointmentFormState extends State<_AppointmentForm> {
                       hintText: '2027-04-15',
                       suffixIcon: IconButton(
                         tooltip: 'Seleccionar fecha',
+                        // pickDate is called when the button is pressed, 
+                        // allowing the user to select a date.
                         onPressed: _saving || _uncertain ? null : _pickDate,
                         icon: const Icon(Icons.calendar_today),
                       ),
                     ),
                     validator: _validateDate,
                   ),
+                  // TextFormField for the time of the appointment in "HH:MM" format.
+                  // It is disabled if a save operation is in progress or if 
+                  // the outcome is uncertain. It includes a suffix icon button 
+                  // to open a time picker.
                   TextFormField(
                     controller: _time,
                     enabled: !_saving && !_uncertain,
@@ -411,6 +501,8 @@ class _AppointmentFormState extends State<_AppointmentForm> {
                       hintText: '10:00',
                       suffixIcon: IconButton(
                         tooltip: 'Seleccionar hora',
+                        // pickTime is called when the button is pressed, 
+                        // allowing the user to select a time.
                         onPressed: _saving || _uncertain ? null : _pickTime,
                         icon: const Icon(Icons.access_time),
                       ),
@@ -418,6 +510,7 @@ class _AppointmentFormState extends State<_AppointmentForm> {
                     validator: _validateTime,
                   ),
                   const SizedBox(height: 12),
+                  // Displays the current time zone or a loading message.
                   Text(
                     _loadingZone
                         ? 'Cargando zona horaria…'
@@ -425,6 +518,8 @@ class _AppointmentFormState extends State<_AppointmentForm> {
                         ? 'Zona horaria no disponible.'
                         : 'Zona horaria: $_zone',
                   ),
+                  // Displays the selected objective or indicates 
+                  // that none is selected.
                   const SizedBox(height: 12),
                   Text(
                     _selectedObjective == null
@@ -433,11 +528,15 @@ class _AppointmentFormState extends State<_AppointmentForm> {
                   ),
                   if (_selectedObjective != null)
                     SelectableText('ID: ${_selectedObjective!.id}'),
+                  // TextButton for selecting an objective for the appointment.
+                  // It is disabled if a save operation is in progress or
+                  // if the outcome is uncertain.
                   TextButton(
                     onPressed: _saving || _uncertain ? null : _selectObjective,
                     child: const Text('Elegir objetivo para la cita'),
                   ),
                   if (_zone == null && !_loadingZone)
+                    //
                     TextButton(
                       onPressed: _saving ? null : _loadZone,
                       child: const Text('Volver a cargar zona'),
@@ -452,13 +551,19 @@ class _AppointmentFormState extends State<_AppointmentForm> {
                     ),
                   ],
                   const SizedBox(height: 16),
+                  // ElevatedButton for saving the appointment.
+                  // It is disabled if a save operation is in progress,
+                  // if the outcome is uncertain, or if the time zone is unavailable.
                   ElevatedButton(
                     onPressed: _saving || _uncertain || _zone == null
                         ? null
                         : _save,
                     child: Text(_saving ? 'Guardando…' : 'Guardar cita'),
                   ),
+                  
                   if (_uncertain)
+                    // Button for returning to the list of appointments when 
+                    // the outcome is uncertain.  
                     TextButton(
                       onPressed: () =>
                           Navigator.of(context).pop(_Result.uncertain),

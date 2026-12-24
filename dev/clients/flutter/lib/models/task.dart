@@ -1,3 +1,7 @@
+
+
+/// Represents a task with its unique identifier, title, description, 
+/// and priority flags.
 class Task {
   const Task({
     required this.id,
@@ -7,6 +11,7 @@ class Task {
     this.urgent,
   });
 
+  // Creates a Task instance from a JSON map. It parses the necessary fields
   factory Task.fromJson(Map<String, dynamic> json) => Task(
     id: json['id'] as String,
     title: json['title'] as String,
@@ -15,6 +20,7 @@ class Task {
     urgent: json['urgent'] as bool?,
   );
 
+  // The unique identifier of the task.
   final String id;
   final String title;
   final String? description;

@@ -4,6 +4,9 @@ import '../../models/objective.dart';
 import '../../services/cycle2_api.dart';
 import 'objective_selection_page.dart';
 
+/// The AssociationPage widget allows users to view and manage the association
+/// of an appointment or task with an objective. It provides functionality to
+/// load the current association, select a new objective, and save changes.
 class AssociationPage extends StatefulWidget {
   const AssociationPage({
     super.key,
@@ -17,11 +20,19 @@ class AssociationPage extends StatefulWidget {
   final String itemTitle;
   final bool isAppointment;
 
+  // Creates a new instance of the AssociationPage widget.
   @override
   State<AssociationPage> createState() => _AssociationPageState();
 }
 
+/// The state class for the AssociationPage widget. It manages the loading, 
+/// selection, and saving of the association between an appointment or task and an objective.
 class _AssociationPageState extends State<AssociationPage> {
+  
+  // ------------------------------------
+  // STATE VARIABLES
+  // ------------------------------------
+
   Objective? _current;
   Objective? _selected;
   bool _loading = true;
@@ -36,6 +47,11 @@ class _AssociationPageState extends State<AssociationPage> {
     _load();
   }
 
+  // ------------------------------------------------
+  // PRIVATE METHODS
+  // ------------------------------------------------
+
+  // Loads the current association of the appointment or task with an objective.
   Future<void> _load() async {
     setState(() {
       _loading = true;
@@ -64,6 +80,7 @@ class _AssociationPageState extends State<AssociationPage> {
     }
   }
 
+  // Opens the ObjectiveSelectionPage to allow the user to select a new objective.
   Future<void> _select() async {
     final result = await Navigator.of(context).push<ObjectiveSelection>(
       MaterialPageRoute(
@@ -74,6 +91,7 @@ class _AssociationPageState extends State<AssociationPage> {
     if (mounted && result != null) setState(() => _selected = result.objective);
   }
 
+  // Saves the selected objective as the new association for the appointment or task.
   Future<void> _save() async {
     if (_saving || _loading || _uncertain) return;
     setState(() {
@@ -112,6 +130,12 @@ class _AssociationPageState extends State<AssociationPage> {
     }
   }
 
+  // ----------------------------------------------------------------
+  // WIDGETS
+  // ----------------------------------------------------------------
+
+  // Displays the details of the given objective, or indicates that no 
+  // objective is associated.
   Widget _objectiveDetails(Objective? objective) => objective == null
       ? const Text('Sin objetivo')
       : Column(
@@ -123,12 +147,21 @@ class _AssociationPageState extends State<AssociationPage> {
           ],
         );
 
+  // ----------------------------------------------------------------
+  // UI BUILD METHOD
+  // ----------------------------------------------------------------
+
   @override
   Widget build(BuildContext context) => PopScope<bool>(
+    // Determines whether the page can be popped based 
+    // on the saving state and changes.
     canPop: !_saving && !_changed,
+    // Handles the result when the page is popped, 
+    // returning true if changes were made.
     onPopInvokedWithResult: (didPop, result) {
       if (!didPop && !_saving && _changed) Navigator.of(context).pop(true);
     },
+    // Builds the main scaffold of the page, including the app bar and body content.
     child: Scaffold(
       appBar: AppBar(title: const Text('Objetivo asociado')),
       body: SingleChildScrollView(
@@ -147,6 +180,7 @@ class _AssociationPageState extends State<AssociationPage> {
                   const Center(child: CircularProgressIndicator())
                 else if (_error != null && !_uncertain) ...[
                   Text(_error!),
+                  // Button for reloading the association when an error occurs.
                   TextButton(
                     onPressed: _load,
                     child: const Text('Volver a cargar'),
@@ -158,10 +192,15 @@ class _AssociationPageState extends State<AssociationPage> {
                   const SizedBox(height: 12),
                   const Text('Selección pendiente:'),
                   _objectiveDetails(_selected),
+                  // Button for selecting a new objective. It is disabled 
+                  // if a save operation is in progress or if the outcome is uncertain.
                   TextButton(
                     onPressed: _saving || _uncertain ? null : _select,
                     child: const Text('Elegir objetivo'),
                   ),
+                  // Button for saving the selected objective. It is disabled if 
+                  // a save operation is in progress, if the outcome is uncertain, 
+                  // or if the selected objective is the same as the current one.
                   ElevatedButton(
                     onPressed:
                         _saving || _uncertain || _current?.id == _selected?.id
@@ -171,6 +210,8 @@ class _AssociationPageState extends State<AssociationPage> {
                   ),
                   if (_error != null) Text(_error!),
                   if (_uncertain)
+                    // Button for reloading the association when the 
+                    // outcome is uncertain.
                     TextButton(
                       onPressed: _load,
                       child: const Text('Consultar asociación de nuevo'),
