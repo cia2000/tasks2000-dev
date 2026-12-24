@@ -10,6 +10,11 @@ from pymongo.errors import PyMongoError
 from app.config import Settings
 from app.api.reports import router as reports_router
 from app.api.tasks import TaskAlreadyCompleted, TaskNotFound, router as tasks_router
+from app.api.configuration import router as configuration_router
+from app.api.objectives import router as objectives_router
+from app.api.appointments import AppointmentNotFound, router as appointments_router
+from app.exceptions import ObjectiveNotFound
+from app.services.appointment_time import AppointmentTimeError
 
 
 # === APP + API === #
@@ -59,6 +64,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     # [Configura la API] con FastAPI
     app = FastAPI(title="Tasks2000 Data Service", version="0.1.0", lifespan=lifespan)
+    app.state.settings = settings
     # Añade un [middleware para CORS] que intercepta las salidas y añade
     # la correspondiente cabera
     app.add_middleware(
@@ -69,6 +75,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
 
     # --- MANEJADORES EXCEPCIONES API --- #
+    @app.exception_handler(AppointmentTimeError)
+    async def appointment_time_error(request: Request, exc: AppointmentTimeError):
+        return JSONResponse(status_code=exc.status, content={"error": {
+            "code": exc.code, "message": exc.message, "details": [],
+        }})
+
     # [Error en validación]
     @app.exception_handler(RequestValidationError)
     async def validation_error(request: Request, exc: RequestValidationError):
@@ -88,6 +100,18 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     async def task_not_found(request: Request, exc: TaskNotFound):
         return JSONResponse(status_code=404, content={"error": {
             "code": "TASK_NOT_FOUND", "message": "No se ha encontrado la tarea.", "details": [],
+        }})
+
+    @app.exception_handler(ObjectiveNotFound)
+    async def objective_not_found(request: Request, exc: ObjectiveNotFound):
+        return JSONResponse(status_code=404, content={"error": {
+            "code": "OBJECTIVE_NOT_FOUND", "message": "No se ha encontrado el objetivo.", "details": [],
+        }})
+
+    @app.exception_handler(AppointmentNotFound)
+    async def appointment_not_found(request: Request, exc: AppointmentNotFound):
+        return JSONResponse(status_code=404, content={"error": {
+            "code": "APPOINTMENT_NOT_FOUND", "message": "No se ha encontrado la cita.", "details": [],
         }})
 
     # [Error PyMongo]
@@ -112,6 +136,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     # [Router] para operaciones sobre tareas tareas:
     app.include_router(tasks_router)
+    app.include_router(configuration_router)
+    app.include_router(objectives_router)
+    app.include_router(appointments_router)
 
     # [Router de ejemplo] para mostrar cómo incorporar otras rutas.
     # No implementa informes reales ni accede a MongoDB.

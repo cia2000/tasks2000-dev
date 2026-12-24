@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Identificador | `DOM-001` |
-| Versión y estado | 0.5 · Modelo conceptual consolidado frente a decisiones aceptadas; detalles futuros pendientes |
+| Versión y estado | 0.6 · Modelo conceptual común incrementado para el ciclo 2; servicio y cliente implementados para el alcance seleccionado, con límites del acta de cierre |
 | Responsable | Equipo docente y equipo de análisis |
 | Ciclo | Sin asignar |
 | Próxima revisión | Al acordar las reglas y resolver las cuestiones abiertas del dominio. |
@@ -25,6 +25,12 @@ En 0.5 se alinean los textos con `REV-05`, `REV-07` y `REV-11`, se hace
 explícita la clasificación parcial y se documenta la correspondencia con el
 prototipo del ciclo 1. No se amplía el alcance de ese ciclo ni se dan por
 implementadas las capacidades futuras.
+
+En 0.6 se incorpora la zona original de las citas y se precisan las reglas de
+objetivos y asociaciones validadas para el ciclo 2. Se distingue el modelo de
+producto de las decisiones técnicas previstas de almacenamiento e inicialización.
+El servicio y el cliente han incorporado esas capacidades; el promotor ha
+cerrado el incremento con los límites del [acta](../../ciclos/ciclo-2/acta-cierre.md).
 
 Origen de los cambios: [revisión REV-01–REV-12](../../requirements/revision-requisitos-dominio.md). Los diagramas muestran la propuesta actual, no una implementación ni decisiones que se hayan dejado abiertas.
 
@@ -82,6 +88,7 @@ classDiagram
         state: TaskState
         dateType: DateType
         fixedStart: DateTime?
+        fixedStartZone: TimeZoneId?
         deadline: DateTime?
         duration: Duration?
         createdAt: DateTime
@@ -127,9 +134,13 @@ La asociación `PlanItem`–`Task` se representa sin diamante: **borrar o desvin
 |---|---|---|
 | `id: UserId` | Identifica conceptualmente a la cuenta o titular. | RF-025, RF-029, RNF-003; adición. |
 | `email: Email` | Dirección de contacto o identificación; aparece en el diagrama original. Su carácter obligatorio y unicidad están pendientes. | Visión, figura 1; RF-025. |
-| `timeZone: TimeZoneId` | Zona utilizada para interpretar y presentar instantes y horarios personales. Propuesta; valor inicial y cambios pendientes. | RF-002, RF-019 y dudas temporales. |
+| `timeZone: TimeZoneId` | Posible zona personal para interpretar y presentar datos temporales del producto; su configuración y evolución por usuario siguen pendientes. No sustituye la zona original conservada para una cita. | RF-002, RF-019 y dudas temporales. |
 
 La autenticación, las credenciales, el consentimiento legal y la eliminación efectiva requieren diseño y políticas adicionales; no se incluyen contraseñas ni secretos como atributos del dominio.
+
+En el prototipo del ciclo 2 no se implementan cuentas ni una configuración de
+zona por usuario: el servicio proporciona la zona configurada para crear
+citas. No se decide con ello cómo funcionará una futura zona personal.
 
 ### 3.2 `Plan` y `PlanItem`
 
@@ -143,6 +154,15 @@ La autenticación, las credenciales, el consentimiento legal y la eliminación e
 
 **Estructura acordada:** cada `PlanItem` representa un objetivo de un único nivel y pertenece a un plan; no hay nodos de actividad ni relación jerárquica entre objetivos en esta propuesta. Una tarea puede asociarse directamente a cero o un objetivo. Sin asociación, sigue existiendo y se considera sin objetivo. Al eliminar un objetivo, previa información y confirmación, sus tareas se conservan desvinculadas (REV-06 y REV-07).
 
+**Reglas del ciclo 2:** el nombre se valida tras eliminar los espacios iniciales
+y finales y no puede quedar vacío; se admiten nombres repetidos porque la
+identidad del objetivo es independiente del nombre. Una tarea ordinaria o cita
+puede asociarse, cambiar de objetivo o desvincularse; la consulta de la relación
+presenta los datos actuales del objetivo. Estas operaciones no cambian la
+clasificación de la tarea ni la posición en la matriz. El ciclo 2 no implementa
+la eliminación de objetivos. Véase
+[`C2-DIS-02`](../../ciclos/ciclo-2/diseno/decisiones.md#c2-dis-02--objetivos-y-asociaciones).
+
 ### 3.3 `Task` y `DateType`
 
 | Atributo | Significado y restricción | Origen |
@@ -152,7 +172,8 @@ La autenticación, las credenciales, el consentimiento legal y la eliminación e
 | `description: Text?` | Detalle adicional opcional; no se confunde con el texto mínimo de identificación. | Visión; RF-003. |
 | `state: TaskState` | `PENDING` o `COMPLETED`; una reapertura vuelve a `PENDING`. Archivo y eliminación no son estados incluidos en esta propuesta. | RF-004–RF-006. |
 | `dateType: DateType` | `FIXED` para cita, `DEADLINE` para plazo o `ANYTIME` para tarea sin fecha. | Visión; RF-002, RF-010, RF-014. |
-| `fixedStart: DateTime?` | Inicio de una cita; obligatorio únicamente para `FIXED`. | Adición; RF-002, RF-014. |
+| `fixedStart: DateTime?` | Instante inequívoco de inicio de una cita; obligatorio para `FIXED` y ausente en los demás tipos de la tabla. | RF-002, RF-014; C2-DIS-01 y C2-DIS-05. |
+| `fixedStartZone: TimeZoneId?` | Zona utilizada para interpretar la fecha y hora local de la cita y presentar su inicio original; obligatoria para `FIXED` y ausente en los demás tipos de la tabla. | RF-002, RF-014; C2-DIS-01 y C2-DIS-05. |
 | `deadline: DateTime?` | Último instante deseado de una tarea con plazo; obligatorio únicamente para `DEADLINE`. | Visión `deadline`; RF-010. |
 | `duration: Duration?` | Estimación positiva de duración; puede faltar. En `FIXED`, si se conoce, permite inferir el fin del intervalo, sin confundirlo con el plazo. La interpretación para tareas ordinarias es estimación de esfuerzo, no un horario reservado. | Visión `duration`; RF-010, RF-022. |
 | `createdAt: DateTime` | Momento de creación. `REV-05` lo utiliza como último criterio acordado de orden; falta decidir el desempate si coincide. No se exige en el prototipo del ciclo 1. | RF-013; REV-05. |
@@ -160,13 +181,25 @@ La autenticación, las credenciales, el consentimiento legal y la eliminación e
 
 **Invariantes temporales propuestos:**
 
-| `dateType` | `fixedStart` | `deadline` | Interpretación |
-|---|---|---|---|
-| `FIXED` | Obligatorio | Ausente | Cita con inicio fijo. La hora final solo se deriva si hay duración. |
-| `DEADLINE` | Ausente | Obligatorio | Tarea con fecha límite. No se presupone una hora reservada para ejecutarla. |
-| `ANYTIME` | Ausente | Ausente | Tarea sin fecha; no se considera vencida. |
+| `dateType` | `fixedStart` | `fixedStartZone` | `deadline` | Interpretación |
+|---|---|---|---|---|
+| `FIXED` | Obligatorio | Obligatoria | Ausente | Cita con inicio fijo. La hora final solo se deriva si hay duración. |
+| `DEADLINE` | Ausente | Ausente | Obligatorio | Tarea con fecha límite. No se presupone una hora reservada para ejecutarla; fuera del ciclo 2. |
+| `ANYTIME` | Ausente | Ausente | Ausente | Tarea sin fecha; no se considera vencida. |
 
-Para `FIXED`, `duration` puede faltar: **no se puede determinar el fin ni afirmar un solapamiento de intervalos completo**. La conversión entre tipos es explícita: se solicitan los datos necesarios y se avisa antes de descartar información incompatible; no se elimina silenciosamente (REV-08). `DateTime` representa un instante inequívoco; la presentación usa una zona explícita, con tratamiento de cambios de hora pendiente.
+Para `FIXED`, `duration` puede faltar: **no se puede determinar el fin ni afirmar
+un solapamiento de intervalos completo**. En el ciclo 2 el servicio utiliza su
+zona configurada para interpretar las citas nuevas; cada cita conserva su
+instante y zona original aunque cambie la configuración posterior. Las citas se
+ordenan por instante y se presentan en su zona original. Si la hora local es
+inexistente o ambigua, se explica el problema y se pide otra hora no ambigua.
+Véase [`C2-DIS-05`](../../ciclos/ciclo-2/diseno/decisiones.md#c2-dis-05--configuración-y-presentación-de-la-zona-horaria).
+
+La conversión entre tipos es una capacidad futura explícita: se solicitan los
+datos necesarios y se avisa antes de descartar información temporal incompatible,
+incluida la zona del inicio cuando corresponda; no se elimina silenciosamente
+(REV-08). No se implementa en el ciclo 2. El tratamiento de cambios de hora de
+otras capacidades temporales y los formatos físicos siguen pendientes.
 
 ### 3.4 `TaskGroup`
 
@@ -367,7 +400,7 @@ Las condiciones de rendimiento, accesibilidad, protección de transporte, recupe
 
 1. **Matriz:** el diagrama propone una matriz personal por usuario; confirmar esa multiplicidad si evoluciona el producto y concretar el mecanismo de clasificación automática. Se acordaron clasificación manual y conservación al completar y reabrir.
 2. **Plan:** se acordaron un solo nivel, asociación opcional, prioridad alta/media/baja y conservación de tareas al eliminar el objetivo.
-3. **Datos y tipos:** precisar límites de texto, correo opcional u obligatorio, precisión de instantes, zona horaria, transiciones entre tipos temporales y fechas históricas. Definir desempates con igual `createdAt`.
+3. **Datos y tipos:** precisar límites de texto, correo opcional u obligatorio, precisión de instantes, transiciones entre tipos temporales y fechas históricas. La zona de creación y presentación de citas del ciclo 2 está acordada; concretar su configuración y los formatos técnicos. Definir desempates con igual `createdAt` y la política temporal de capacidades posteriores.
 4. **Horarios:** concretar el conjunto completo de categorías, efectos de eliminar horarios referenciados y cambios de hora; decidir si hacen falta bloques de ejecución de tareas ordinarias.
 5. **Recordatorios:** definir canal, permisos y si se admiten múltiples avisos; `enabled` no es prueba de recepción.
 6. **IA y seguridad:** definir primero qué operativa se asistirá y si requiere entidades propias; después concretar autorización, destinatario, finalidad, datos, conservación, intervención humana y posibles conflictos.
@@ -395,3 +428,21 @@ prototipo, no una equivalencia completa con el modelo de producto. La
 persistencia se realiza mediante la API y MongoDB y requiere conexión. La
 validación funcional aceptada por el promotor y sus límites se documentan en la
 [verificación del ciclo](../../ciclos/ciclo-1/verificacion/resultados-consolidados.md).
+
+## 12. Correspondencia con el ciclo 2
+
+Las siguientes decisiones describen la dirección validada y su correspondencia
+con el servicio implementado. Las pruebas de servicio no acreditan por sí solas
+el cliente ni la verificación integral del incremento:
+
+| Concepto | Dirección acordada para el incremento | Decisiones |
+|---|---|---|
+| `Task` ordinaria o cita | Colección común, con tipo explícito para los nuevos documentos; la entrega parte de una base vacía, sin migrar los datos anteriores. | [`C2-DIS-03`](../../ciclos/ciclo-2/diseno/decisiones.md#c2-dis-03--almacenamiento-común-de-tareas-y-citas), [`C2-DIS-04`](../../ciclos/ciclo-2/diseno/decisiones.md#c2-dis-04--inicialización-desde-una-base-vacía) |
+| Cita `FIXED` | Se conservarán el instante de inicio y la zona original, interpretados con la zona configurada en el servicio al crearla. | [`C2-DIS-01`](../../ciclos/ciclo-2/diseno/decisiones.md#c2-dis-01--fecha-hora-y-zona-horaria-de-las-citas), [`C2-DIS-05`](../../ciclos/ciclo-2/diseno/decisiones.md#c2-dis-05--configuración-y-presentación-de-la-zona-horaria) |
+| Objetivo `PlanItem` | Objetivos diferenciados y asociación directa opcional desde tareas y citas; nombre y prioridad se consultan con sus valores actuales. | [`C2-DIS-02`](../../ciclos/ciclo-2/diseno/decisiones.md#c2-dis-02--objetivos-y-asociaciones) |
+| Conversión de tipos | Capacidad de producto futura; no se implementa en el ciclo 2. | `RF-016`, `REV-08` |
+
+La colección y la inicialización son decisiones técnicas de la implementación
+de referencia, no entidades conceptuales. La [representación física prevista](../../ciclos/ciclo-2/diseno/persistencia.md)
+está validada; algunos detalles del esquema, del contrato de API y de la
+configuración siguen pendientes.

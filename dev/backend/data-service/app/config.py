@@ -7,6 +7,7 @@ class Settings:
     mongodb_uri: str
     mongodb_database: str
     cors_origins: tuple[str, ...]
+    appointment_time_zone: str | None = None
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -18,4 +19,5 @@ class Settings:
                 for origin in os.getenv("CORS_ORIGINS", "http://localhost:3000").split(",")
                 if origin.strip()
             ),
+            appointment_time_zone=os.getenv("APPOINTMENT_TIME_ZONE"),
         )

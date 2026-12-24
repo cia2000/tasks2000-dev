@@ -2,7 +2,8 @@ from typing import Literal
 
 from fastapi import APIRouter, Depends, Request
 
-from app.models.task import ErrorResponse, TaskClassification, TaskCreate, TaskResponse
+from app.models.task import ErrorResponse, TaskClassification, TaskCreate, TaskResponse, TaskObjectiveResponse, TaskObjectiveUpdate
+from app.repositories.objectives import ObjectiveRepository
 from app.repositories.tasks import TaskRepository
 from app.services.tasks import TaskService
 
@@ -39,7 +40,7 @@ class TaskAlreadyCompleted(Exception):
 # - Crea el repositorio y lo proporciona a TaskService.
 # - FastAPI llama a esta función mediante Depends para resolver la dependencia.
 def task_service(request: Request) -> TaskService:
-    return TaskService(TaskRepository(request.app.state.database))
+    return TaskService(TaskRepository(request.app.state.database), ObjectiveRepository(request.app.state.database))
 
 
 # === RUTAS === #
@@ -63,7 +64,9 @@ def task_service(request: Request) -> TaskService:
 # - FastAPI valida el cuerpo de la petición con TaskCreate (models/task.py).
 # - El servicio crea la tarea pendiente y sin clasificar.
 # - Una creación correcta devuelve el código 201.
-@router.post("", response_model=TaskResponse, status_code=201)
+@router.post("", response_model=TaskResponse, status_code=201, responses={
+    404: {"model": ErrorResponse, "description": "Objetivo inexistente"},
+})
 def create_task(task: TaskCreate, service: TaskService = Depends(task_service)):
     return service.create(task)
 
@@ -129,3 +132,25 @@ def complete_task(task_id: str, service: TaskService = Depends(task_service)):
     if task is None:
         raise TaskNotFound()
     return task
+
+
+@router.get("/{task_id}/objective", response_model=TaskObjectiveResponse, responses={
+    404: {"model": ErrorResponse, "description": "Tarea u objetivo inexistente"},
+})
+def get_task_objective(task_id: str, service: TaskService = Depends(task_service)):
+    association = service.get_objective(task_id)
+    if association is None:
+        raise TaskNotFound()
+    return association
+
+
+@router.put("/{task_id}/objective", response_model=TaskObjectiveResponse, responses={
+    404: {"model": ErrorResponse, "description": "Tarea u objetivo inexistente"},
+})
+def put_task_objective(
+    task_id: str, association: TaskObjectiveUpdate, service: TaskService = Depends(task_service),
+):
+    result = service.set_objective(task_id, association.objectiveId)
+    if result is None:
+        raise TaskNotFound()
+    return result

@@ -25,7 +25,7 @@ class TaskRepository:
 
     # [Recuperar tareas pendientes]
     def pending(self):
-        return [self._to_task(document) for document in self.collection.find({"status": "pending"})]
+        return [self._to_task(document) for document in self.collection.find({"type": "ANYTIME", "status": "pending"})]
 
     # [Recuperar tarea]
     def get(self, task_id):
@@ -33,7 +33,7 @@ class TaskRepository:
             object_id = ObjectId(task_id)
         except (InvalidId, TypeError):
             return None
-        document = self.collection.find_one({"_id": object_id})
+        document = self.collection.find_one({"_id": object_id, "type": "ANYTIME"})
         return self._to_task(document) if document else None
 
     # [Clasificar tarea]
@@ -43,7 +43,7 @@ class TaskRepository:
         except (InvalidId, TypeError):
             return None
         document = self.collection.find_one_and_update(
-            {"_id": object_id, "status": "pending"},
+            {"_id": object_id, "type": "ANYTIME", "status": "pending"},
             {"$set": {"important": important, "urgent": urgent}},
             return_document=ReturnDocument.AFTER,
         )
@@ -56,8 +56,20 @@ class TaskRepository:
         except (InvalidId, TypeError):
             return None
         document = self.collection.find_one_and_update(
-            {"_id": object_id, "status": {"$in": ["pending", "completed"]}},
+            {"_id": object_id, "type": "ANYTIME", "status": {"$in": ["pending", "completed"]}},
             {"$set": {"status": "completed"}},
+            return_document=ReturnDocument.AFTER,
+        )
+        return self._to_task(document) if document else None
+
+    def set_objective(self, task_id, objective_id):
+        try:
+            object_id = ObjectId(task_id)
+        except (InvalidId, TypeError):
+            return None
+        document = self.collection.find_one_and_update(
+            {"_id": object_id, "type": "ANYTIME"},
+            {"$set": {"objectiveId": objective_id}},
             return_document=ReturnDocument.AFTER,
         )
         return self._to_task(document) if document else None

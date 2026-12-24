@@ -2,9 +2,9 @@
 
 | Campo | Valor |
 |---|---|
-| Estado | Modelo incremental del ciclo 1 implementado; verificación funcional aceptada según declaración del promotor |
-| Versión | 0.1 |
-| Fuentes | [Especificación](../requirements/requisitos.propuesta.md), [backlog](../requirements/backlog-requisitos.md), [modelo de dominio](../domain/entities/dominio.md), [alcance del ciclo 1](../ciclos/ciclo-1/alcance.md) |
+| Estado | Ciclos 1 y 2 cerrados por decisión del promotor, con los límites de sus actas; [cierre C2](../ciclos/ciclo-2/acta-cierre.md) |
+| Versión | 0.2 |
+| Fuentes | [Especificación](../requirements/requisitos.propuesta.md), [backlog](../requirements/backlog-requisitos.md), [modelo de dominio](../domain/entities/dominio.md), [alcance del ciclo 1](../ciclos/ciclo-1/alcance.md) y [alcance del ciclo 2](../ciclos/ciclo-2/alcance.md) |
 | Límite del sistema | Tasks2000 |
 
 ## Actor
@@ -13,15 +13,29 @@
 
 ## Catálogo de casos de uso
 
-| ID estable | Caso de uso | Objetivo del actor | Requisitos | Alcance del ciclo 1 |
+| ID estable | Caso de uso | Objetivo del actor | Requisitos | Ciclo y comprobaciones |
 |---|---|---|---|---|
 | CU-001 | Registrar tarea | Conservar una tarea pendiente con datos mínimos. | `RF-001` | Incluido; `C1-AC-01`, `C1-AC-02` |
 | CU-002 | Consultar tareas pendientes en la matriz | Localizar tareas clasificadas y sin clasificar. | `RF-012` | Incluido para tareas; exclusión de citas por comprobar después; `C1-AC-04`, `C1-AC-05` |
 | CU-003 | Clasificar tarea manualmente | Indicar o cambiar importancia y urgencia. | `RF-011`, `RF-012` | Incluido; `C1-AC-03`, `C1-AC-04` |
 | CU-004 | Completar tarea | Reflejar que una tarea pendiente se ha realizado. | Parte de `RF-004` | Incluido para tareas; `C1-AC-06` |
 | CU-005 | Recuperar tareas al reabrir | Continuar en el mismo dispositivo con los datos confirmados. | `RNF-010` | Incluido; `C1-AC-07` |
+| CU-006 | Registrar cita | Conservar una cita de inicio fijo. | `RF-002` | C2; `C2-AC-01`, `C2-AC-02` |
+| CU-007 | Consultar pendientes | Consultar tareas y citas pendientes distinguiendo sus tipos. | `RF-005`, `RF-014` | C2; `C2-AC-03`, `C2-AC-04` |
+| CU-008 | Crear objetivo | Registrar un objetivo de un nivel. | `RF-007` | C2; `C2-AC-05`, `C2-AC-06` |
+| CU-009 | Consultar objetivos | Revisar los objetivos disponibles y sus datos. | `RF-007` | C2; `C2-AC-05` |
+| CU-010 | Modificar objetivo | Cambiar nombre o prioridad de un objetivo. | `RF-007` | C2; `C2-AC-05`, `C2-AC-06` |
+| CU-011 | Asociar o cambiar objetivo | Relacionar una tarea o cita con un objetivo existente. | `RF-009` | C2; `C2-AC-07`, `C2-AC-08` |
+| CU-012 | Desvincular objetivo | Quitar la relación sin eliminar los elementos. | `RF-009` | C2; `C2-AC-07`, `C2-AC-08` |
 
-Este catálogo es la primera versión incremental del modelo común, **no una cobertura completa de los requisitos de producto**. Citas, objetivos, reapertura de tareas, edición o eliminación general, lista de completadas, orden avanzado y automatización siguen siendo capacidades de producto pendientes de modelar, no descartadas. La consulta del ciclo no acredita todo `RF-005`, y completar no acredita la reapertura de `RF-004`.
+Este catálogo es un modelo incremental común, **no una cobertura completa de
+los requisitos de producto**. Los casos `CU-006` a `CU-012` modelan el alcance
+del ciclo 2 implementado en servicio y cliente. Su aceptación para esta
+actividad se basa en la declaración global del promotor y está sujeta a los
+límites del [acta](../ciclos/ciclo-2/acta-cierre.md). Reapertura,
+edición o eliminación general, lista de completadas, orden avanzado y
+automatización siguen pendientes de modelar. La consulta del ciclo 1 no acredita
+todo `RF-005`, y completar no acredita la reapertura de `RF-004`.
 
 Los casos `CU-001` a `CU-005` están implementados en el alcance del ciclo 1. El
 promotor comunicó que las comprobaciones funcionales se completaron
@@ -30,6 +44,10 @@ actividad. Las pruebas disponibles y la ausencia de registros individuales de
 condiciones y resultados se detallan en la
 [verificación consolidada](../ciclos/ciclo-1/verificacion/resultados-consolidados.md).
 Esto no acredita las partes de requisitos que quedaron fuera del ciclo.
+
+La conservación de citas, objetivos y asociaciones al reabrir se exige como
+condición transversal de C2 (`C2-AC-09`), sin convertir `CU-005` en una lista
+de completadas ni afirmar recuperación mediante cuenta.
 
 ### Equivalencia de identificadores
 
@@ -81,7 +99,8 @@ Esto no acredita las partes de requisitos que quedaron fuera del ciclo.
 **Alternativas**
 
 - **A1. Sin tareas:** el sistema muestra un estado vacío.
-- **A2. Tareas completadas:** no aparecen entre las pendientes. La exclusión de citas se comprobará cuando se incorporen en un ciclo posterior.
+- **A2. Tareas completadas:** no aparecen entre las pendientes. Las citas no
+  aparecen en los cuadrantes; su exclusión se comprobará en el ciclo 2.
 
 Una tarea clasificada aparece en un solo cuadrante; no aparece también como sin clasificar.
 
@@ -141,15 +160,169 @@ La implementación de referencia utiliza una API y MongoDB: recuperar o
 modificar datos requiere que el cliente pueda conectarse al servicio. No se
 ofrece funcionamiento sin conexión.
 
+En el ciclo 2, la recuperación de citas, objetivos y asociaciones confirmadas
+se comprueba como condición transversal `C2-AC-09`. No se exige añadir una
+vista de completadas ni se acredita la recuperación mediante cuenta.
+
+## CU-006 · Registrar cita
+
+| Campo | Descripción |
+|---|---|
+| Actor | Persona usuaria |
+| Precondición | El servicio está disponible y la zona horaria de la aplicación es válida. |
+| Disparador | La persona desea guardar un compromiso de inicio fijo. |
+| Resultado de éxito | La cita queda pendiente y recuperable, con título, inicio inequívoco, zona original y descripción y objetivo si se indicaron. |
+
+**Escenario principal**
+
+1. La persona solicita registrar una cita e introduce título, fecha y hora; puede añadir descripción y asociar un objetivo existente.
+2. El sistema informa de la zona configurada que utilizará para interpretar el inicio.
+3. La persona confirma.
+4. El sistema valida los datos, guarda la cita pendiente y conserva su instante de inicio y zona original.
+
+**Alternativas y excepciones**
+
+- Título vacío o solo espacios, fecha u hora ausentes o inválidas: no se crea la cita y se indica el problema.
+- Hora local inexistente o ambigua: no se crea la cita; se explica el problema y se pide otra hora no ambigua.
+- Zona no configurada o inválida: el sistema informa y no interpreta silenciosamente el inicio con otra zona.
+- Objetivo no existente o fallo de guardado: no se confirma la operación y se informa; no se atribuye una asociación inexistente.
+- Si no se indica objetivo ni descripción, la cita puede guardarse igualmente.
+
+**Trazabilidad:** `RF-002`, `RF-009`, `C2-AC-01`, `C2-AC-02`, `C2-AC-08`, `C2-DIS-01`, `C2-DIS-02`, `C2-DIS-05`.
+
+## CU-007 · Consultar pendientes
+
+| Campo | Descripción |
+|---|---|
+| Actor | Persona usuaria |
+| Precondición | El servicio está disponible; puede haber o no pendientes. |
+| Disparador | La persona desea revisar tareas y citas pendientes. |
+| Resultado de éxito | Puede distinguir sus tipos, consultar sus datos disponibles y acceder a las citas por orden de inicio. |
+
+**Escenario principal**
+
+1. La persona solicita consultar los pendientes.
+2. El sistema permite consultar tareas y citas distinguiendo su tipo y sus datos disponibles.
+3. Presenta las citas pendientes en una lista separada, ordenada por instante de inicio, con fecha y hora en la zona original de cada cita.
+4. La persona puede consultar las tareas ordinarias mediante la matriz y la sección sin clasificar de `CU-002`.
+
+**Alternativas:** si no hay pendientes se muestra un estado vacío. Las citas no
+aparecen en los cuadrantes. Si dos citas tienen el mismo instante, el orden
+relativo no está garantizado. Un fallo de consulta se comunica a la persona.
+No se determina si la presentación conjunta requiere una pantalla o varias.
+
+**Trazabilidad:** `RF-005`, `RF-014`, `RF-012`, `C2-AC-03`, `C2-AC-04`, `C2-DIS-05`.
+
+## CU-008 · Crear objetivo
+
+| Campo | Descripción |
+|---|---|
+| Actor | Persona usuaria |
+| Precondición | El servicio está disponible. |
+| Disparador | La persona desea registrar un objetivo. |
+| Resultado de éxito | Se conserva un objetivo de un nivel con identificador, nombre y prioridad. |
+
+1. La persona introduce un nombre y una prioridad alta, media o baja.
+2. Confirma la creación.
+3. El sistema elimina los espacios de los extremos del nombre, valida los datos y guarda el objetivo.
+
+**Alternativas:** un nombre vacío tras recortar espacios o una prioridad no
+válida se rechazan con explicación. Se admiten nombres repetidos; los objetivos
+se distinguen por su identificador. Un fallo de guardado se comunica sin afirmar
+que se haya confirmado. No se crean objetivos hijos ni actividades intermedias.
+
+**Trazabilidad:** `RF-007`, `C2-AC-05`, `C2-AC-06`, `C2-DIS-02`.
+
+## CU-009 · Consultar objetivos
+
+| Campo | Descripción |
+|---|---|
+| Actor | Persona usuaria |
+| Precondición | El servicio está disponible; puede no haber objetivos. |
+| Disparador | La persona quiere revisar o seleccionar un objetivo. |
+| Resultado de éxito | Puede consultar los objetivos disponibles con sus datos actuales y distinguirlos al seleccionarlos, incluso si comparten nombre. |
+
+1. La persona solicita consultar los objetivos.
+2. El sistema muestra los objetivos disponibles con nombre y prioridad actuales.
+3. La persona puede identificar el objetivo que desea consultar o seleccionar.
+
+**Alternativas:** si no hay objetivos, se informa mediante un estado vacío. Un
+fallo de consulta se comunica. La forma concreta de distinguir nombres repetidos
+se decidirá durante el diseño de interacción.
+
+**Trazabilidad:** `RF-007`, `C2-AC-05`, `C2-DIS-02`.
+
+## CU-010 · Modificar objetivo
+
+| Campo | Descripción |
+|---|---|
+| Actor | Persona usuaria |
+| Precondición | Existe un objetivo y el servicio está disponible. |
+| Disparador | La persona desea cambiar su nombre o prioridad. |
+| Resultado de éxito | Los nuevos datos confirmados se conservan y se muestran al consultar el objetivo y sus asociaciones. |
+
+1. La persona identifica el objetivo y cambia el nombre, la prioridad o ambos.
+2. Confirma los cambios.
+3. El sistema valida los datos y los conserva.
+
+**Alternativas:** nombre vacío o prioridad inválida: se informa y no se confirma
+el cambio. Si el objetivo ya no existe o falla el guardado, se informa sin
+afirmar que se ha confirmado. Cambiar el objetivo no modifica el contenido ni
+la clasificación de las tareas o citas asociadas.
+
+**Trazabilidad:** `RF-007`, `C2-AC-05`, `C2-AC-06`, `C2-DIS-02`.
+
+## CU-011 · Asociar o cambiar objetivo
+
+| Campo | Descripción |
+|---|---|
+| Actor | Persona usuaria |
+| Precondición | Existe una tarea ordinaria o cita y el servicio está disponible. |
+| Disparador | La persona quiere relacionar el elemento con un objetivo o cambiar el objetivo asociado. |
+| Resultado de éxito | El elemento queda asociado directamente a un único objetivo existente; la consulta muestra los datos actuales del objetivo. |
+
+1. La persona identifica el elemento y selecciona un objetivo existente.
+2. Confirma la asociación o el cambio.
+3. El sistema conserva la relación y permite consultarla.
+
+**Alternativas:** la asociación puede establecerse al crear el elemento o
+posteriormente, según el diseño de interacción. Si el objetivo no existe, la
+operación se rechaza sin modificar la asociación anterior. Si falla el guardado
+se informa y no se presenta el cambio como confirmado. La asociación no altera
+la clasificación ni el cuadrante.
+
+**Trazabilidad:** `RF-009`, `C2-AC-07`, `C2-AC-08`, `C2-DIS-02`.
+
+## CU-012 · Desvincular objetivo
+
+| Campo | Descripción |
+|---|---|
+| Actor | Persona usuaria |
+| Precondición | Existe una tarea ordinaria o cita asociada a un objetivo y el servicio está disponible. |
+| Disparador | La persona desea retirar la asociación. |
+| Resultado de éxito | La relación desaparece; el elemento y el objetivo se conservan. |
+
+1. La persona identifica el elemento asociado y solicita desvincularlo.
+2. Confirma el cambio.
+3. El sistema conserva el elemento sin objetivo y permite consultar la ausencia de relación.
+
+**Alternativa:** si falla el guardado se informa y no se presenta el cambio como
+confirmado. Desvincular no altera la clasificación ni el cuadrante.
+
+**Trazabilidad:** `RF-009`, `C2-AC-07`, `C2-AC-08`, `C2-DIS-02`.
+
 ## Condiciones transversales y dominio
 
-Los flujos seleccionados deben poder realizarse a 360 × 800 píxeles conforme a `C1-AC-08`. La persistencia entre aperturas se aplica a los cambios confirmados de los casos anteriores. Las descripciones anteriores son de análisis y no imponen pantallas, controles ni arquitectura.
+Los flujos seleccionados del ciclo 1 deben poder realizarse a 360 × 800 píxeles conforme a `C1-AC-08`; los recorridos nuevos del ciclo 2 se comprueban según `C2-AC-11`. La persistencia entre aperturas se aplica a los cambios confirmados según el alcance de cada ciclo. Las descripciones anteriores son de análisis y no imponen pantallas, controles ni rutas de API.
 
 El [modelo de dominio común](../domain/entities/dominio.md) contempla título, descripción opcional, estado y clasificación opcional; la combinación de importancia y urgencia determina el cuadrante. La implementación de referencia cubre estos conceptos en el alcance seleccionado para el ciclo 1.
 
 ## Anexo: diagrama de casos de uso
 
-El diagrama representa los casos de uso modelados hasta ahora para Tasks2000; se ampliará en ciclos posteriores. La notación gráfica se expresa con Mermaid: los nodos ovalados representan casos de uso; el recuadro representa el límite del sistema. Las líneas indican participación, no relaciones UML «include» o «extend».
+El diagrama representa los casos modelados para los ciclos 1 y 2, no su estado
+de implementación. La notación gráfica se expresa con Mermaid: los nodos
+ovalados representan casos de uso; el recuadro representa el límite del sistema.
+Las líneas indican participación, no relaciones UML «include» o «extend».
 
 ```mermaid
 flowchart LR
@@ -160,12 +333,26 @@ flowchart LR
         CU03(["CU-003<br/>Clasificar tarea manualmente"])
         CU04(["CU-004<br/>Completar tarea"])
         CU05(["CU-005<br/>Recuperar tareas al reabrir"])
+        CU06(["CU-006<br/>Registrar cita"])
+        CU07(["CU-007<br/>Consultar pendientes"])
+        CU08(["CU-008<br/>Crear objetivo"])
+        CU09(["CU-009<br/>Consultar objetivos"])
+        CU10(["CU-010<br/>Modificar objetivo"])
+        CU11(["CU-011<br/>Asociar o cambiar objetivo"])
+        CU12(["CU-012<br/>Desvincular objetivo"])
     end
     actor --- CU01
     actor --- CU02
     actor --- CU03
     actor --- CU04
     actor --- CU05
+    actor --- CU06
+    actor --- CU07
+    actor --- CU08
+    actor --- CU09
+    actor --- CU10
+    actor --- CU11
+    actor --- CU12
 ```
 
 La descripción normativa de cada caso, sus alternativas y límites se encuentra en las fichas anteriores.

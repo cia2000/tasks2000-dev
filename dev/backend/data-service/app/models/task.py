@@ -2,6 +2,8 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, StrictBool, field_validator
 
+from app.models.objective import ObjectiveResponse
+
 # === TASKS MODEL === #
 # Modelos Pydantic utilizados para validar los datos de las
 # solicitudes y definir las respuestas de la API (api/tasks.py).
@@ -15,6 +17,7 @@ class TaskCreate(BaseModel):
 
     title: str
     description: str | None = None
+    objectiveId: str | None = None
 
     # [Validar título]
     # - Elimina los espacios iniciales y finales.
@@ -49,6 +52,16 @@ class TaskClassification(BaseModel):
     model_config = ConfigDict(extra="forbid")
     important: StrictBool | None
     urgent: StrictBool | None
+
+
+class TaskObjectiveUpdate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    objectiveId: str | None
+
+
+class TaskObjectiveResponse(BaseModel):
+    objective: ObjectiveResponse | None
 
 
 # === MODELOS DE ERROR === #

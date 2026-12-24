@@ -126,8 +126,8 @@ Detén la API de terminal con `Ctrl+C` antes de usar el mismo puerto en PyCharm.
 
 Los nombres de los campos pueden variar entre versiones del IDE. Para usar
 otra base de desarrollo añade `MONGODB_DATABASE`; su valor por defecto es
-`tasks2000`. Evita usar `tasks2000_test` como base de desarrollo, porque está
-reservada para pruebas.
+`tasks2000`. Evita usar el prefijo `tasks2000_test_` para bases de desarrollo,
+porque está reservado para las bases exclusivas de pruebas de integración.
 
 ## 3. Comprobar la API
 

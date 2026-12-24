@@ -23,10 +23,11 @@ efectivo. Por ejemplo, con el valor predeterminado de Compose:
 TEST_MONGODB_URI=mongodb://127.0.0.1:27017 .venv/bin/python -m pytest
 ```
 
-Las pruebas usan la base `tasks2000_test` y eliminan los documentos temporales
-que crean. No configures la aplicación de desarrollo para usar esa base. Antes
-de ejecutar las pruebas contra cualquier servidor, comprueba su dirección y
-asegúrate de que está autorizado y es apropiado para pruebas.
+Cada prueba de integración genera una base con nombre exclusivo
+`tasks2000_test_<identificador>` y elimina únicamente los documentos temporales
+que crea; no borra bases ni colecciones. No uses ese prefijo para bases de
+desarrollo. Antes de ejecutar las pruebas contra cualquier servidor, comprueba
+su dirección y asegúrate de que está autorizado y es apropiado para pruebas.
 
 ## Cliente Flutter
 

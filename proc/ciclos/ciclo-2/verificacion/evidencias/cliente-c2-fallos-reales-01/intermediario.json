@@ -1,0 +1,46 @@
+[
+  {
+    "method": "GET",
+    "path": "/api/v1/appointments?status=pending",
+    "upstream_status": 200,
+    "event": "forwarded"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/configuration",
+    "upstream_status": 200,
+    "event": "forwarded"
+  },
+  {
+    "control": "drop-next-appointment"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/appointments",
+    "upstream_status": 201,
+    "event": "response_dropped"
+  },
+  {
+    "control": "offline"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/appointments?status=pending",
+    "upstream_status": 200,
+    "event": "forwarded"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/appointments?status=pending",
+    "event": "offline"
+  },
+  {
+    "control": "online"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/appointments?status=pending",
+    "upstream_status": 200,
+    "event": "forwarded"
+  }
+]

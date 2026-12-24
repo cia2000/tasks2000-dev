@@ -1,0 +1,2 @@
+class ObjectiveNotFound(Exception):
+    pass

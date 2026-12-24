@@ -1,0 +1,93 @@
+{
+  "started_utc": "2026-12-24T15:04:49.259070+00:00",
+  "finished_utc": "2026-12-24T15:06:44.514060+00:00",
+  "git_head": "00ffed6a4562089eab8d0abec520f411f2919879",
+  "client_sha256": {
+    "lib/app.dart": "fd12f22e35149732f464b8011ea5ad2d64e4d25be8f70f5c0297cc6c70302fba",
+    "lib/config/app_config.dart": "7ca23a9cd87b805801d34663e35377f8d8e27ff2047e24d9a340e5aadc239eeb",
+    "lib/features/tasks/classification_dialog.dart": "6b3afcd5aaea1c565dc616f109ffc41e702b235acf58f6a9b99a08d512643ea4",
+    "lib/main.dart": "503e34a3d2b712aa7568f643cd2b42003531d3f139e0df490d91c4d586a4a8f5",
+    "lib/models/task.dart": "5d8b08c6b53c320271dc80d65065d733ea5065a3b1ef916832306c78b05a7309",
+    "lib/services/task_api.dart": "8a66dc6b6ea4b4e6970f6ebbc2c4243a1d642a890995fe790a917a28e85ea5a2"
+  },
+  "api_source_sha256": {
+    "app/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "app/api/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "app/api/appointments.py": "325c2f0130bc4015fa66e588fada996b08392b6eaa148471df818e0f3cd6339c",
+    "app/api/configuration.py": "8318c114578a2bc7c836247cae245fd6880d485baf3e4875f9f3e1db4fed19d0",
+    "app/api/objectives.py": "59781554d468b42be77cce9b9077f5cb54c685c91a7c2b7493cec1a6eea255a7",
+    "app/api/reports.py": "2a48e4edf04cc6544a7220fed19ce1aa775067943f1be000160f9fa7cc954876",
+    "app/api/tasks.py": "ef070fda3437a5fd89ef3a498deb7d9da919caad22be7c803fcc69dfb69941da",
+    "app/config.py": "0a4c078c01827791f36af6b70716ea1654da49d2f4b958e4542285c3cba51363",
+    "app/exceptions.py": "a26594747d313fcfb799cf93d65302215a62ac519dbe048ac546544c7b585578",
+    "app/main.py": "d82718b4fc9e655e5160d1c7ef62895acb1f9d7eddb16665d65ff7686896dcd4",
+    "app/models/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "app/models/appointment.py": "bfca6caf129b0c62d046e130ab14138b5679339f9afb134c5d218f6d0db6c88c",
+    "app/models/objective.py": "ff7693b2b043432926e3183e926b037be3817b44b418981f0e338c4aee5be487",
+    "app/models/task.py": "4d07dc11375087d58a97c7ee4acba4c8fd6b79de6132ca034a71c34defd0edd6",
+    "app/repositories/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "app/repositories/appointments.py": "88c6c7b6f6249996801ac9e9ad79b4867a1379eee69505e405b1ec1460b5b73a",
+    "app/repositories/objectives.py": "044ad6f35938f22569b44f2a06837d776bf362b1181480f567f92b9b8c5c0e77",
+    "app/repositories/tasks.py": "a2aa73cc18b4251f20e68489aec27d4d47fc6a2b58a2aa3f707df3d177a94b51",
+    "app/services/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "app/services/appointment_time.py": "37cf2ec428456eb0d22012f07610807ecf5859c63bb5c3c5607197760274b9bf",
+    "app/services/appointments.py": "ee6e5fa0132a49b502cc60ea6bcc3f6841c8dfc304c86c6fef830344a3be3af3",
+    "app/services/objectives.py": "8265f666386646a6f007ca187a5c89a249d6ecfa1ea749949543cc7145d1681c",
+    "app/services/tasks.py": "ba3a6154ff795929706a169908b5694eca5291c68460c774fe13c5c43bee2c01"
+  },
+  "api_base": "http://127.0.0.1:50371",
+  "web_url": "http://127.0.0.1:55607/",
+  "test_database": "tasks2000_p204_8368bb289ce446af882dd31b845917fd",
+  "results": [
+    {
+      "case": "C1-AC-02",
+      "result": "passed",
+      "detail": "Cuatro combinaciones de título vacío o espacios, con y sin descripción, rechazadas."
+    },
+    {
+      "case": "C1-AC-03",
+      "result": "passed",
+      "detail": "Valores manuales indicados y cambiados entre combinaciones opuestas."
+    },
+    {
+      "case": "C1-AC-05",
+      "result": "passed",
+      "detail": "Clasificación parcial visible en la sección separada Sin clasificar."
+    },
+    {
+      "case": "C1-AC-01",
+      "result": "passed",
+      "detail": "Tareas con y sin descripción creadas, pendientes y recuperables."
+    },
+    {
+      "case": "C1-AC-07",
+      "result": "passed",
+      "detail": "Cliente reabierto: descripción, clasificación, tarea sin clasificar y estado completado recuperados."
+    },
+    {
+      "case": "C2-AISLAMIENTO",
+      "result": "passed",
+      "detail": "Cita creada por API no aparece en el cliente C1 reabierto."
+    },
+    {
+      "case": "C1-AC-06",
+      "result": "passed",
+      "detail": "Tarea clasificada y tarea con ambos valores sin indicar completadas y conservadas por API."
+    },
+    {
+      "case": "C1-AC-04",
+      "result": "passed",
+      "detail": "Cuatro cuadrantes, unicidad por sección, transición de parcial y estado vacío comprobados."
+    },
+    {
+      "case": "C1-AC-08",
+      "result": "passed",
+      "detail": "En 360×800: registrar, consultar, clasificar y completar; documento sin desbordamiento horizontal."
+    }
+  ],
+  "limits": [
+    "Navegador web automatizado; no prueba Android ni evaluación de uso.",
+    "La medición de anchura del documento no garantiza ausencia de todos los desbordamientos internos.",
+    "El estado de trabajo puede contener cambios sin commit; las huellas identifican fuentes, no todo el entorno."
+  ]
+}

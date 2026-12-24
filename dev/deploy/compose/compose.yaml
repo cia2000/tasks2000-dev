@@ -15,6 +15,7 @@ services:
       MONGODB_URI: mongodb://mongodb:27017
       MONGODB_DATABASE: ${MONGODB_DATABASE:-tasks2000}
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
+      APPOINTMENT_TIME_ZONE: ${APPOINTMENT_TIME_ZONE:-}
     depends_on:
       - mongodb
 

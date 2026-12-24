@@ -1,4 +1,8 @@
+from bson import ObjectId
+
+from app.exceptions import ObjectiveNotFound
 from app.models.task import TaskClassification, TaskCreate
+from app.repositories.objectives import ObjectiveRepository
 from app.repositories.tasks import TaskRepository
 
 
@@ -12,18 +16,26 @@ from app.repositories.tasks import TaskRepository
 #   la instancia de TaskRepository (repositories/tasks.py)
 
 class TaskService:
-    def __init__(self, repository: TaskRepository):
+    def __init__(self, repository: TaskRepository, objectives: ObjectiveRepository):
         self.repository = repository
+        self.objectives = objectives
 
     # [Crear nueva tarea]
     def create(self, task: TaskCreate):
-        return self.repository.create({
+        document = {
+            "type": "ANYTIME",
             "title": task.title,
             "description": task.description,
             "status": "pending",
             "important": None,
             "urgent": None,
-        })
+        }
+        if task.objectiveId is not None:
+            objective = self.objectives.get(task.objectiveId)
+            if objective is None:
+                raise ObjectiveNotFound()
+            document["objectiveId"] = ObjectId(objective["id"])
+        return self.repository.create(document)
 
     # [Recuperar lista de tareas pendientes]
     def pending(self):
@@ -40,3 +52,30 @@ class TaskService:
     # [Completar una tarea]
     def complete(self, task_id: str):
         return self.repository.complete(task_id)
+
+    def get_objective(self, task_id: str):
+        task = self.repository.get(task_id)
+        if task is None:
+            return None
+        objective_id = task.get("objectiveId")
+        if objective_id is None:
+            return {"objective": None}
+        objective = self.objectives.get(str(objective_id))
+        if objective is None:
+            raise ObjectiveNotFound()
+        return {"objective": objective}
+
+    def set_objective(self, task_id: str, objective_id: str | None):
+        if self.repository.get(task_id) is None:
+            return None
+        objective = None
+        if objective_id is not None:
+            objective = self.objectives.get(objective_id)
+            if objective is None:
+                raise ObjectiveNotFound()
+        updated = self.repository.set_objective(
+            task_id, ObjectId(objective["id"]) if objective is not None else None,
+        )
+        if updated is None:
+            return None
+        return {"objective": objective}

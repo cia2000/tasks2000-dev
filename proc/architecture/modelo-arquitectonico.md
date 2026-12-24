@@ -3,17 +3,20 @@
 | Campo | Valor |
 |---|---|
 | Identificador | `ARQ-001` |
-| Versión | 0.1 |
-| Estado | Modelo de referencia del proyecto, basado en el prototipo implementado hasta el ciclo 1 |
-| Alcance actual | Captura, consulta, clasificación manual y finalización de tareas ordinarias |
-| Relación con el proceso | Artefacto común y evolutivo; la [vista del ciclo 1](../ciclos/ciclo-1/architecture/arquitectura.md) fija el alcance de ese incremento |
+| Versión | 0.3 |
+| Estado | Modelo de referencia: ciclos 1 y 2 implementados y cerrados por el promotor con los límites de sus actas |
+| Alcance actual | Tareas ordinarias, citas de inicio fijo, objetivos de un nivel y asociaciones opcionales |
+| Relación con el proceso | Artefacto común y evolutivo; vistas específicas de [ciclo 1](../ciclos/ciclo-1/architecture/arquitectura.md) y [ciclo 2](../ciclos/ciclo-2/architecture/arquitectura.md) |
 | Fuentes | [Requisitos](../requirements/requisitos.propuesta.md), [modelo funcional](../funcional/modelo-funcional.md), [dominio](../domain/entities/dominio.md) y código en [`dev/`](../../dev/) |
+
 
 Este es el **modelo arquitectónico consolidado de referencia**. La documentación
 en `docs/` es material auxiliar, no un artefacto arquitectónico normativo del
-proyecto. Este modelo describe lo implementado, no convierte en requisitos
-aprobados ni en funcionalidades terminadas las capacidades futuras. Su
-actualización debe acompañar la evolución de la solución.
+proyecto. El servicio y el cliente implementan el alcance seleccionado de los
+ciclos 1 y 2. El [acta C2](../ciclos/ciclo-2/acta-cierre.md) recoge la decisión
+de cierre y sus límites. Algunas vistas y diagramas posteriores conservan
+formulaciones históricas de diseño previsto y requieren actualización; no
+prevalecen sobre el estado de implementación y evidencia indicado en el acta.
 
 ## 1. Objetivo, alcance y restricciones
 
@@ -30,6 +33,13 @@ ni sincronización. El alcance del ciclo no exige cuentas ni servidor, pero esta
 implementación utiliza un servicio de datos y MongoDB. Las citas, objetivos,
 reapertura, clasificación automática y orden avanzado quedan fuera de este
 incremento.
+
+**Ciclo 2:** servicio y cliente de referencia incorporan citas de inicio fijo,
+objetivos de un único nivel y asociaciones opcionales, manteniendo el alcance
+del ciclo 1. Se parte de una base vacía, sin migrar datos anteriores. El ciclo
+se ha cerrado por decisión del promotor con los límites de su acta.
+La conversión de tipos, los plazos, completar citas y eliminar objetivos quedan
+fuera del ciclo 2.
 
 ## 2. Contexto del sistema
 
@@ -52,7 +62,13 @@ Compose. Esto no implica que exista una arquitectura de múltiples
 microservicios de negocio: en el alcance actual hay **un único servicio de
 datos** y un servicio de almacenamiento.
 
+**Ciclo 2 — previsto:** se mantiene el mismo límite general: cliente Flutter,
+un servicio de datos y MongoDB. Las capacidades de citas y objetivos amplían
+sus responsabilidades; no se presupone añadir microservicios de negocio.
+
 ## 3. Vista de componentes
+
+### Ciclo 1 — implementado
 
 ```mermaid
 flowchart LR
@@ -93,7 +109,49 @@ El estado Flutter está actualmente en `TaskPage`; no hay un `ReactStore` ni un
 controlador separado implementados. Los bocetos anteriores son propuestas de
 diseño, no una descripción vinculante del código actual.
 
+### Ciclo 2 — previsto, con adaptación inicial de tareas
+
+```mermaid
+flowchart LR
+    P["Persona"] --> C
+    subgraph CLIENTE["Cliente Flutter — incremento previsto"]
+        C["Interfaz y estado<br/>tareas, citas y objetivos"]
+        H["Acceso HTTP<br/>y modelos de cliente"]
+        C --> H
+    end
+    subgraph SERVICIO["Servicio de datos — incremento previsto"]
+        API["Operaciones API<br/>y validación"]
+        APP["Lógica de tareas, citas,<br/>objetivos y asociaciones"]
+        TIME["Zona configurada<br/>e interpretación temporal"]
+        DATA["Acceso a persistencia"]
+        API --> APP
+        APP --> TIME
+        APP --> DATA
+    end
+    subgraph DB["MongoDB — representación prevista"]
+        ITEMS[("Colección común<br/>tareas y citas")]
+        GOALS[("Objetivos<br/>entidades diferenciadas")]
+    end
+    H -->|"HTTP / JSON"| API
+    DATA --> ITEMS
+    DATA --> GOALS
+```
+
+| Responsabilidad | Evolución prevista para el ciclo 2 |
+|---|---|
+| Cliente Flutter | Mantener los recorridos del ciclo 1 y ofrecer consulta y registro de citas, gestión de objetivos y asociaciones. Consultar y mostrar la zona configurada antes de guardar una cita. |
+| Operaciones API | Ofrecer las capacidades nuevas y mantener las operaciones usadas por el cliente del ciclo 1; validar entradas y comunicar errores. |
+| Lógica de aplicación | Distinguir tareas ordinarias y citas, aplicar las reglas de objetivos y asociaciones y preservar los comportamientos anteriores. |
+| Interpretación temporal | Obtener la zona configurada del servicio, validar la fecha y hora local y conservar un instante inequívoco y la zona original de la cita. |
+| Persistencia | Conservar tareas y citas en una colección común y objetivos como entidades diferenciadas; resolver asociaciones mostrando los datos actuales del objetivo. |
+
+Estas son **responsabilidades**, no una decisión de crear un archivo, proceso
+o microservicio independiente para cada una. La organización concreta, los
+modelos de código y los detalles del contrato de la API están pendientes.
+
 ## 4. Datos y reglas relevantes
+
+### Ciclo 1 — implementado
 
 La API devuelve una tarea con `id`, `title`, `description`, `status`,
 `important` y `urgent`. El título es obligatorio y no puede quedar vacío tras
@@ -115,7 +173,36 @@ Esta representación no sustituye al [modelo de dominio](../domain/entities/domi
 el modelo conceptual de producto incluye conceptos y capacidades que aún no
 están implementados en el prototipo.
 
+### Ciclo 2 — previsto, con adaptación inicial de tareas
+
+- Los nuevos documentos distinguirán tareas ordinarias `ANYTIME` y citas
+  `FIXED`. `DEADLINE` y la conversión entre tipos no se implementan en C2.
+- Las citas conservarán su instante de inicio y la zona utilizada al crearlas.
+  Se presentarán en su zona original y se ordenarán por instante. Un cambio de
+  zona configurada afectará a las citas nuevas, no a las ya guardadas. Si dos
+  citas tienen el mismo instante, el orden relativo no está garantizado.
+- Una tarea o cita podrá tener cero o un objetivo directo. Los objetivos tendrán
+  identidad propia, nombre y prioridad; se admitirán nombres repetidos.
+- Las consultas de asociaciones deberán permitir mostrar el nombre y la
+  prioridad **actuales** del objetivo. Asociar, cambiar o desvincular no
+  modificará la clasificación ni eliminará los elementos.
+- Las citas no aparecerán en la consulta de tareas ordinarias usada por el
+  cliente anterior ni en los cuadrantes. La dirección validada del contrato
+  prevé consultas separadas para tareas y citas.
+
+La representación física validada prevé `tasks` para ambos tipos y `objectives`
+para objetivos. Los objetivos tendrán identificadores `ObjectId` y la relación
+será una referencia opcional; se consultarán los datos actuales del objetivo.
+El inicio de una cita se conserva como fecha BSON UTC y su zona como texto IANA.
+Al crear sin objetivo se omite la referencia y al desvincular se guarda `null`;
+ambas formas significan «sin objetivo». Los índices siguen pendientes. Véase
+[persistencia del ciclo 2](../ciclos/ciclo-2/diseno/persistencia.md). La colección
+común es una decisión de persistencia, no una obligación de representar la
+entidad conceptual con los mismos campos.
+
 ## 5. Interfaces y comportamiento
+
+### Ciclo 1 — operaciones implementadas
 
 Las operaciones de tareas implementadas son:
 
@@ -138,7 +225,7 @@ si la API responde y si puede realizar un `ping` a MongoDB. El router
 `/api/v1/reports` es **solo un ejemplo didáctico**: devuelve una lista vacía y
 no implementa ni consulta informes.
 
-### Crear y recuperar una tarea
+### Ciclo 1 — crear y recuperar una tarea
 
 ```mermaid
 sequenceDiagram
@@ -176,6 +263,51 @@ confirmar la operación, muestra un error. La API documenta errores de
 validación (`422`), tarea inexistente (`404`), clasificación de una tarea
 completada (`409`) y acceso a la base de datos (`503`).
 
+### Ciclo 2 — comportamiento temporal
+
+```mermaid
+sequenceDiagram
+    actor P as Persona
+    participant C as Cliente Flutter
+    participant A as Servicio de datos
+    participant D as MongoDB
+    C->>A: Consultar zona configurada
+    A-->>C: Zona para citas nuevas
+    C-->>P: Mostrar zona
+    P->>C: Introducir fecha y hora local y confirmar
+    C->>A: Solicitar creación de cita
+    A->>A: Validar datos y hora en zona configurada
+    alt Hora válida y zona disponible
+        A->>D: Conservar cita con instante y zona original
+        D-->>A: Resultado de persistencia
+        A-->>C: Creación confirmada
+        C-->>P: Informar y permitir consultar la cita
+    else Hora inexistente o ambigua
+        A-->>C: Informar del problema
+        C-->>P: Solicitar otra hora no ambigua
+    else Zona ausente o inválida
+        A-->>C: Informar de configuración no disponible
+        C-->>P: No presentar la cita como creada
+    end
+```
+
+El servicio implementa y ha comprobado parcialmente la consulta, validación y
+persistencia indicadas en el [contrato de citas](../ciclos/ciclo-2/diseno/api/contrato-citas.md).
+Captura una única referencia de zona por operación y rechaza la creación si la
+zona esperada no coincide. El recorrido del cliente de ciclo 2 sigue previsto;
+si la operación no se confirma, el cliente no debe afirmar que la cita se guardó.
+
+La dirección validada de los contratos prevé operaciones de configuración,
+citas, objetivos y asociaciones. Las consultas de tareas y citas serán
+separadas; la asociación de una tarea podrá consultarse sin modificar el formato
+de respuesta usado por el cliente del ciclo 1. Los contratos propuestos de
+[citas](../ciclos/ciclo-2/diseno/api/contrato-citas.md) y
+[objetivos](../ciclos/ciclo-2/diseno/api/contrato-objetivos.md) detallan las rutas
+propuestas y los formatos y errores validados; quedan detalles y pruebas
+pendientes. El cliente del ciclo
+1 conservará sus operaciones y campos de respuesta y no recibirá citas en la
+consulta de tareas ordinarias.
+
 ## 6. Vista de despliegue de desarrollo
 
 ```mermaid
@@ -206,6 +338,26 @@ CORS configurado mediante `CORS_ORIGINS`. Un emulador Android estándar utiliza
 `10.0.2.2` para alcanzar al anfitrión. Véanse los comandos concretos en la
 [guía auxiliar de desarrollo](../../docs/guides/development.md).
 
+**Ciclo 2 — parcial:** se mantiene esta topología de cliente, servicio de datos
+y MongoDB en Compose. El servicio lee `APPOINTMENT_TIME_ZONE` al arrancar,
+expone la consulta de zona y la utiliza al crear y persistir citas. Esta ampliación no
+añade por sí misma autenticación, transporte protegido para producción,
+cuentas, sincronización ni funcionamiento sin conexión.
+
+### Evolución de datos y compatibilidad — prevista para el ciclo 2
+
+La estrategia validada sustituye la migración por una inicialización desde una
+base vacía para esta entrega. No se conservan ni migran los datos de prueba
+anteriores; una instalación que necesite conservarlos requiere otra estrategia.
+Las tareas nuevas serán `ANYTIME` y las citas `FIXED`; los datos nuevos
+confirmados deben persistir.
+
+Antes de entregar el servicio se comprobarán la inicialización, la compatibilidad
+del cliente anterior y la regresión del ciclo 1 con datos nuevos, incluidas tareas
+pendientes y completadas, clasificadas y sin clasificar. El procedimiento sigue
+pendiente. No se ha limpiado ninguna base: cualquier limpieza requiere identificar
+instancia, base y alcance y obtener confirmación separada.
+
 ## 7. Decisiones y límites vigentes
 
 | Decisión o límite | Consecuencia |
@@ -222,3 +374,17 @@ La evolución a otros despliegues, autenticación, comunicaciones protegidas,
 cuentas, respaldo o servicios adicionales requiere decisiones y comprobaciones
 propias. El estado del ciclo y las evaluaciones se mantienen en los artefactos
 correspondientes, no se infieren de esta arquitectura.
+
+### Verificación arquitectónica prevista para el ciclo 2
+
+Las pruebas de API, integración, inicialización y regresión se definirán junto al
+contrato. Deben cubrir fechas válidas, inexistentes y ambiguas, modificación
+de la zona configurada, citas de zonas diferentes, objetivos duplicados u
+objetivos inexistentes, recuperación de datos y compatibilidad del ciclo 1.
+La evaluación de uso y sus evidencias se tratan por separado. Estas previsiones
+no declaran superado ningún criterio del ciclo 2.
+
+La correspondencia con los criterios del incremento y su contexto docente se
+mantiene en la [vista arquitectónica del ciclo 2](../ciclos/ciclo-2/architecture/arquitectura.md);
+las decisiones de detalle se registran en sus
+[decisiones de diseño](../ciclos/ciclo-2/diseno/decisiones.md).

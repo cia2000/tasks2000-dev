@@ -24,6 +24,7 @@ __pycache__/
 *.log
 
 # Archivos locales del sistema y editores
+/plan/
 .DS_Store
 Thumbs.db
 .idea/

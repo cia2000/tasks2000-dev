@@ -1,0 +1,3 @@
+00:00 +0: loading /home/cia2000/STORAGE_1/_DATOS_STORAGE/UEM/26-27/tasks2000/dev/clients/flutter/test/integration/cycle2_real_service_test.dart
+00:00 +0: recupera datos y asociaciones desde servicio real al reabrir el cliente
+00:01 +1: All tests passed!
