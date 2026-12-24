@@ -1,108 +1,108 @@
-# Tasks2000: proyecto de la asignatura
+# Tasks2000
 
-Tasks2000 es una propuesta de aplicación de productividad centrada en Anna.
-Este repositorio público reúne material docente y una implementación de
-referencia para consulta. Cada grupo desarrollará y entregará su propia versión
-en un repositorio privado, siguiendo las indicaciones del docente.
+Tasks2000 es un proyecto docente de una aplicación de productividad centrada en
+las necesidades de las personas usuarias. Parte de la
+[visión de Anna](docs/vision/vision.md) y se desarrolla de forma iterativa e
+incremental, combinando diseño centrado en las personas, requisitos,
+arquitectura, implementación y verificación.
 
-Para empezar, consultad la [visión](docs/vision/vision.md), el
-[enunciado de las actividades](docs/students/enunciado.md) y las guías
-enumeradas en [Contenido](#contenido).
+Este repositorio público reúne los artefactos del proyecto y una implementación
+de referencia. Los grupos pueden utilizarlos para analizar y rediseñar la
+solución y desarrollar su propia versión, siguiendo el enunciado y las
+indicaciones docentes de cada actividad.
 
-## Preparar el repositorio del grupo
+## Estado del proyecto
 
-Si el docente facilita un ZIP como punto de partida, uno de los integrantes
-realiza la configuración siguiente; después, el resto puede colaborar en el
-repositorio privado. Estas instrucciones son para el repositorio **del grupo**,
-no para publicar cambios en este repositorio de referencia.
+| Incremento | Alcance de la referencia | Estado |
+|---|---|---|
+| [Ciclo 1](proc/ciclos/ciclo-1/alcance.md) | Crear, consultar, clasificar manualmente y completar tareas ordinarias; matriz de importancia y urgencia. | Cerrado por decisión del promotor, con los límites de su [acta](proc/ciclos/ciclo-1/acta-cierre.md). |
+| [Ciclo 2](proc/ciclos/ciclo-2/alcance.md) | Citas pendientes de inicio fijo, objetivos de un nivel y asociaciones opcionales con tareas o citas, manteniendo el ciclo 1. | Servicio y cliente de referencia implementados; ciclo cerrado por el promotor con los límites de su [acta](proc/ciclos/ciclo-2/acta-cierre.md). |
+| Ciclo 3 | Propuestas automáticas de importancia y urgencia, pendientes de concreción y desarrollo. | No implementado en la referencia. Según el [plan de ciclos](proc/requirements/plan-ciclos.md), es una posible ampliación autónoma del alumnado, sin algoritmo ni apoyo específico proporcionados para ese ciclo. |
 
-1. Descargad el ZIP facilitado por el docente y descomprimidlo. Abrid una terminal dentro de la carpeta extraída `project`, donde se encuentra este `README.md`. Necesitáis Git instalado y una cuenta de GitHub.
-2. En GitHub, cread un repositorio nuevo con visibilidad **Private**. Dejadlo vacío: no añadáis README, `.gitignore` ni licencia desde GitHub. Copiad su dirección HTTPS desde el botón **Code**.
-3. En la terminal, ejecutad los comandos siguientes. Sustituid la URL de ejemplo por la del repositorio recién creado, sin los signos `< >`. El primer `push` publica la rama local en el remoto; no es necesario clonar la carpeta que acabáis de inicializar.
+El proyecto de referencia **no es el MVP completo**: la clasificación
+automática pertenece al ciclo 3. Tampoco implementa tareas con fecha límite
+`DEADLINE`, conversión entre tipos, cuentas ni funcionamiento sin conexión.
 
-   ```bash
-   git init
-   git branch -M main
-   git status
-   git add .
-   git status
-   git commit -m "Inicio del proyecto"
-   git remote add origin https://github.com/<USUARIO-O-ORGANIZACION>/<REPOSITORIO>.git
-   git push -u origin main
-   ```
+Los cierres de los ciclos 1 y 2 aceptan limitaciones de la evidencia de uso:
+no está acreditada la representatividad de quienes evaluaron el prototipo. En
+el ciclo 2, `P2-17`, `P2-18` y `P2-19` permanecen parciales; el cierre no
+convierte esas pruebas en completas ni declara satisfecho `RNF-008`. Consultad
+las actas y la [matriz de cobertura del ciclo 2](proc/ciclos/ciclo-2/verificacion/matriz-cobertura.md)
+para conocer las condiciones y límites.
 
-   Antes de `git add .` y de confirmar el commit, revisad `git status` y aseguraos de que no se van a publicar secretos ni datos personales innecesarios. Si Git solicita una identidad para el commit, configurad nombre y correo siguiendo las indicaciones de vuestra cuenta; podéis usar el correo `noreply` de GitHub para no publicar vuestra dirección personal. GitHub puede solicitar autenticación: usad su mecanismo autorizado, no guardéis tokens en el repositorio ni en la URL.
-4. Comprobad en GitHub que el repositorio sigue siendo **Private**, que aparece la rama `main` y que los archivos se han subido.
-5. En GitHub, desde el repositorio, abrid **Settings → Collaborators** y elegid **Add people**. Invitad a los demás integrantes y al usuario de GitHub que indique el docente. Cada invitado debe aceptar la invitación. Si el repositorio pertenece a una organización, seguid el procedimiento de acceso de esa organización.
-6. Cada integrante que todavía no tenga una copia local puede obtenerla **después** de aceptar la invitación, sustituyendo la URL:
+## Actividades y trabajo de los grupos
 
-   ```bash
-   git clone https://github.com/<USUARIO-O-ORGANIZACION>/<REPOSITORIO>.git
-   ```
+El [plan de ciclos](proc/requirements/plan-ciclos.md) establece el ciclo 1
+como incremento obligatorio y el ciclo 2 como ampliación opcional. Para el
+proyecto final se plantea rediseñar el cliente con atención especial al diseño
+centrado en las personas y al enfoque *mobile-first*. Los requisitos concretos,
+entregables y condiciones de cada actividad se comunicarán en su enunciado.
 
-   `clone` crea una copia local; `push` publica los commits locales en `origin`.
+El código y los artefactos de referencia sirven como punto de partida; no
+obligan a reproducir la interfaz existente. Cada grupo debe desarrollar,
+comprobar y documentar su propia solución. Para la **actividad 1** está
+disponible el [enunciado de requisitos](docs/students/enunciado.md), que incluye
+indicaciones para preparar el repositorio privado del grupo. No es el
+enunciado del proyecto final.
 
-## Trabajo habitual
+## Contenido del repositorio
 
-Antes de empezar, coordinad los cambios del grupo y actualizad vuestra copia con `git pull`. Después de editar, revisad `git status` y `git diff`; añadid solo los archivos que queréis compartir con `git add <archivo>`, cread un commit con `git commit -m "Descripción del cambio"` y publicadlo con `git push`. Resolved los conflictos en equipo, sin sobrescribir el trabajo ajeno.
+| Ubicación | Contenido |
+|---|---|
+| [`proc/`](proc/README.md) | Artefactos evolutivos del proceso: investigación, requisitos, dominio, modelo funcional, arquitectura, plantillas y ciclos. |
+| [`proc/requirements/`](proc/requirements/) | [Especificación de requisitos](proc/requirements/requisitos.propuesta.md), backlog, decisiones y [plan de ciclos](proc/requirements/plan-ciclos.md). |
+| [`proc/domain/`](proc/domain/) y [`proc/funcional/`](proc/funcional/) | [Modelo conceptual de dominio](proc/domain/entities/dominio.md) y [modelo funcional basado en casos de uso](proc/funcional/modelo-funcional.md). |
+| [`proc/architecture/`](proc/architecture/) | [Modelo arquitectónico común consolidado](proc/architecture/modelo-arquitectonico.md), referencia arquitectónica del proyecto. |
+| [`proc/ciclos/ciclo-1/`](proc/ciclos/ciclo-1/) y [`proc/ciclos/ciclo-2/`](proc/ciclos/ciclo-2/) | Alcances, decisiones, diseño, trazabilidad, verificaciones y actas específicas de cada incremento. |
+| [`dev/`](dev/README.md) | Implementación de referencia y configuración de desarrollo: servicio de datos, cliente Flutter y despliegue local. |
+| [`dev/backend/data-service/`](dev/backend/data-service/README.md) | API Python/FastAPI y persistencia MongoDB, con pruebas e instrucciones. |
+| [`dev/clients/flutter/`](dev/clients/flutter/README.md) | Cliente Flutter para web y Android; incluye su [modelo arquitectónico de software](dev/clients/flutter/modelo-arquitectonico-software.md). |
+| [`dev/deploy/compose/`](dev/deploy/compose/README.md) | Configuración Docker Compose para el servicio y MongoDB. |
+| [`docs/`](docs/) | Visión, guías, material docente, ejemplos y copia auxiliar del [contrato OpenAPI](docs/api/openapi.json). |
 
-## Contenido
+Las guías de `docs/` son material de apoyo; el modelo común de
+`proc/architecture/` es la referencia arquitectónica del proyecto. Los
+documentos de **Cliente IRC Web** en `docs/assets/` son ejemplos de otro
+proyecto, no requisitos de Tasks2000.
 
-### Actividades y guías
+## Ejecutar y comprobar la referencia
 
-- [Visión del proyecto](docs/vision/vision.md) y
-  [enunciado de las actividades](docs/students/enunciado.md).
+Empezad por [`dev/README.md`](dev/README.md): explica los requisitos y el
+arranque local del servicio, MongoDB y el cliente. Para más detalle consultad:
+
+- [Servicio de datos](dev/backend/data-service/README.md): configuración, API
+  y ejecución.
+- [Cliente Flutter](dev/clients/flutter/README.md): preparación, ejecución y
+  comprobaciones en las plataformas disponibles.
+- [Despliegue con Compose](dev/deploy/compose/README.md) y
+  [guía de desarrollo](docs/guides/development.md).
+- [Guía de pruebas](docs/guides/testing.md) y
+  [evidencias del ciclo 2](proc/ciclos/ciclo-2/verificacion/matriz-cobertura.md).
+
+La aplicación de referencia necesita conexión con el servicio. MongoDB conserva
+los datos en un volumen persistente: **arrancar o detener los servicios no vacía
+la base**. No eliminéis bases ni volúmenes sin identificar su contenido y
+confirmar qué datos se pueden borrar. La inicialización acordada para el ciclo 2
+parte de una base vacía y no incluye migración de tareas anteriores sin tipo.
+
+## Más recursos
+
 - [Guía para elaborar requisitos](docs/guias/guia-elaboracion-requisitos.md),
   también disponible en [PDF](docs/guias/guia-elaboracion-requisitos.pdf).
-- [Guía de desarrollo con Flutter](docs/guias/flutter/README.md): recorrido
-  desde Dart y la preparación del entorno hasta interfaces, servicios, pruebas
-  y distribución web y Android, con anexos de consulta.
-- [Guía de desarrollo del prototipo](docs/guides/development.md): puesta en
-  marcha y configuración de la API, MongoDB y el cliente Flutter.
-- [Guía de pruebas del prototipo](docs/guides/testing.md): pruebas de la API
-  y del cliente y actualización del contrato OpenAPI.
-
-### Implementación y documentación técnica
-
-- [`dev/backend/data-service/`](dev/backend/data-service/): servicio de datos
-  en Python y FastAPI.
-- [`dev/clients/flutter/`](dev/clients/flutter/): cliente Flutter para web y
-  Android.
-- [`dev/deploy/compose/`](dev/deploy/compose/): configuración de Docker Compose
-  para la API y MongoDB.
-- [Modelo arquitectónico consolidado](proc/architecture/modelo-arquitectonico.md)
-  y vistas de [ciclo 1](proc/ciclos/ciclo-1/architecture/arquitectura.md) y
-  [ciclo 2](proc/ciclos/ciclo-2/architecture/arquitectura.md).
-  El [contrato OpenAPI](docs/api/openapi.json) y la documentación de `docs/`
-  son materiales auxiliares; el modelo de `proc/architecture/` es la referencia
-  arquitectónica del proyecto.
-
-El servicio y el cliente de referencia implementan los recorridos seleccionados
-de los ciclos 1 y 2: tareas ordinarias, citas pendientes, objetivos y
-asociaciones. **No implementan el MVP completo** ni la clasificación
-automática del ciclo 3.
-
-El promotor ha cerrado los ciclos [1](proc/ciclos/ciclo-1/acta-cierre.md) y
-[2](proc/ciclos/ciclo-2/acta-cierre.md) con los límites que constan en sus
-actas. Entre ellos, la representatividad de quienes evaluaron el uso no está
-acreditada; en el ciclo 2 algunos casos de prueba siguen parciales. Los grupos
-deben comprobar y documentar los resultados de su propia versión.
-
-### Proceso y recursos
-
-- [`proc/`](proc/README.md): investigación, requisitos, dominio, modelo
-  funcional, plantillas y artefactos de cada ciclo.
-- [`proc/ciclos/ciclo-1/`](proc/ciclos/ciclo-1/): alcance, diseño,
-  verificaciones y preparación de la evaluación del primer ciclo.
-- [`proc/ciclos/ciclo-2/`](proc/ciclos/ciclo-2/): alcance, diseño,
-  verificaciones y acta de cierre del segundo ciclo.
-- [`docs/assets/`](docs/assets/): imágenes y ejemplos de documentación. Los
-  documentos del **Cliente IRC Web** son ejemplos de otro proyecto, no
-  requisitos de Tasks2000.
+- [Guía de desarrollo con Flutter](docs/guias/flutter/README.md), con
+  contenidos sobre Dart, interfaces, servicios, pruebas y distribución.
+- [Investigación y fuentes de necesidades](proc/research/README.md).
 
 ## Privacidad y seguridad
 
-- Un repositorio privado limita el acceso, pero no sustituye el cuidado de la información. No subáis contraseñas, tokens, claves, archivos de credenciales ni datos personales reales innecesarios.
-- El archivo `.gitignore` ayuda a excluir algunos archivos locales habituales, pero **no detecta todos los secretos ni protege archivos ya seguidos por Git**. Revisad siempre lo que vais a añadir.
-- Usad la información de Anna proporcionada para la actividad; no añadáis datos de personas reales sin autorización e instrucciones docentes.
-- Si exponéis un secreto, avisad al docente y revocadlo o sustituidlo inmediatamente. Borrarlo del último archivo no lo elimina necesariamente del historial de Git.
+- No subáis contraseñas, tokens, claves, archivos de credenciales ni datos
+  personales reales innecesarios. Un repositorio privado limita el acceso, pero
+  no sustituye el cuidado de la información.
+- `.gitignore` ayuda a excluir archivos locales, pero no detecta todos los
+  secretos ni protege archivos que ya estén seguidos por Git. Revisad los
+  cambios antes de confirmarlos y publicarlos.
+- Usad los datos docentes proporcionados; no añadáis datos de personas reales
+  sin autorización e instrucciones. Si exponéis un secreto, avisad al docente y
+  revocadlo o sustituidlo: borrarlo del último archivo no elimina el historial.
+- La configuración de desarrollo no incluye autenticación y no es apropiada
+  para exponer datos privados o desplegar el servicio en producción.
